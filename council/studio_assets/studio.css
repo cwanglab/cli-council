@@ -1,0 +1,108 @@
+/* Council's original controls, placed inside the approved five-palette shell. */
+.studio-banner{height:30px;padding:0 22px;display:flex;gap:10px;align-items:center;background:var(--surface);color:var(--muted);font-size:10px;border-bottom:1px solid var(--line)}
+.studio-banner b{font:10px var(--mono);color:var(--secondary)}.studio-banner a{margin-left:auto}
+.studio-app{min-height:calc(100vh - 30px)}.studio-app .sidebar{padding-top:27px}.studio-app .brand{margin-bottom:26px}
+.studio-app .project-picker{min-width:0}.studio-app .project-picker>div{min-width:0}.studio-app .project-picker b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:125px}
+.studio-app .main-nav button{font-size:12px}.studio-app .main-nav i{font-size:18px;width:17px;justify-content:center}
+.studio-app .flow-item:after{display:none}.studio-app .flow-item{align-items:center}.studio-app .flow-item small{line-height:1.5}
+.studio-app .breadcrumb{overflow:hidden}.studio-app #studio-path{max-width:420px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.studio-main{padding:26px 28px;min-width:0}.studio-main section{margin:0}.studio-main .page-heading{margin-bottom:19px}
+.studio-main h2{font-size:12px;letter-spacing:.03em;text-transform:none;color:var(--secondary);margin-bottom:10px}
+.studio-main .page-heading h1{font-size:27px}.studio-main .page-heading p{font-size:12px}.studio-main .heading-actions{padding-top:0;flex-wrap:wrap;justify-content:flex-end}
+.studio-main button,.studio-app select,.studio-app input,.studio-app textarea{font:inherit;border-radius:6px}
+.studio-main button{background:var(--surface);color:var(--secondary);padding:7px 10px;border:1px solid var(--line);font-size:11px}
+.studio-main button:hover{border-color:var(--blue);color:var(--blue)}
+.studio-main button:disabled{opacity:.5}
+.studio-main button[onclick^="save"],.studio-main #go,.studio-main #fbsend{background:var(--blue)!important;color:var(--on-accent)!important;border-color:var(--blue)}
+.studio-main #stopb{background:var(--paper);color:var(--ink)}
+.studio-main #dryb{background:var(--paper);color:var(--ink)}
+.studio-app input,.studio-app select,.studio-app textarea{background:var(--paper);border:1px solid var(--line);color:var(--ink);padding:9px;font-size:12px;min-width:0}
+.studio-app textarea{line-height:1.8;resize:vertical}.studio-app input[type=checkbox]{accent-color:var(--blue);width:15px;height:15px}
+.studio-app input::placeholder,.studio-app textarea::placeholder{color:var(--muted)}
+.studio-project-settings{border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:12px 15px;margin-bottom:15px}
+.studio-project-settings summary{cursor:pointer;font-size:11px;color:var(--secondary)}#studio-project-hint{color:var(--muted);margin-left:9px;font:10px var(--mono)}
+.studio-project-fields{display:grid;grid-template-columns:200px minmax(260px,1fr) minmax(240px,1.15fr);gap:14px;margin-top:12px}
+.studio-project-fields label{display:flex;align-content:start;flex-wrap:wrap;gap:6px;font-size:10px;color:var(--muted)}
+#studio-template-slot select{width:100%}#studio-workspace-slot input{width:calc(100% - 90px)}#studio-workspace-slot button{width:82px;padding:7px 5px}
+#studio-task-slot textarea{width:100%;height:36px;min-height:36px;max-height:180px}
+#studio-consent-slot{margin-top:10px}#studio-consent-slot .chk{color:var(--secondary);font-size:11px;gap:7px}
+#studio-resume-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}#studio-resume-actions:has(>button[hidden]):not(:has(>button:not([hidden]))){display:none}
+#studio-resume-actions button{background:var(--blue-tint)!important;color:var(--blue);max-width:100%;white-space:normal;text-align:left}
+#studio-notices #err:not(:empty){display:block;padding:10px 12px;border:1px solid var(--warning-line);background:var(--warning-bg);color:var(--amber)!important;border-radius:7px;margin-bottom:12px}
+#studio-notices #manual{background:var(--warning-bg);color:var(--amber);border:1px solid var(--warning-line);border-radius:7px;margin-bottom:12px}
+.studio-run-strip #progbar{margin:0 0 19px!important;padding:11px 14px!important;background:var(--paper)!important;color:var(--secondary);border-color:var(--line)!important;font-size:11px!important}
+.studio-run-strip #progbar b{color:var(--amber)!important}.studio-workbench{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:20px;align-items:start}.studio-terminal-column{min-width:0}
+.studio-app .section-toolbar{height:36px;align-items:flex-start}.studio-app .tab-buttons button{background:none;border:0;border-radius:0;border-bottom:2px solid transparent;padding:0 0 8px;color:var(--muted)}
+.studio-app .tab-buttons button.selected{color:var(--ink);border-bottom-color:var(--blue)}
+#studio-session-count{color:var(--muted);font:10px var(--mono)}
+.studio-app #terms{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-auto-rows:auto;gap:12px}
+.studio-app .panel{background:var(--terminal);border:1px solid var(--term-line);border-radius:8px;min-width:0;min-height:0;display:flex;flex-direction:column}
+.studio-app .panel[data-studio-selected="true"]{grid-column:1;grid-row:span 2;order:-1;align-self:start}
+.studio-app .phead{display:flex;flex-wrap:wrap;gap:7px;background:var(--term-header);border-color:var(--term-line);padding:10px 12px;color:var(--term-ink);font-size:11px}
+.studio-app .phead .cmd{order:10;flex-basis:100%;overflow-wrap:anywhere;font:9px var(--mono);color:var(--term-muted)}
+.studio-app .phead .nm{font-size:12px}.studio-app .phead .cli{color:var(--term-green)}
+.studio-app .phead .co{color:var(--term-amber);border-color:var(--term-line);font-size:9px}
+.studio-app .phead .pz{font-size:10px}.studio-app .phead button{background:transparent;border-color:var(--term-line);color:var(--term-muted);font-size:9px;padding:4px 6px}
+.studio-app .phead button:hover{color:var(--term-ink);border-color:var(--term-blue)}
+.studio-app pre.term{height:205px;padding:13px 15px;background:var(--terminal);color:var(--term-ink);font:11px/1.7 var(--mono);white-space:pre;overflow:auto;tab-size:2;flex:none}
+.studio-app .panel[data-studio-selected="true"] pre.term{height:340px}
+.studio-app pre.term:focus{outline:2px solid var(--term-blue);outline-offset:-2px}
+.studio-app .a0{color:var(--term-ink)}.studio-app .f90{color:var(--term-muted)}
+.studio-app .krow{background:var(--term-header);border-color:var(--term-line);padding:5px 12px}
+.studio-app .krow summary{font-size:10px;color:var(--term-muted)}.studio-app .kin{flex-wrap:wrap;gap:5px}
+.studio-app .kin input{flex:1 1 160px;background:var(--terminal);color:var(--term-ink);border-color:var(--term-line)}
+.studio-app .kin button{background:var(--term-line);color:var(--term-ink);border:0;font-size:10px;padding:5px 7px}
+.studio-app #terms.studio-focused{display:block}.studio-app #terms.studio-focused .panel:not([data-studio-selected="true"]){display:none}
+.studio-app #terms.studio-focused pre.term{height:540px;flex:none}
+.studio-terminal-note{font-size:10px;color:var(--muted);margin:13px 0 0}.studio-app #termhint{display:block;margin:8px 0!important;font-size:11px;color:var(--amber)!important}
+.studio-app .inspector{padding:19px}.studio-app .inspector h2{font-size:19px;letter-spacing:0;margin:14px 0 8px;color:var(--ink);overflow-wrap:anywhere}
+.studio-app .inspector>p{font-size:11px;line-height:1.9;color:var(--muted);overflow-wrap:anywhere}.studio-inspector-actions{display:grid;gap:12px;margin-top:18px}
+.studio-app .inspector .text-button{background:none;border:0;padding:0;text-align:left;color:var(--blue);font-size:10px}
+.studio-app .inspector dl{font-size:10px;margin:0;color:var(--muted)}.studio-app .inspector dt{margin-top:9px}.studio-app .inspector dd{margin:3px 0;color:var(--secondary);overflow-wrap:anywhere;font-family:var(--mono)}
+.studio-draft-note{background:var(--blue-tint);border:1px solid var(--line);color:var(--secondary);border-radius:7px;font-size:12px;padding:13px 16px;margin-bottom:19px;line-height:1.8}
+.studio-app .edit,.studio-app .coord{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:18px;color:var(--secondary)}
+.studio-app .row{gap:12px;color:var(--secondary);line-height:1.8}.studio-app .row input[type=number]{width:85px}
+#studio-settings-slot{background:var(--paper);border:1px solid var(--line);padding:23px;border-radius:8px}.studio-app .chk{color:var(--secondary)}
+.studio-app #rolecards{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.studio-app .rc{background:var(--paper);border:1px solid var(--line);padding:17px;border-radius:8px;color:var(--ink);min-width:0}
+.studio-app .rc .rrow{flex-wrap:wrap;gap:7px;margin-bottom:11px}.studio-app .rc .nm{width:115px}.studio-app .rc select{max-width:100%}
+.studio-app .rc .cmd{flex:1;width:100%;min-width:120px}.studio-app .rc textarea{min-height:95px;padding:10px}
+.studio-app .rc .mini{background:var(--surface)!important;color:var(--secondary);font-size:10px;border:1px solid var(--line)}
+#studio-script-slot>label{color:var(--muted)!important;font-size:11px!important;line-height:1.9!important;margin-bottom:8px!important}
+#studio-script-slot #e_prin{min-height:100px!important;margin-bottom:23px!important}
+.studio-app #flowcards .rc{margin-bottom:14px!important}.studio-app #flowcards .rc[style*="outline: 2px"]{background:var(--warning-bg)!important;color:var(--ink)}
+/* 正在执行的剧本条目:页面用 aria-current="step" 标记它(2026-09-20 起),这里必须让它看起来不一样(2026-09-30) */
+.studio-app #flowcards .rc[aria-current="step"]{background:var(--warning-bg)!important;border-color:var(--amber)!important;outline:2px solid var(--amber);outline-offset:3px;box-shadow:0 0 0 5px color-mix(in srgb,var(--amber) 18%,transparent)}
+.studio-app #flowcards .rc b{color:var(--muted);font:12px var(--mono)}.studio-app #flowcards .rc b span{color:var(--amber)!important}
+.studio-app .savebar{gap:9px;flex-wrap:wrap;font-size:11px;color:var(--muted)}.studio-app #saveas{width:200px}
+.studio-app .savebar span{color:var(--muted)!important}
+.studio-save-footer{position:sticky;bottom:0;z-index:4;margin-top:22px;padding:14px 17px;background:var(--paper);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow)}
+.studio-save-footer>span{color:var(--muted);font-size:10px}.studio-save-footer .savebar{margin-top:7px}
+.studio-source{background:var(--paper);border:1px solid var(--line);padding:17px;border-radius:8px;margin-top:22px!important}
+.studio-source summary{color:var(--blue)!important;font-size:12px!important}
+.studio-source #rawtoml{background:var(--terminal);color:var(--term-ink);min-height:390px!important;font:12px/1.8 var(--mono)!important;padding:20px}
+#studio-role-actions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:17px}#studio-role-actions button{background:var(--surface)!important}
+.studio-section-heading{margin:25px 0 12px}.studio-app .coord span[style]{color:var(--muted)!important}.studio-app .coord button[style]{background:var(--blue-tint)!important;color:var(--blue)}
+.studio-app #studio-artifacts-slot h2,.studio-app #studio-feedback-slot h2{font-size:14px;margin-bottom:14px;color:var(--secondary)}
+.studio-app #files,.studio-app #notes,.studio-app #fblist,.studio-app .logs pre{padding:17px!important;background:var(--terminal)!important;color:var(--term-ink);border:1px solid var(--term-line)!important;border-radius:8px;font:11px/1.8 var(--mono)!important;white-space:pre-wrap;overflow:auto;overflow-wrap:anywhere;max-height:520px!important}
+.studio-app #notes{min-height:180px}.studio-app .logs{margin:0}.studio-app .logs summary{color:var(--secondary);font-size:12px}
+.studio-app #studio-feedback-slot [style*="color:"]{color:var(--muted)!important}.studio-app #fbtext{width:100%!important}
+.studio-app .pill{color:var(--muted);background:var(--surface);font-size:10px}.studio-app .pill.on{background:var(--success-tint);color:var(--green)}
+.studio-app .statusbar{font-size:9px}.studio-app #studio-extra-slot:not(:empty){margin-top:20px;border:1px solid var(--warning-line);padding:15px}
+#appearance-modal{font-size:12px}.theme-options{margin-top:20px}.appearance-footer>span{font-size:10px;color:var(--muted)}
+/* With auto-sized grid rows, flex:1 can expand a pre to its full scrollback
+   after a hidden page is restored. Keep a bounded terminal scrollport. */
+@media(max-width:1200px){.studio-app pre.term{flex:none}}
+@media(min-width:1700px){.studio-app #terms{grid-template-columns:repeat(3,minmax(0,1fr))}.studio-app .panel[data-studio-selected="true"]{grid-column:span 2;grid-row:span 2}.studio-app .panel[data-studio-selected="true"] pre.term{height:520px}}
+@media(max-width:1200px){.studio-project-fields{grid-template-columns:1fr 1.5fr}#studio-task-slot{grid-column:1/-1}.studio-workbench{grid-template-columns:minmax(0,1fr) 205px;gap:14px}.studio-app #terms{grid-template-columns:1fr;grid-auto-rows:auto}.studio-app #rolecards{grid-template-columns:1fr}.studio-app .panel[data-studio-selected="true"]{grid-column:auto;grid-row:auto}.studio-app .topbar{gap:10px}.studio-app #studio-path{max-width:280px}}
+@media(max-width:900px){.studio-main{padding:23px 20px}.studio-app .project-picker{display:none}.studio-app .main-nav button{font-size:11px}.studio-app .main-nav i{font-size:20px}.studio-app #studio-path{max-width:210px}.studio-main .page-heading{display:block}.studio-main .heading-actions{padding-top:15px}.studio-project-fields{grid-template-columns:1fr}.studio-project-fields #studio-task-slot{grid-column:auto}}
+@media(max-width:650px){.studio-banner{font-size:8px;padding:0 12px;gap:6px}.studio-banner b{display:none}.studio-banner a{white-space:nowrap}.studio-app .sidebar{padding:9px 10px}.studio-app .main-nav{gap:2px;overflow-x:auto;justify-content:flex-start}.studio-app .main-nav button{min-width:58px;flex:1}.studio-app .main-nav button span{font-size:8px}.studio-app .main-nav i{font-size:17px}.studio-app .topbar{padding:0 16px;height:49px}.studio-app #studio-path{max-width:140px}.studio-app .breadcrumb{font-size:9px;gap:5px}.studio-app .topbar-actions{gap:7px}.studio-app .topbar-actions .pill{font-size:8px;padding:2px 6px}.studio-main{padding:22px 15px}.studio-workbench{display:block}.studio-main .inspector{display:block;margin-top:16px;padding:18px}.studio-app #studio-current-role{font-size:18px}.studio-inspector-actions{display:flex;flex-wrap:wrap;align-items:center}.studio-app #terms{gap:14px}.studio-app .phead{gap:6px;padding:10px}.studio-app .phead button{font-size:9px}.studio-app pre.term{height:240px}.studio-app .panel[data-studio-selected="true"] pre.term{height:360px}.studio-app #terms.studio-focused pre.term{height:480px}.studio-app .heading-actions{justify-content:flex-start}.studio-save-footer{position:static;padding:13px}.studio-app .savebar{gap:7px}.studio-app #rolecards .rc{padding:13px}.studio-app #saveas{width:170px}.studio-app .coord{padding:14px}.studio-app .coord input{max-width:100%}.studio-project-settings{padding:11px 12px}.studio-app .statusbar{padding:8px 15px}.studio-app #studio-project-hint{display:none}}
+/* 0.14.0 用户视图控制:手动布局压过断点自适应(用户显式选择优先);
+   手动布局下取消选中面板的跨行特等席,单列/两列都一样高。 */
+.studio-app #terms.layout-1col{grid-template-columns:minmax(0,1fr)}
+.studio-app #terms.layout-2col{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.studio-app #terms.layout-1col .panel[data-studio-selected="true"],
+.studio-app #terms.layout-2col .panel[data-studio-selected="true"]{grid-column:auto;grid-row:auto}
+.studio-app #viewbar{margin:0 0 10px;color:var(--muted)}
+.studio-app #viewbar button{border:1px solid var(--line);border-radius:6px;padding:3px 10px;font-size:11px;color:var(--muted)}
+.studio-app #viewbar button.on{border-color:var(--blue);color:var(--blue)}

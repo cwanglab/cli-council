@@ -1,0 +1,8 @@
+     1250:   then a line `VERDICT: APPROVE` (ship it) or `VERDICT: CHANGES` (more work needed),
+     … +50 lines (ctrl+o to expand)
+  ⎿  Shell cwd was reset to /home/user/work/shared-repo
+✢ Symbioting… (5m 57s · ↓ 21.0k tokens · thinking some more with xhigh effort)
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ bypass permissions on (shift+tab to cycle) · ← 3 agents

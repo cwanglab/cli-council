@@ -1,0 +1,30 @@
+# 导演模式零风险自测:echo coordinator + 两个 echo 角色。验证「coordinator 逐步决策下一个
+# 发言者(脚本化剧本: alpha → beta → alpha 再次发言) → 收敛闸门 → 最终答案落盘」全链路。
+# 不接触任何 AI 服务。注:导演模式下 max_rounds/until_converge 不生效(对话由决策驱动,
+# 硬上限是 max_turns_per_run)。
+task = "Directed selftest: coordinator drives a dynamic dialogue; a role may speak multiple times."
+
+[coordinator]
+enabled = true
+cli = "echo"
+prompt = "(echo coordinator for selftest)"
+
+[council]
+workspace = "./workspace"
+order = ["alpha", "beta"]
+max_rounds = 1
+until_converge = true
+gap_seconds = 8
+jitter_seconds = 1
+turn_timeout = 60
+ready_timeout = 30
+
+[[roles]]
+name = "alpha"
+cli = "echo"
+prompt = "You are alpha (selftest role)."
+
+[[roles]]
+name = "beta"
+cli = "echo"
+prompt = "You are beta (selftest role)."

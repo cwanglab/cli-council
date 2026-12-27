@@ -1,0 +1,35 @@
+# 剧本模式零风险自测(无 coordinator,纯用户剧本):三次出场,alpha 出场两次且
+# 每次出场的默认 prompt 不同(STEP-A1 / STEP-A2 标记)——验证"每次出场独立默认 prompt"
+# 逐字送达对应 turn。门控:无 review/product_only 角色→回退"最后发言者 APPROVE"。
+task = "Flow selftest: per-appearance default prompts reach each turn verbatim."
+
+[council]
+workspace = "./workspace"
+order = ["alpha", "beta"]
+max_rounds = 2      # 纯剧本模式下 = 剧本最多重跑几遍
+gap_seconds = 8
+jitter_seconds = 1
+turn_timeout = 60
+ready_timeout = 30
+
+[[roles]]
+name = "alpha"
+cli = "echo"
+prompt = "You are alpha."
+
+[[roles]]
+name = "beta"
+cli = "echo"
+prompt = "You are beta."
+
+[[flow]]
+role = "alpha"
+prompt = "STEP-A1: alpha 第 1 次出场——起草。"
+
+[[flow]]
+role = "beta"
+prompt = "STEP-B1: beta 第 1 次出场——检查。"
+
+[[flow]]
+role = "alpha"
+prompt = "STEP-A2: alpha 第 2 次出场——按检查结果修订。"

@@ -1,0 +1,22 @@
+#!/bin/sh
+# cli-council 事件钩子:把 CLI 自己发出的生命周期事件(JSON,来自 stdin)追加一行到角色的事件日志。
+#
+# 为什么要它:引擎此前**只能靠读屏**判断角色在干什么——
+# 就绪/忙/在等人/这一轮结束了没有,全靠正则猜界面。各家 CLI 一升级换个动画、换句文案就崩,
+# 这周踩的坑几乎全属此类(codex 空闲页动画、claude 压缩期被当空闲、kimi 输入框不匹配、
+# planner 反问没人发现)。而这些 CLI 自己都有 hook 机制,能把"我开始了/我调工具了/
+# 我需要人批准/我这一轮结束了"直接告诉你——那才是地面真相。
+#
+# 约定(全部由启动命令的环境变量前缀注入,窗格里原样可见):
+#   COUNCIL_EVENT_LOG  事件日志路径(空=不记,直接退出)
+#   COUNCIL_ROLE       角色名        COUNCIL_CLI  哪家 CLI
+# 铁律:绝不拖慢 agent——不做网络请求、不阻塞、任何错误都吞掉并 exit 0。
+payload=$(cat)
+[ -z "$payload" ] && exit 0
+[ -z "$COUNCIL_EVENT_LOG" ] && exit 0
+# 事件载荷本身是 JSON;压成一行再嵌入,保证日志一行一条
+payload=$(printf '%s' "$payload" | tr -d '\r\n')
+printf '{"role":"%s","cli":"%s","t":%s,"payload":%s}\n' \
+  "${COUNCIL_ROLE:-?}" "${COUNCIL_CLI:-?}" "$(date +%s)" "$payload" \
+  >> "$COUNCIL_EVENT_LOG" 2>/dev/null || true
+exit 0

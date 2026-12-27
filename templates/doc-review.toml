@@ -1,0 +1,42 @@
+# The writer requests an audience decision before drafting. The editor sees the product and operator feedback.
+task = "Improve the project quickstart so readers can verify their first successful run."
+principles = "Check examples against the actual CLI. Keep commands reproducible and state all prerequisites."
+
+[council]
+workspace = "./workspace"
+order = ["writer", "editor"]
+gate_role = "editor"
+max_rounds = 2
+max_turns_per_run = 8
+gap_seconds = 15
+turn_timeout = 600
+
+[[roles]]
+name = "writer"
+cli = "claude"
+autonomy = "ask"
+prompt = "Write clear instructions in README.md using the chosen audience and the current project layout."
+
+[[roles]]
+name = "editor"
+cli = "codex"
+autonomy = "ask"
+visibility = "product_only"
+prompt = "Verify the instructions against the workspace. Report missing steps and inaccurate examples without editing the guide."
+
+[[flow]]
+role = "writer"
+prompt = """
+Before editing, identify the intended audience. If the operator has not chosen yet,
+include this line before the verdict in your report and leave the draft for the next step.
+ASK-HUMAN: Should the quickstart target first-time users or returning contributors?
+If feedback is already available, use it and review any outstanding corrections.
+"""
+
+[[flow]]
+role = "writer"
+prompt = "Draft or revise the quickstart using the feedback. Include a working example and its expected output."
+
+[[flow]]
+role = "editor"
+prompt = "Follow the quickstart with a disposable workspace. Approve only if its examples and expected output agree."

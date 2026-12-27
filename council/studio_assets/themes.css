@@ -1,0 +1,175 @@
+/* Semantic color layer. Layout and simulation behavior stay in style.css / app.js. */
+:root {
+  color-scheme:light;
+  --bg:#f5f6f8; --paper:#ffffff; --sidebar:#fbfbfc; --surface:#eef1f6;
+  --ink:#20252f; --secondary:#4b576a; --muted:#657082; --line:#dce1e9;
+  --blue:#3b5ccc; --blue-tint:#eaf0ff; --accent-hover:#2d49ab; --on-accent:#ffffff;
+  --green:#276c53; --success-tint:#e7f3ed; --amber:#815b25; --warning-bg:#fff5e5; --warning-line:#dfc397;
+  --terminal:#171d28; --term-header:#202733; --term-line:#354156;
+  --term-ink:#d4dce9; --term-muted:#98a7be; --term-blue:#a7bbf1;
+  --term-green:#95cead; --term-amber:#e4c590; --term-warning-bg:#342e24;
+  --chart-1:#c2cfee; --chart-2:#8ba3db; --chart-3:#3b5ccc;
+  --shadow:0 8px 30px #16243b12;
+}
+:root[data-theme="sage"] {
+  --bg:#f2f4ef; --paper:#fcfdf9; --sidebar:#f7f9f3; --surface:#e8eee5;
+  --ink:#23382e; --secondary:#425d4d; --muted:#5f7165; --line:#d5dfd3;
+  --blue:#2e6b54; --blue-tint:#e3eee5; --accent-hover:#20513e; --on-accent:#ffffff;
+  --terminal:#18221e; --term-header:#223029; --term-line:#3a4d42;
+  --term-ink:#d8e3da; --term-muted:#a0b4a6; --term-blue:#aed0d4;
+  --chart-1:#cadbcb; --chart-2:#8cad94; --chart-3:#2e6b54;
+}
+:root[data-theme="sand"] {
+  --bg:#f7f1e8; --paper:#fffcf7; --sidebar:#faf5ed; --surface:#eee5d9;
+  --ink:#382d27; --secondary:#655146; --muted:#796b62; --line:#e1d4c4;
+  --blue:#9a512e; --blue-tint:#f4e7dc; --accent-hover:#7c3f22; --on-accent:#ffffff;
+  --terminal:#24201e; --term-header:#302a26; --term-line:#4d4138;
+  --term-ink:#e7dcd1; --term-muted:#bca99a; --term-blue:#b6c8eb;
+  --chart-1:#ead0b8; --chart-2:#c88e65; --chart-3:#9a512e;
+}
+:root[data-theme="graphite"] {
+  color-scheme:dark;
+  --bg:#16191e; --paper:#20242b; --sidebar:#1b1f25; --surface:#2b3039;
+  --ink:#edf0f4; --secondary:#cad0db; --muted:#a6afbf; --line:#3c434f;
+  --blue:#b9c7df; --blue-tint:#303b4c; --accent-hover:#d0daec; --on-accent:#19212e;
+  --green:#93ceb1; --success-tint:#253c32; --amber:#e4be81; --warning-bg:#372f24; --warning-line:#705a38;
+  --terminal:#111419; --term-header:#1b2028; --term-line:#363e4c;
+  --term-ink:#d9e0eb; --term-muted:#9aaac0; --term-blue:#acbfe5;
+  --chart-1:#657289; --chart-2:#8d9fb9; --chart-3:#b9c7df;
+  --shadow:0 8px 30px #00000026;
+}
+:root[data-theme="midnight"] {
+  color-scheme:dark;
+  --bg:#101827; --paper:#19243a; --sidebar:#141e31; --surface:#22324c;
+  --ink:#e6edf8; --secondary:#c2d0e7; --muted:#a0b2cf; --line:#354966;
+  --blue:#a4b9ff; --blue-tint:#293958; --accent-hover:#c3d0ff; --on-accent:#14203a;
+  --green:#8ed7b6; --success-tint:#193d36; --amber:#edc182; --warning-bg:#373126; --warning-line:#7d643b;
+  --terminal:#0d1421; --term-header:#162238; --term-line:#2d4262;
+  --term-ink:#d2e0f4; --term-muted:#9eafd0; --term-blue:#b0c4ff;
+  --chart-1:#51678e; --chart-2:#788fbe; --chart-3:#a4b9ff;
+  --shadow:0 8px 30px #00000026;
+}
+/* Surfaces: every editable area participates, including dialogs and source backup. */
+.project-picker,.button,.run-strip,.inspector,.script-card,.script-card textarea,.role-card,
+.artifact-layout,.history-heading,.input-drawer,dialog,#source-backup-box,
+.script-summary textarea,dialog textarea,#source-backup,.input-drawer input {
+  background:var(--paper); color:var(--ink); border-color:var(--line);
+}
+.topbar,.statusbar,.script-card-head,.script-summary,.file-list {
+  background:var(--sidebar); border-color:var(--line);
+}
+.demo-banner,.project-avatar,.serial-icon,.avatar,.segmented,.tab-buttons span,
+.flow-item.active,.icon-button:hover,.main-nav button:not(.active):hover,
+.step-actions button:hover,.button:hover,dialog pre {background:var(--surface)}
+.demo-banner,.flow-item:not(:last-child):after,.step-indicator,.check.pending,
+.inspector-section,.role-card-foot,.preview-bars,.change-row,.script-card-head,
+.role-card input,.role-card select,.role-card textarea,.script-summary textarea,
+#source-backup {border-color:var(--line)}
+.flow-item:not(:last-child):after,.event:not(:last-child) .event-dot:after {background:var(--line)}
+.avatar {border-color:var(--paper)}
+.main-nav em {background:var(--paper)}
+.role-card input,.role-card select,.role-card textarea {background:var(--sidebar);color:var(--secondary)}
+.segmented .selected {background:var(--paper);color:var(--ink)}
+/* A legible text hierarchy, shared by all five palettes. */
+.demo-banner,.brand strong span,.chevron,.nav-label,.main-nav button,.flow-item,.flow-item small,
+.new-step-link,.serial-icon,.sidebar-bottom b,.sidebar-bottom p,.sidebar-bottom a,
+.breadcrumb,.local-indicator,.icon-button,.avatar,.eyebrow,.page-heading p,.run-id,.run-detail,
+.run-strip-right,.run-pill.stopped,.tab-buttons button,.tab-buttons span,.workbench-bottom,
+.inspector-label,.inspector-role span,.inspector-section h3 span,.inspector-section p,
+.check-row,.check-row small,.session-facts dt,.session-facts dd,.statusbar,
+.segmented button,.editor-version>span,.script-card-head .step-number,.script-card-head input,
+.step-actions button,.script-card-foot,.script-summary p,.script-summary h3,.switch-label,
+.source-bottom,.role-card-header small,.role-card label,.role-card-foot,.settings-bottom p,
+.file-list-head,.file-list-head span,.file-item,.file-item small,.artifact-preview .eyebrow,
+.artifact-preview p,.preview-bars span,.preview-bars-labels,.history-heading p,.event time,
+.event p,.input-drawer small,.modal-head,#source-backup-box {
+  color:var(--muted);
+}
+.breadcrumb b,.project-avatar,.flow-item.active,.inspector-section h3,.script-card-head select,
+.script-card textarea,.script-summary h2,.script-summary textarea,.role-card input,
+.role-card select,.role-card textarea,.artifact-preview h2,.artifact-preview h3,
+.history-heading h2,.event h3,.input-drawer label,dialog,dialog h2,dialog textarea,
+#source-backup {color:var(--secondary)}
+.banner-divider,.footer-divider,.script-route span {color:var(--muted)}
+.main-nav button.active,.file-item.active {background:var(--blue-tint);color:var(--blue)}
+.text-button,.script-card-foot button,.inspector-section a,.script-route,.change-row b,
+dialog pre,.add-step {color:var(--blue)}
+.tab-buttons button.selected {color:var(--ink);border-color:var(--blue)}
+.button.primary {background:var(--blue);color:var(--on-accent);border-color:var(--blue);box-shadow:none}
+.button.primary:hover {background:var(--accent-hover);border-color:var(--accent-hover)}
+.button:hover {border-color:var(--muted)}
+.draft-notice,.inline-notice {background:var(--blue-tint);border-color:var(--line);color:var(--secondary)}
+.draft-notice b {color:var(--blue)}
+.inspector-role .role-avatar {background:var(--blue-tint);color:var(--blue)}
+.step-indicator.complete,.check.done {background:var(--success-tint);color:var(--green);border-color:var(--green)}
+.step-indicator.current {background:var(--warning-bg);color:var(--amber);border-color:var(--warning-line)}
+.local-indicator i,.live-dot,.demo-dot {background:var(--green)}
+.attention-card {background:var(--warning-bg);border-color:var(--warning-line)}
+.attention-card>div,.attention-card p,.attention-card button {color:var(--amber);border-color:var(--warning-line)}
+.add-step {border-color:var(--line)}
+.add-step:hover {background:var(--blue-tint)}
+.preview-bars div {background:var(--chart-1)}
+.preview-bars div:nth-child(2) {background:var(--chart-2)}
+.preview-bars div:nth-child(3) {background:var(--chart-3)}
+.event-dot {background:var(--blue);border-color:var(--bg);box-shadow:0 0 0 1px var(--blue)}
+/* Terminal colors are independent of the brand accent and of process state. */
+.terminal {background:var(--terminal);border-color:var(--term-line);color:var(--term-ink)}
+.terminal.featured {border-color:var(--blue);box-shadow:0 0 0 2px var(--blue-tint)}
+.terminal-header,.source-caption {background:var(--term-header);border-color:var(--term-line);color:var(--term-muted)}
+.terminal-header strong,.terminal-screen .term-brand {color:var(--term-ink)}
+.terminal-header small,.terminal-state.idle,.terminal-icon,.terminal-meta,
+.terminal-meta .simulated,.terminal-screen .dim,.terminal-statusbar {color:var(--term-muted)}
+.terminal-meta .simulated,.terminal-statusbar {border-color:var(--term-line)}
+.terminal-screen .green {color:var(--term-green)}
+.terminal-screen .blue {color:var(--term-blue)}
+.terminal-screen .amber,.terminal-state {color:var(--term-amber)}
+.terminal-screen .permission {background:var(--term-warning-bg);color:var(--term-amber);border-color:var(--term-amber)}
+.terminal-screen .term-rule {background:var(--term-line)}
+.terminal-screen .cursor {background:var(--term-ink);color:var(--terminal)}
+.terminal-icon:hover {background:var(--term-line);color:var(--term-ink)}
+#toml-source,.toast {background:var(--terminal);color:var(--term-ink)}
+button:focus-visible,a:focus-visible,input:focus,textarea:focus,select:focus,
+.terminal-screen:focus-visible {outline:2px solid var(--blue);outline-offset:3px}
+.terminal-icon:focus-visible,.terminal-screen:focus-visible {outline-color:var(--term-blue)}
+input::placeholder,textarea::placeholder {color:var(--muted);opacity:1}
+::selection {background:var(--blue);color:var(--on-accent)}
+.terminal-screen::selection,.terminal-screen ::selection,#toml-source::selection {background:var(--term-blue);color:var(--terminal)}
+/* Appearance picker */
+.appearance-button {gap:7px;padding:6px 9px;font-size:10px;box-shadow:none}
+.appearance-swatch {width:13px;height:13px;border-radius:50%;background:var(--blue);border:2px solid var(--blue-tint)}
+#appearance-modal {max-width:760px;max-height:calc(100dvh - 32px);overflow:auto;padding:25px 28px}
+.appearance-heading {display:flex;justify-content:space-between;align-items:center}
+.appearance-heading .eyebrow {margin:0}
+#appearance-modal h2 {margin:12px 0 5px;color:var(--ink)}
+.appearance-intro {color:var(--muted);margin:0 0 20px!important}
+.theme-options {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.theme-option {padding:9px;border:1px solid var(--line);border-radius:9px;text-align:left;background:var(--paper);min-width:0}
+.theme-option[aria-pressed="true"] {border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+.theme-option:hover {border-color:var(--blue)}
+.theme-option b {display:block;color:var(--ink);font-size:12px;margin:10px 1px 2px}
+.theme-option small {display:block;color:var(--muted);font-size:10px;line-height:1.7}
+.palette-mini {display:grid;grid-template-columns:20% 1fr;height:83px;border-radius:5px;overflow:hidden;background:var(--preview-bg);border:1px solid var(--preview-line)}
+.palette-mini-side {background:var(--preview-side);border-right:1px solid var(--preview-line);padding:11px 5px}
+.palette-mini-side i {display:block;height:3px;margin:0 0 7px;background:var(--preview-line);border-radius:1px}
+.palette-mini-side i:first-child {background:var(--preview-accent);height:6px}
+.palette-mini-main {padding:9px;display:grid;grid-template-columns:1fr 27%;grid-template-rows:8px 1fr;gap:7px}
+.palette-mini-title {grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}
+.palette-mini-title i {height:3px;background:var(--preview-accent);width:40%}
+.palette-mini-title em {height:8px;width:23%;background:var(--preview-accent);border-radius:2px}
+.palette-mini-terminal {background:var(--preview-terminal);padding:8px;border-radius:3px}
+.palette-mini-terminal i {display:block;background:#a6b8ca;height:2px;margin-bottom:5px;width:80%;opacity:.8}
+.palette-mini-terminal i:nth-child(2) {width:55%;background:#e4be81}
+.palette-mini-inspector {background:var(--preview-paper);border:1px solid var(--preview-line);border-radius:3px}
+.appearance-footer {display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:18px;margin-top:20px}
+.appearance-footer a {font-size:12px}
+#appearance-status {font-size:10px;color:var(--muted);margin-top:12px}
+@media(max-width:650px){
+  .appearance-button {padding:5px 7px;font-size:9px}
+  .appearance-current {display:none}
+  .topbar-actions {gap:4px}
+  .breadcrumb {gap:5px}
+  #appearance-modal {padding:20px 16px;width:calc(100vw - 24px)}
+  .theme-options {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .theme-option {padding:7px}
+  .appearance-footer {gap:10px}
+}

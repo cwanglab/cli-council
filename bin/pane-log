@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""窗格日志写入器(tmux pipe-pane 的目标):丢掉纯装饰的重绘,并给文件封顶。
+
+部分 CLI 会不停重绘状态栏和装饰动画。原样保存所有转义序列会耗尽磁盘，
+即使会话一直空闲也会产生大量日志。
+
+规则:
+  - 按 \\r / \\n 切块;去掉 ANSI 转义、盲文点阵、spinner 与制表字符后**没有任何可读内容**
+    的块直接丢弃(纯动画重绘);其余原样写入(保留转义码,ledger 的签名逻辑不变)。
+  - 文件超过 CAP 字节就只保留尾部 KEEP 字节并写一行标记(不让任何单个窗格吃光磁盘)。
+取证价值不受影响:被丢的块本来就不含任何字符内容。
+"""
+import os
+import re
+import sys
+
+CAP = int(os.environ.get("COUNCIL_PANELOG_CAP", 128 * 1024 * 1024))
+KEEP = int(os.environ.get("COUNCIL_PANELOG_KEEP", 8 * 1024 * 1024))
+
+ANSI = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]|\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)|\x1b[()][AB012]|\x1b[=>NOP78Mc]")
+# 装饰字符:盲文点阵(codex 微光)、spinner、制表/框线、点线,以及空白
+DECOR = re.compile(r"[⠀-⣿─-╿▀-▟■-◿"
+                   r"←-⇿•·…‼✱✴✻✹✽✵"
+                   r"✤✦✧✶✺✼✲✳●○◦\s]")
+
+
+def norm(chunk: str) -> str:
+    """去掉转义码与装饰后剩下的可读内容——用它判断"这块有没有信息"以及"是不是上一块的重绘"。"""
+    return DECOR.sub("", ANSI.sub("", chunk))
+
+
+def main() -> int:
+    if len(sys.argv) < 2:
+        return 2
+    path = sys.argv[1]
+    out = open(path, "ab", buffering=0)
+    size = os.fstat(out.fileno()).st_size
+    buf = b""
+    last = None        # 上一块的可读内容:连续重复=终端重绘(codex 的动画、各家 spinner),只留第一次
+    while True:
+        try:
+            data = sys.stdin.buffer.read1(65536)
+        except (OSError, ValueError):
+            break
+        if not data and not buf:
+            break
+        buf += data
+        # 切块:换行之后,以及每个"光标定位"转义之前——codex 的微光动画整段没有任何换行,
+        # 全靠 ESC[行;列H 到处点点,不按定位切就会整段 1.4MB 连在一起没法丢(2026-09-18 实测)。
+        parts = re.split(rb"(?<=[\r\n])|(?=\x1b\[[0-9]+;[0-9]+H)", buf)
+        buf = parts.pop() if parts and not parts[-1].endswith((b"\r", b"\n")) else b""
+        if not data or len(buf) > 1 << 20:  # EOF 也要处理没有换行的最后一段
+            parts.append(buf)
+            buf = b""
+        keep = []
+        for part in parts:
+            n = norm(part.decode("utf-8", "replace"))
+            if not n:                   # 纯装饰(动画点、光标移动、颜色码)
+                continue
+            # 与上一块内容相同的重绘只留第一次;只对状态栏/spinner 这种短块去重,
+            # 长内容一律保留(免得把真正重复出现的正文吃掉)。
+            if n == last and len(n) <= 80:
+                continue
+            last = n
+            keep.append(part)
+        if not keep:
+            continue
+        blob = b"".join(keep)
+        try:
+            out.write(blob)
+        except OSError:                  # 磁盘满等:丢掉这段,别让窗格日志把 run 拖死
+            continue
+        size += len(blob)
+        if size > CAP:
+            try:
+                with open(path, "rb") as fh:
+                    fh.seek(-KEEP, os.SEEK_END)
+                    tail = fh.read()
+                with open(path, "wb") as fh:
+                    fh.write("[pane-log] 超过上限,已丢弃更早的内容\n".encode() + tail)
+                size = os.path.getsize(path)
+            except OSError:
+                pass
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except KeyboardInterrupt:
+        sys.exit(0)

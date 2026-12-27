@@ -1,0 +1,9 @@
+╭─────────────────────────────────────────────────╮
+│ Select a model                                  │
+│ ❯ K3.2 Flash     Kimi Code                      │
+│   K3.1 Pro       Kimi Code                      │
+│ Thinking                                        │
+│   Low    High   [ Max ]                         │
+│ ↑↓ select · ←→ effort · tab provider            │
+│ Session only                Apply ↵             │
+╰─────────────────────────────────────────────────╯

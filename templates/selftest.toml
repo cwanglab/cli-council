@@ -1,0 +1,28 @@
+# 零风险自测:三个本地 python-REPL 角色,不接触任何 AI 服务、不消耗任何额度。
+# 运行:  python3 -m council run templates/selftest.toml
+task = "Selftest: verify dispatch, completion detection, report files and convergence — no AI involved."
+
+[council]
+workspace = "./workspace"
+order = ["alpha", "beta", "gamma"]
+max_rounds = 1
+until_converge = true
+gap_seconds = 8        # 节奏地板即 8s,自测取最短
+jitter_seconds = 1
+turn_timeout = 60
+ready_timeout = 30
+
+[[roles]]
+name = "alpha"
+cli = "echo"
+prompt = "You are alpha (selftest role)."
+
+[[roles]]
+name = "beta"
+cli = "echo"
+prompt = "You are beta (selftest role)."
+
+[[roles]]
+name = "gamma"
+cli = "echo"
+prompt = "You are gamma (selftest role)."

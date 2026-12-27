@@ -1,0 +1,7 @@
+● The dialog examples in the test report say "Do you trust this folder?"
+  and "Press enter to continue". Both are quotations.
+✻ Worked for 2s
+──────────────────────────────────────────────────────────
+❯
+──────────────────────────────────────────────────────────
+  ⏵⏵ bypass permissions on (shift+tab to cycle)

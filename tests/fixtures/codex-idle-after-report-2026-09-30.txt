@@ -1,0 +1,10 @@
+  └ PostToolUse hook returned unsupported suppressOutput
+• Hook failed
+  └ PostToolUse hook returned unsupported suppressOutput
+• Hook failed
+  └ PostToolUse hook returned unsupported suppressOutput
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+• CC-DONE-a0000003
+─ Worked for 20m 07s ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+» Ask Codex to do anything
+  gpt-6-astra ultra · ~/work/demo-repo · 示例任务 · Main [default]

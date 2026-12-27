@@ -1,0 +1,5 @@
+╭────────────────────────────╮
+│ > [38;5;244mCheck the example output[0m │
+╰────────────────────────────╯
+ Always Ask  K3.2 Flash thinking: max  ~/demo
+ context: 5%

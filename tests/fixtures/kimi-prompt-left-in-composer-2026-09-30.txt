@@ -1,0 +1,8 @@
+ ● CC-DONE-a0000004
+   Review round complete. Verdict: APPROVE.
+ ╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+ │ > [cli-council r18/panel · task: 验证示例文件格式] Read the file .council/runs/20260101-000000-000000/rounds/18/panel.prompt.md and         │
+ │   follow it exactly, then stop.                                                                                                                                                                    │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Never Ask  K3 thinking: max  …/work/demo-repo  main                           ctrl+o expand | /compact compresses context when it gets long
+                                                                                                                                                                                 context: 25% (246k/1M)

@@ -1,0 +1,11 @@
+ ● Used Read (docs/example.md) · 20 lines
+ ● Checking the examples in the guide.
+   - Test case A: confirm output for empty input.
+   … (2 more lines, ctrl+o to expand)
+ ● Read 2 files · 30 lines
+ ⠴ thinking…
+   Verify the sample output against the current implementation.
+ ╭────────────────────────────────────────────────────
+ │ >
+ ╰────────────────────────────────────────────────────
+ Never Ask  K3 thinking: max  ~/work/demo-repo  main [+226 -16]

@@ -1,0 +1,32 @@
+# 机器本地运行状态,永不入库
+workspace/
+.council/
+.attach/
+.council-running
+.council-running.d/
+FEEDBACK.md
+tmp[_]updates/
+.env
+.env.*
+*.log
+*.bak
+# 个人模板:templates/ 下只有随产品发布的模板入库,你自己的模板留在本机
+templates/*.toml
+!templates/pair-review.toml
+!templates/code-audit.toml
+!templates/doc-review.toml
+!templates/selftest.toml
+!templates/selftest-flow.toml
+!templates/selftest-coordinated.toml
+# Python / 工具
+__pycache__/
+*.pyc
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+# OS
+.DS_Store
+# 浏览器 QA 输出(截图/results.json,可重新生成,见 docs/GUI-VALIDATION.md)
+output/

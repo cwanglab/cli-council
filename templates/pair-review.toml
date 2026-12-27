@@ -1,0 +1,64 @@
+# Claude implements the task. Codex reviews the files independently.
+# Run with --workspace PATH and --task TEXT or --task-file FILE.
+# These are real CLI sessions. Use a selftest template for an offline run.
+task = ""
+principles = """
+Define the acceptance criteria before editing. Reproduce a failure or add a test first.
+Keep changes focused. Report paths, commands, results and any checks you could not run.
+"""
+
+[council]
+workspace = "./workspace"
+order = ["author", "reviewer"]
+gate_role = "reviewer"
+max_rounds = 2
+until_converge = true
+max_turns_per_run = 16
+gap_seconds = 25
+jitter_seconds = 10
+turn_timeout = 600
+ready_timeout = 120
+
+[coordinator]
+enabled = true
+cli = "claude"
+autonomy = "ask"
+briefing_each_step = false
+prompt = """
+After the scripted review, send each open issue back to the author for a fix.
+Request a fresh independent review after changes. Close only after the reviewer
+approves the current files. Include deliverables and test results in the final answer.
+"""
+
+[[roles]]
+name = "author"
+cli = "claude"
+autonomy = "ask"
+prompt = "Implement the requested change. Explain the tests, edits and remaining risks."
+
+[[roles]]
+name = "reviewer"
+cli = "codex"
+autonomy = "ask"
+visibility = "product_only"
+prompt = """
+Review the workspace against the requested behavior without editing the product.
+Verify tests independently. Cite each issue by file and line with a reproducible example.
+Approve only when the acceptance criteria are met.
+"""
+
+[[flow]]
+role = "author"
+prompt = "Reproduce the problem, make the smallest complete change and run the relevant tests."
+
+[[flow]]
+role = "reviewer"
+prompt = "Check the implementation and test coverage. Try a boundary case and record the result."
+
+[[flow]]
+role = "author"
+prompt = "Address each finding with a fix or supporting evidence. Rerun the affected tests."
+
+[[flow]]
+role = "reviewer"
+prompt = "Recheck the current files for regressions. Give a single verdict with evidence."

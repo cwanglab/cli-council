@@ -1,0 +1,33 @@
+name: selftest
+on:
+  push:
+  pull_request:
+jobs:
+  selftest:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tmux
+        run: |
+          if [ "$RUNNER_OS" = "Linux" ]; then sudo apt-get update -qq && sudo apt-get install -y -qq tmux
+          else brew install tmux; fi
+          tmux -V; python3 --version
+      - name: GUI API contracts (no AI or tmux)
+        run: python3 -m unittest tests.test_studio_contract -v
+      - name: Cross-site POST refusal (no AI or tmux)
+        run: python3 -m unittest tests.test_post_origin -v
+      - name: Artifact viewer contracts (no AI or tmux)
+        run: python3 -m unittest tests.test_file_viewer -v
+      - name: Terminal stream contracts (isolated tmux, echo only)
+        run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tests.test_term_stream -v
+      - name: GUI terminal API (private tmux socket, Python echo only)
+        run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tests.test_studio_terminal -v
+      - name: Selftest (echo roles, zero AI contact)
+        run: bash tests/selftest.sh --local

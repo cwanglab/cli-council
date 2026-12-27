@@ -1,0 +1,15 @@
+claude --model sonnet --effort high --strict-mcp-config --dangerously-skip-permissions
+user@host:/tmp/demo-project$ claude --model sonnet --effort high --strict-mcp-config --dangerously-skip-permissions
+ ▐▛███▛█   Claude Code v2.1.295
+▝▜██████▀  Sonnet 5.5 with xhigh effort · Claude Max
+ ▝▝   ▝▝   /tmp/demo-project
+
+
+❯ /model
+  ⎿  Set model to Sonnet 5.5 for this session only with xhigh effort
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ bypass permissions on (shift+tab to cycle) · ← 3 agents
+                                                          tmux focus-events off · add 'set -g focus-events on' to ~/.tmux.conf and reattach for focus tracking

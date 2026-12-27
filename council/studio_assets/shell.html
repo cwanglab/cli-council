@@ -1,0 +1,40 @@
+<div class="studio-banner"><span class="live-dot"></span><b>Cli-Council GUI</b><span>原有控制台接口 · 独立界面入口</span><a href="/" target="_blank" rel="noopener">打开原界面 ↗</a></div>
+<div class="app studio-app">
+  <aside class="sidebar">
+    <a class="brand" href="#workbench"><span class="brand-mark"><i></i><i></i><i></i></span><strong>Cli-Council<span>协作发生的地方</span></strong></a>
+    <div class="project-picker"><span class="project-avatar">C</span><div><b id="studio-project">正在读取工作区</b><small id="studio-template">本地工作区</small></div></div>
+    <div class="nav-label">工作空间</div>
+    <nav class="main-nav" aria-label="工作空间导航">
+      <button data-studio-page="workbench" class="active"><i>⌘</i><span>终端工作台</span></button>
+      <button data-studio-page="script"><i>☷</i><span>剧本编辑</span></button>
+      <button data-studio-page="roles"><i>♧</i><span>角色与模型</span></button>
+      <button data-studio-page="artifacts"><i>▤</i><span>产物与报告</span></button>
+      <button data-studio-page="history"><i>◷</i><span>运行记录</span></button>
+      <button data-studio-page="settings"><i>⚙</i><span>运行配置</span></button>
+      <button data-studio-page="feedback"><i>✎</i><span>反馈记录</span></button>
+    </nav>
+    <div class="sidebar-divider"></div><div class="nav-label">当前派发</div>
+    <div id="studio-flow" class="flow-nav"></div>
+    <div class="sidebar-bottom"><b>会话常驻，串行执行</b><p>保留原始 tmux、完整剧本<br>与人工接管入口。</p><a href="/" target="_blank" rel="noopener">原界面始终可用 ↗</a></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><div class="breadcrumb"><span id="studio-path">本地工作区</span><span>/</span><b id="studio-breadcrumb">终端工作台</b></div><div class="topbar-actions"><span id="studio-process-status"></span><button class="button appearance-button" id="appearance-trigger" aria-haspopup="dialog" aria-controls="appearance-modal"><span class="appearance-swatch"></span><span>配色</span><span class="appearance-current" id="appearance-current">云白蓝</span></button></div></header>
+    <main class="studio-main">
+      <div class="page-heading"><div><div class="eyebrow">WORKSPACE / LIVE COUNCIL INTERFACE</div><h1 id="studio-title">每一步，都看得见。</h1><p id="studio-description">同一批 tmux 会话，同一套执行逻辑。</p></div><div class="heading-actions" id="studio-run-actions"></div></div>
+      <details class="studio-project-settings" open><summary>项目、任务与模板 <span id="studio-project-hint"></span></summary><div class="studio-project-fields"><label id="studio-template-slot">当前模板</label><label id="studio-workspace-slot">工作区</label><label id="studio-task-slot">本次任务</label></div><div id="studio-consent-slot"></div></details>
+      <div id="studio-resume-actions"></div><div id="studio-notices" aria-live="polite"></div>
+      <div class="studio-run-strip" id="studio-progress-slot"></div>
+      <section id="studio-page-workbench" class="studio-page"><div class="studio-workbench"><div class="studio-terminal-column"><div class="section-toolbar"><div class="tab-buttons"><button id="studio-all" class="selected">全部终端</button><button id="studio-focus">专注所选角色</button></div><span id="studio-session-count"></span></div><div id="studio-terminal-slot"></div><p class="studio-terminal-note">终端内容来自原会话读屏；点击可用键盘操作，也可在系统终端接管。切换页面或配色不重启会话。</p></div><aside class="inspector"><div class="inspector-label">当前任务</div><h2 id="studio-current-role">等待状态</h2><p id="studio-current-status">正在读取运行状态。</p><div class="studio-inspector-actions"><button class="button" id="studio-attach-current">打开所选系统终端 ↗</button><button class="text-button" data-studio-page="script">查看完整剧本 →</button></div><div class="inspector-section"><h3>运行身份</h3><dl><dt>Run</dt><dd id="studio-run-id">—</dd><dt>所选会话</dt><dd id="studio-selected-session">—</dd></dl></div><div class="inspector-section"><h3>交付证据</h3><p>产物与验收以实际文件、journal 和产出说明为准。</p><button class="text-button" data-studio-page="artifacts">打开文件列表 →</button></div></aside></div></section>
+      <section id="studio-page-script" class="studio-page" hidden><div class="studio-draft-note">编辑的是模板草稿。表单与 TOML 源码分别保存；启动仍使用磁盘模板。完整源码中的额外字段请通过源码入口修改和保存。</div><div id="studio-script-slot"></div></section>
+      <section id="studio-page-roles" class="studio-page" hidden><div class="studio-draft-note">保留原来的角色、模型、权限与启动命令配置。“应用并重启”会重启对应 CLI，并丢失该会话已有上下文。</div><div id="studio-role-actions"></div><div id="studio-roles-slot"></div><div class="studio-section-heading"><h2>导演配置</h2></div><div id="studio-coordinator-slot"></div></section>
+      <section id="studio-page-artifacts" class="studio-page" hidden><div class="studio-draft-note">列出工作区顶层文件。点击文件名可在网页内查看正文（文本、最多 256 KB）；原有按钮仍打开实际文件与目录。这里不生成虚构预览或验收结论。</div><div id="studio-artifacts-slot"></div><div class="studio-section-heading"><h2>产出说明</h2></div><div id="studio-notes-slot"></div></section>
+      <section id="studio-page-history" class="studio-page" hidden><div class="studio-draft-note">显示原接口提供的当前 / 最近运行日志节选。完整历史保留在工作区的 .council/runs 中。</div><div id="studio-history-slot"></div></section>
+      <section id="studio-page-settings" class="studio-page" hidden><div id="studio-settings-slot"></div></section>
+      <section id="studio-page-feedback" class="studio-page" hidden><div id="studio-feedback-slot"></div></section>
+      <div id="studio-template-save-slot" class="studio-save-footer" hidden><span>模板改完后保存</span></div>
+      <div id="studio-extra-slot"></div>
+    </main>
+    <footer class="statusbar"><span>Cli-Council · 原始终端与控制接口保留</span><a href="/" target="_blank" rel="noopener">原界面 ↗</a></footer>
+  </div>
+</div>
+<dialog id="appearance-modal" aria-labelledby="appearance-title"><div class="appearance-heading"><span class="eyebrow">COUNCIL / APPEARANCE</span><button class="icon-button" data-appearance-close aria-label="关闭配色面板">✕</button></div><h2 id="appearance-title">换一种工作氛围。</h2><p class="appearance-intro">只改变配色，不重启会话或刷新模板。</p><div class="theme-options" id="theme-options" aria-label="五套配色"></div><div id="appearance-status" role="status">配色偏好保存在浏览器；模板修改仍需点击保存。</div><div class="appearance-footer"><span>云白蓝 / 雾松绿 / 暖砂 / 石墨黑 / 午夜蓝</span><button class="button primary" data-appearance-close>完成，查看工作台</button></div></dialog>

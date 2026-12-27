@@ -1,0 +1,50 @@
+# Two independent reviewers inspect the same working tree concurrently.
+# The second reviewer joins the previous flow entry via parallel = true.
+task = "Audit the current code changes for regressions and missing tests. Leave product files unchanged."
+principles = """
+Use read-only inspection and local tests with disposable inputs.
+Include file paths, line numbers, expected behavior and a way to reproduce each finding.
+Distinguish verified results from checks you could not run.
+"""
+
+[council]
+workspace = "./workspace"
+order = ["maintainer", "logic-reviewer", "test-reviewer"]
+gate_role = "logic-reviewer"
+max_rounds = 1
+max_turns_per_run = 6
+gap_seconds = 15
+turn_timeout = 600
+
+[[roles]]
+name = "maintainer"
+cli = "claude"
+autonomy = "ask"
+prompt = "Identify the changed behavior, affected callers and acceptance criteria. Record the scope in your report."
+
+[[roles]]
+name = "logic-reviewer"
+cli = "codex"
+autonomy = "ask"
+visibility = "product_only"
+prompt = "Trace the changed logic and failure paths. Report concrete behavior changes and their impact."
+
+[[roles]]
+name = "test-reviewer"
+cli = "claude"
+autonomy = "ask"
+visibility = "product_only"
+prompt = "Check tests against the changed behavior. Demonstrate coverage gaps using minimal examples."
+
+[[flow]]
+role = "maintainer"
+prompt = "Inspect the diff and identify the intended behavior and existing checks."
+
+[[flow]]
+role = "logic-reviewer"
+prompt = "Check boundary conditions, error handling and compatibility with existing callers."
+
+[[flow]]
+role = "test-reviewer"
+parallel = true
+prompt = "Run the focused tests in isolation. Identify cases that would still pass with an incorrect implementation."

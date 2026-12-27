@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# cli-council 启动器:直接从仓库目录运行,不需要安装。软链到 PATH 里即可,例如:
+#   mkdir -p ~/.local/bin && ln -sf "$PWD/bin/council" ~/.local/bin/council
+SELF="${BASH_SOURCE[0]}"
+# 逐级解开软链:**不能用 readlink -f**——那是 GNU 扩展,macOS 自带的 BSD readlink 不认,
+# 取到空字符串后 HERE 会解析成别的目录,PYTHONPATH 指错、`council` 命令直接跑不起来
+# (2026-09-20 在给 Mac 推更新前的跨平台排查中发现;安装说明里推荐的正是软链到 ~/.local/bin)。
+while [ -L "$SELF" ]; do
+  target="$(readlink "$SELF")"
+  case "$target" in
+    /*) SELF="$target" ;;
+    *)  SELF="$(dirname "$SELF")/$target" ;;
+  esac
+done
+HERE="$(cd "$(dirname "$SELF")/.." && pwd)"
+export PYTHONPATH="$HERE${PYTHONPATH:+:$PYTHONPATH}"
+# Linux user-bin discovery runs once in council.tmuxio, also for python -m council.
+# Leave deliberately restricted paths alone. Finder includes both system directories.
+if [[ "$OSTYPE" == darwin* && ":$PATH:" == *:/usr/bin:* && ":$PATH:" == *:/bin:* ]]; then
+  for dir in /opt/homebrew/bin /usr/local/bin "$HOME/.local/bin" "$HOME/.kimi-code/bin"; do
+    case ":$PATH:" in
+      *":$dir:"*) ;;
+      *) PATH="$PATH:$dir" ;;
+    esac
+  done
+  export PATH
+  # macOS may ship an older /usr/bin/python3 ahead of Homebrew.
+  if [[ "$(command -v python3)" == /usr/bin/python3 ]]; then
+    for py in /opt/homebrew/bin/python3 /usr/local/bin/python3; do
+      if [[ -x "$py" ]]; then exec "$py" -m council "$@"; fi
+    done
+  fi
+fi
+exec python3 -m council "$@"
