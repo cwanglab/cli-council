@@ -1,4 +1,4 @@
-# Copyright (c) 2026 wanglab @ Heriot-Watt (Heriot-Watt University)
+# Copyright (c) 2026 cwanglab@HWU
 # SPDX-License-Identifier: LicenseRef-MITNC-1.1
 # Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
 # Original repository: https://github.com/cwanglab/cli-council
@@ -433,7 +433,7 @@ def _cmd_kill(_args) -> int:
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="council", description=__doc__)
     p.add_argument("-V", "--version", action="version",
-                   version=f"cli-council {__version__} — wanglab @ Heriot-Watt (LicenseRef-MITNC-1.1)")
+                   version=f"cli-council {__version__} — cwanglab@HWU (LicenseRef-MITNC-1.1)")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     r = sub.add_parser("run", help="run a council from a TOML template")

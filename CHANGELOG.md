@@ -2,6 +2,15 @@
 
 本页按版本汇总影响使用、兼容性和维护的改动。安装与模板示例见 [README](README.md)。
 
+## [0.17.3] - 2026-12-28
+
+- 源码和模板的版权管理信息（CMI）、LICENSE、NOTICE、CITATION.cff、`council --version`、
+  Studio 与经典控制台页脚及项目图片统一署名为 `cwanglab@HWU`。历史版本的存证保持原样。
+- 新增[贡献指南](CONTRIBUTING.md)、[安全报告流程](SECURITY.md)、GitHub 问题表单、
+  Pull Request 模板和 [Discussions 入口](https://github.com/cwanglab/cli-council/discussions)。
+- 中英文 README 新增可折叠的常见问题，以及 Stars、发布包下载量、访问量、明暗主题 Star History
+  和贡献者展示。统计仅在项目页展示，客户端不采集或上报使用数据。
+
 ## 0.17.2 · 2026-12-28
 
 - Studio 和经典控制台默认使用英文。顶栏可即时切换 EN / 中文，保留终端连接、当前页和未保存的草稿。
@@ -11,7 +20,7 @@
 ## 0.17.1 · 2026-12-28
 
 - 原创内容升级至 [MIT + No Capture License（MITNC-1.1）](LICENSE)，保留源码可用许可。
-  源码、启动脚本与示例模板加入 wanglab @ Heriot-Watt 的版权、SPDX 和文本与数据挖掘权利声明。
+  源码、启动脚本与示例模板加入实验室的版权、SPDX 和文本与数据挖掘权利声明。
   xterm.js 与 addon-fit 继续使用上游 MIT 许可。
 - 新增 [署名与再分发说明](NOTICE)、[引用元数据](CITATION.cff) 和[版本来源核验指南](PROVENANCE.md)。
 - `council -V` 和 `council --version` 显示版本、实验室与许可证。经典控制台和工作台页脚显示相同信息。

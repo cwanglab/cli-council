@@ -1,4 +1,4 @@
-# Copyright (c) 2026 wanglab @ Heriot-Watt (Heriot-Watt University)
+# Copyright (c) 2026 cwanglab@HWU
 # SPDX-License-Identifier: LicenseRef-MITNC-1.1
 # Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
 # Original repository: https://github.com/cwanglab/cli-council
@@ -56,7 +56,7 @@ CLI_CHOICES = ["claude", "codex", "agy", "kimi", "muse", "other", "echo"]   # ge
 # ------------------------------------------------------------------ template io
 # Form saves rebuild TOML from fields. Keep the notice on shipped examples
 # and their copies without adding a copyright claim to personal templates.
-_TEMPLATE_NOTICE = """# Copyright (c) 2026 wanglab @ Heriot-Watt (Heriot-Watt University)
+_TEMPLATE_NOTICE = """# Copyright (c) 2026 cwanglab@HWU
 # SPDX-License-Identifier: LicenseRef-MITNC-1.1
 # Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
 # Original repository: https://github.com/cwanglab/cli-council
@@ -2803,7 +2803,7 @@ PAGE = r"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 
 <details class="logs"><summary>运行日志 / journal / 产出说明</summary>
  <pre id="weblog"></pre><pre id="journal"></pre><pre id="notes"></pre></details>
-<footer class="console-footer"><span class="council-credit">Cli-Council %VERSION% · wanglab @ Heriot-Watt · MITNC-1.1</span></footer>
+<footer class="console-footer"><span class="council-credit">Cli-Council %VERSION% · cwanglab@HWU · MITNC-1.1</span></footer>
 <script>
 UI.mount();
 const $=id=>document.getElementById(id);

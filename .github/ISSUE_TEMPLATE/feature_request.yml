@@ -1,0 +1,24 @@
+name: Feature request
+description: Propose a change to a playbook, Studio or the CLI.
+body:
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Workflow and problem
+      description: Which step is difficult today? Describe the task with a small, sanitized example.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed playbook, Studio or CLI behavior
+      description: Show the input, the action and the result you would expect. When should the operator take over?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Which existing command, template or manual workaround comes closest? Where does it fall short?
+    validations:
+      required: true

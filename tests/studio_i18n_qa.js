@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 wanglab @ Heriot-Watt (Heriot-Watt University)
+ * Copyright (c) 2026 cwanglab@HWU
  * SPDX-License-Identifier: LicenseRef-MITNC-1.1
  * Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
  * Original repository: https://github.com/cwanglab/cli-council
@@ -27,6 +27,12 @@ async (page, base) => {
   const sizes = [[320,568],[390,844],[480,640],[650,800],[768,1024],[844,390],
     [1024,600],[1440,900],[1920,1080],[2560,914],[3440,1440]];
   const toggle = lang => page.locator('[data-lang="' + lang + '"]').click();
+  async function verifyCredit(label) {
+    const credit = page.locator('footer .council-credit');
+    check(await credit.isVisible() &&
+      await credit.innerText() === 'Cli-Council 0.17.3 · cwanglab@HWU · MITNC-1.1',
+      label + ' shows the release, lab and license in the footer');
+  }
   async function open(path, lang) {
     await page.goto(base + path);
     await page.waitForFunction(() => document.querySelector('#x_reviewer .xterm-rows')
@@ -38,6 +44,7 @@ async (page, base) => {
       path + ' indicates the active language');
     check(await page.locator('#go').innerText() === (lang === 'en' ? '▶ Start (Auto)' : '▶ 启动(全自动)'),
       path + ' renders the correct primary action');
+    await verifyCredit(path + ' ' + lang);
   }
   async function verify(label, lang) {
     const info = await page.evaluate(() => {
@@ -139,6 +146,7 @@ async (page, base) => {
     });
     for (const lang of ['zh','en']) {
       await toggle(lang);
+      await verifyCredit(path + ' switched to ' + lang);
       const after = await page.evaluate(() => {
         const old = window.beforeSwitch;
         return {lang:document.documentElement.lang, saved:localStorage.getItem('cli-council-lang'),

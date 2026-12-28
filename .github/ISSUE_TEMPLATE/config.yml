@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: GitHub Discussions (Questions, Playbooks & Ideas)
+    url: https://github.com/cwanglab/cli-council/discussions
+    about: Ask questions, share custom playbooks, or discuss ideas with the community.
+  - name: Security Policy
+    url: https://github.com/cwanglab/cli-council/blob/main/SECURITY.md
+    about: Report security vulnerabilities privately instead of opening a public issue.

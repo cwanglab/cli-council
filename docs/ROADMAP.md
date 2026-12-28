@@ -30,3 +30,5 @@ Cli-Council 在 macOS 和 Linux 上调度可随时接管的本地 CLI。开发�
 新功能应保留命令行入口、离线验证和手动接管能力。默认服务仅限本机。
 新增适配器必须说明如何识别目标进程、空闲输入框、权限对话框、额度限制和已退出会话。
 认证、账号管理和全局配置由各 CLI 自行负责。请使用合成数据提交回归样例，参考 [GUI 验证指南](GUI-VALIDATION.md)。
+提交改动前请阅读[贡献指南](../CONTRIBUTING.md)。剧本和设计建议可在
+[Discussions](https://github.com/cwanglab/cli-council/discussions) 讨论，安全问题请按[安全政策](../SECURITY.md)私下报告。

@@ -22,8 +22,9 @@ docs/DESIGN-QA.md; never change credentials or global CLI configuration.
   Claude-generated changes line by line, including tests and configuration.
   Apply the same checks to all contributions. Trace commands, shell quoting,
   credential boundaries, hooks and dependency changes before running them.
-- Preserve LICENSE, NOTICE, file headers and third-party notices. Leave the
-  vendored xterm files intact unless performing a reviewed upstream upgrade.
+- Preserve LICENSE, NOTICE, file headers and third-party notices. Follow the
+  `Copyright (c) 2026 cwanglab@HWU` header convention in [CONTRIBUTING.md](CONTRIBUTING.md).
+  Leave the vendored xterm files intact unless performing a reviewed upstream upgrade.
 
 ## Current GUI change
 
@@ -55,8 +56,9 @@ with POST requests casually mocked: even the existing GET `/api/models` can run
 model-discovery commands, and `/api/roles` can read local CLI defaults.
 
 Run automated browser QA headlessly against a second fixture port (8781), not
-the user's visible preview (8780). `tests/studio_headless_qa.cjs` runs all three browser
-suites. Never give the user a Playwright page with a fixed emulation viewport:
+the user's visible preview (8780). `tests/studio_headless_qa.cjs` covers both languages,
+terminal controls, scrolling and live language changes. Never give the user a
+Playwright page with a fixed emulation viewport:
 use a normal browser tab or a new context with `viewport: null`. Native-window
 width and document width must agree; comparing only `innerWidth` is insufficient.
 
