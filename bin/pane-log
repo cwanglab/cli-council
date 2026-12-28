@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 wanglab @ Heriot-Watt (Heriot-Watt University)
+# SPDX-License-Identifier: LicenseRef-MITNC-1.1
+# Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+# Original repository: https://github.com/cwanglab/cli-council
+
 """窗格日志写入器(tmux pipe-pane 的目标):丢掉纯装饰的重绘,并给文件封顶。
 
 部分 CLI 会不停重绘状态栏和装饰动画。原样保存所有转义序列会耗尽磁盘，

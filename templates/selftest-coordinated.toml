@@ -1,3 +1,8 @@
+# Copyright (c) 2026 wanglab @ Heriot-Watt (Heriot-Watt University)
+# SPDX-License-Identifier: LicenseRef-MITNC-1.1
+# Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+# Original repository: https://github.com/cwanglab/cli-council
+
 # 导演模式零风险自测:echo coordinator + 两个 echo 角色。验证「coordinator 逐步决策下一个
 # 发言者(脚本化剧本: alpha → beta → alpha 再次发言) → 收敛闸门 → 最终答案落盘」全链路。
 # 不接触任何 AI 服务。注:导演模式下 max_rounds/until_converge 不生效(对话由决策驱动,

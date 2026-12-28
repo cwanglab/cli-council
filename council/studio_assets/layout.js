@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2026 wanglab @ Heriot-Watt (Heriot-Watt University)
+ * SPDX-License-Identifier: LicenseRef-MITNC-1.1
+ * Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+ * Original repository: https://github.com/cwanglab/cli-council
+ */
+
 /* Move the existing controls, rather than duplicating their state or event handlers. */
 (() => {
   'use strict';
@@ -48,6 +55,7 @@
   const logs=source.querySelector('details.logs');logs.open=true;
   moveId('notes','studio-notes-slot');
   move(logs,'studio-history-slot');
+  document.querySelector('.studio-app .statusbar').prepend(source.querySelector('.council-credit'));
   // Remaining nodes contain original headings / explanatory text, not controls.
   // Leave unexpected controls visible instead of silently dropping future additions.
   if(source.querySelector(interactive))move(source,'studio-extra-slot');

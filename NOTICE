@@ -1,0 +1,33 @@
+Cli-Council
+Copyright (c) 2026 wanglab @ Heriot-Watt (Heriot-Watt University)
+Canonical Source: https://github.com/cwanglab/cli-council
+License: MIT + No Capture License (MITNC-1.1) · Source-Available
+SPDX-License-Identifier: LicenseRef-MITNC-1.1
+
+Mandatory attribution and copyright management information (CMI)
+
+Every copy, fork, redistribution, packaged skill or bundle, and substantial
+derivative MUST retain LICENSE, this NOTICE and all file-level copyright
+and SPDX notices. These identifiers and the rights reservations in the
+file headers are linked to Section 1 of LICENSE.
+
+Removing, obscuring or altering these notices without authorization violates
+Section 1 of LICENSE. They identify the work, its copyright holder and the
+terms of use under 17 U.S.C. § 1202(c). Unauthorized removal, alteration or
+distribution may also violate 17 U.S.C. § 1202(b) when its knowledge and
+intent requirements are met, and applicable copyright laws worldwide.
+
+Name and affiliation
+
+Derivatives and third-party redistributions must not imply endorsement by
+or affiliation with wanglab @ Heriot-Watt or Heriot-Watt University. Do not
+present unmodified or lightly rebranded copies as original independent work.
+
+Third-party components
+
+MITNC-1.1 applies only to Cli-Council's own work. The following components
+retain their upstream MIT licenses and copyright notices. Keep both notices
+with the components.
+
+  xterm.js          MIT   council/vendor/xterm/LICENSE.xterm
+  @xterm/addon-fit  MIT   council/vendor/xterm/LICENSE.addon-fit

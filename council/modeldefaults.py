@@ -1,3 +1,8 @@
+# Copyright (c) 2026 wanglab @ Heriot-Watt (Heriot-Watt University)
+# SPDX-License-Identifier: LicenseRef-MITNC-1.1
+# Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+# Original repository: https://github.com/cwanglab/cli-council
+
 """各家默认模型:角色(或 coordinator)没写 model 时用哪个。
 
 存在本机 ~/.config/cli-council/model-defaults.json,所有模板通用、不进仓库;在网页「运行配置」里设置。

@@ -1,3 +1,8 @@
+# Copyright (c) 2026 wanglab @ Heriot-Watt (Heriot-Watt University)
+# SPDX-License-Identifier: LicenseRef-MITNC-1.1
+# Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+# Original repository: https://github.com/cwanglab/cli-council
+
 # Claude implements the task. Codex reviews the files independently.
 # Run with --workspace PATH and --task TEXT or --task-file FILE.
 # These are real CLI sessions. Use a selftest template for an offline run.

@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2026 wanglab @ Heriot-Watt (Heriot-Watt University)
+ * SPDX-License-Identifier: LicenseRef-MITNC-1.1
+ * Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+ * Original repository: https://github.com/cwanglab/cli-council
+ */
+
 /* Council's original controls, placed inside the approved five-palette shell. */
 .studio-banner{height:30px;padding:0 22px;display:flex;gap:10px;align-items:center;background:var(--surface);color:var(--muted);font-size:10px;border-bottom:1px solid var(--line)}
 .studio-banner b{font:10px var(--mono);color:var(--secondary)}.studio-banner a{margin-left:auto}
@@ -89,6 +96,8 @@
 .studio-app #studio-feedback-slot [style*="color:"]{color:var(--muted)!important}.studio-app #fbtext{width:100%!important}
 .studio-app .pill{color:var(--muted);background:var(--surface);font-size:10px}.studio-app .pill.on{background:var(--success-tint);color:var(--green)}
 .studio-app .statusbar{font-size:9px}.studio-app #studio-extra-slot:not(:empty){margin-top:20px;border:1px solid var(--warning-line);padding:15px}
+.studio-app .statusbar .council-credit{display:block;white-space:nowrap;color:var(--muted);font:11px/1.4 -apple-system,system-ui,sans-serif}
+@media(max-width:400px){.studio-app .statusbar{justify-content:center}.studio-app .statusbar a{display:none}}
 #appearance-modal{font-size:12px}.theme-options{margin-top:20px}.appearance-footer>span{font-size:10px;color:var(--muted)}
 /* With auto-sized grid rows, flex:1 can expand a pre to its full scrollback
    after a hidden page is restored. Keep a bounded terminal scrollport. */

@@ -2,6 +2,16 @@
 
 本页按版本汇总影响使用、兼容性和维护的改动。安装与模板示例见 [README](README.md)。
 
+## 0.17.1 · 2026-12-28
+
+- 原创内容升级至 [MIT + No Capture License（MITNC-1.1）](LICENSE)，保留源码可用许可。
+  源码、启动脚本与示例模板加入 wanglab @ Heriot-Watt 的版权、SPDX 和文本与数据挖掘权利声明。
+  xterm.js 与 addon-fit 继续使用上游 MIT 许可。
+- 新增 [署名与再分发说明](NOTICE)、[引用元数据](CITATION.cff) 和[版本来源核验指南](PROVENANCE.md)。
+- `council -V` 和 `council --version` 显示版本、实验室与许可证。经典控制台和工作台页脚显示相同信息。
+- 随仓库提供 `.githooks/` 与 CI 检查，过滤 AI 署名，检查提交身份、消息和受版本控制的文件。
+- 更新中英文项目指南、工作流程图和界面展示。
+
 ## 0.17.0 · 2026-12-27
 
 macOS 与 Linux 统一使用同一版本、模板格式、暂停协议和终端接口。

@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+# Copyright (c) 2026 wanglab @ Heriot-Watt (Heriot-Watt University)
+# SPDX-License-Identifier: LicenseRef-MITNC-1.1
+# Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+# Original repository: https://github.com/cwanglab/cli-council
+
 # cli-council 启动器:直接从仓库目录运行,不需要安装。软链到 PATH 里即可,例如:
 #   mkdir -p ~/.local/bin && ln -sf "$PWD/bin/council" ~/.local/bin/council
 SELF="${BASH_SOURCE[0]}"

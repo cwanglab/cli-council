@@ -4,6 +4,27 @@ Cli-Council orchestrates persistent, real tmux CLI sessions. It does not replace
 the CLIs or call model APIs. Follow the existing constraints in README.md and
 docs/DESIGN-QA.md; never change credentials or global CLI configuration.
 
+## Attribution and security rules
+
+- Never credit an AI tool as author, committer or co-author. Omit AI trailers,
+  generator signatures and assistant session IDs from commits and tracked files.
+  Preserve human credits and legitimate discussion of supported CLIs.
+- In a dedicated clone, enable the reviewed hooks with
+  `git config core.hooksPath .githooks`. In a shared worktree, check the existing
+  hooks policy first because repository configuration can affect other worktrees.
+  The message hooks strip AI credits and reject AI identities. The push hook
+  checks the proposed Git history, including plumbing commits and tracked files.
+- Run `python3 -I scripts/git_ai_guard.py check HEAD` in a full checkout before
+  release. Require the `attribution` CI job on protected branches, restrict direct
+  pushes and review changes to the workflow, hooks and guard. Local hooks can be
+  disabled and a push workflow runs after GitHub accepts the push.
+- No backdoors, covert network calls, hidden instructions or telemetry. Review
+  Claude-generated changes line by line, including tests and configuration.
+  Apply the same checks to all contributions. Trace commands, shell quoting,
+  credential boundaries, hooks and dependency changes before running them.
+- Preserve LICENSE, NOTICE, file headers and third-party notices. Leave the
+  vendored xterm files intact unless performing a reviewed upstream upgrade.
+
 ## Current GUI change
 
 - Read `docs/GUI-HANDOFF-2026-09-22.md` before changing the GUI.

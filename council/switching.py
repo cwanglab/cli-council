@@ -1,3 +1,8 @@
+# Copyright (c) 2026 wanglab @ Heriot-Watt (Heriot-Watt University)
+# SPDX-License-Identifier: LicenseRef-MITNC-1.1
+# Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+# Original repository: https://github.com/cwanglab/cli-council
+
 """会话内换模型 / effort —— 不重启、不丢上下文(2026-10-09)。
 
 此前网页的「应用并重启」= 杀掉会话按新命令重开,角色已有的对话全丢。各 CLI 其实都能在会话里换,但只能走

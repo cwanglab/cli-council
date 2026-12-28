@@ -1,3 +1,8 @@
+# Copyright (c) 2026 wanglab @ Heriot-Watt (Heriot-Watt University)
+# SPDX-License-Identifier: LicenseRef-MITNC-1.1
+# Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+# Original repository: https://github.com/cwanglab/cli-council
+
 # 零风险自测:三个本地 python-REPL 角色,不接触任何 AI 服务、不消耗任何额度。
 # 运行:  python3 -m council run templates/selftest.toml
 task = "Selftest: verify dispatch, completion detection, report files and convergence — no AI involved."

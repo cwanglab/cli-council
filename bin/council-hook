@@ -1,4 +1,9 @@
 #!/bin/sh
+# Copyright (c) 2026 wanglab @ Heriot-Watt (Heriot-Watt University)
+# SPDX-License-Identifier: LicenseRef-MITNC-1.1
+# Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+# Original repository: https://github.com/cwanglab/cli-council
+
 # cli-council 事件钩子:把 CLI 自己发出的生命周期事件(JSON,来自 stdin)追加一行到角色的事件日志。
 #
 # 为什么要它:引擎此前**只能靠读屏**判断角色在干什么——

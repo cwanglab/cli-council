@@ -1,3 +1,8 @@
+# Copyright (c) 2026 wanglab @ Heriot-Watt (Heriot-Watt University)
+# SPDX-License-Identifier: LicenseRef-MITNC-1.1
+# Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+# Original repository: https://github.com/cwanglab/cli-council
+
 # 剧本模式零风险自测(无 coordinator,纯用户剧本):三次出场,alpha 出场两次且
 # 每次出场的默认 prompt 不同(STEP-A1 / STEP-A2 标记)——验证"每次出场独立默认 prompt"
 # 逐字送达对应 turn。门控:无 review/product_only 角色→回退"最后发言者 APPROVE"。

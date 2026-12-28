@@ -1,3 +1,8 @@
+# Copyright (c) 2026 wanglab @ Heriot-Watt (Heriot-Watt University)
+# SPDX-License-Identifier: LicenseRef-MITNC-1.1
+# Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+# Original repository: https://github.com/cwanglab/cli-council
+
 """CLI 事件通道:让角色的 CLI 主动汇报状态,替代"读屏猜"。
 
 引擎原本只有一个信号源——tmux 窗格的字符画面。就绪/忙/等人/本轮是否结束全靠正则识别界面,

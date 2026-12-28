@@ -3,6 +3,22 @@ on:
   push:
   pull_request:
 jobs:
+  attribution:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Inspect commit identities, messages and tracked files
+        run: python3 -I scripts/git_ai_guard.py check HEAD
+      - name: Test Git hooks and release metadata
+        run: python3 -B -m unittest tests.test_git_ai_guard tests.test_release_metadata -v
   selftest:
     strategy:
       fail-fast: false

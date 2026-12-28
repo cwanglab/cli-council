@@ -1,3 +1,8 @@
+# Copyright (c) 2026 wanglab @ Heriot-Watt (Heriot-Watt University)
+# SPDX-License-Identifier: LicenseRef-MITNC-1.1
+# Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+# Original repository: https://github.com/cwanglab/cli-council
+
 """各家 AI 还剩多少额度:只读各 CLI 自己留在本机的记录,不碰凭据、不调任何接口。
 
 目前只有 codex 把额度写进本机会话日志(~/.codex/sessions/<年>/<月>/<日>/rollout-*.jsonl 里

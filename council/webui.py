@@ -1,3 +1,8 @@
+# Copyright (c) 2026 wanglab @ Heriot-Watt (Heriot-Watt University)
+# SPDX-License-Identifier: LicenseRef-MITNC-1.1
+# Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+# Original repository: https://github.com/cwanglab/cli-council
+
 """Local web console for cli-council — stdlib only, binds 127.0.0.1 ONLY.
 
 v3: full template editing in the page (add/remove roles, per-role prompt/cli/command,
@@ -49,6 +54,15 @@ CLI_CHOICES = ["claude", "codex", "agy", "kimi", "muse", "other", "echo"]   # ge
 
 
 # ------------------------------------------------------------------ template io
+# Form saves rebuild TOML from fields. Keep the notice on shipped examples
+# and their copies without adding a copyright claim to personal templates.
+_TEMPLATE_NOTICE = """# Copyright (c) 2026 wanglab @ Heriot-Watt (Heriot-Watt University)
+# SPDX-License-Identifier: LicenseRef-MITNC-1.1
+# Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+# Original repository: https://github.com/cwanglab/cli-council
+"""
+
+
 def _template_mtimes() -> dict:
     """各模板在磁盘上的修改时间:页面据此发现"当前模板被别人改了"(如 coordinator 交稿后又改)。"""
     return {p.name: p.stat().st_mtime for p in (ROOT / "templates").glob("*.toml")}
@@ -146,6 +160,8 @@ def _template_json(name: str, with_revision: bool = False) -> dict:
                   "parallel": bool(f.get("parallel", False))}       # 与上一条同时跑(并行组,2026-11-23)
                  for f in data.get("flow", [])],
     }
+    if raw_bytes.startswith(_TEMPLATE_NOTICE.encode()):
+        out["retain_notice"] = True
     if with_revision:
         out["name"] = name
         out["revision"] = rev
@@ -159,6 +175,8 @@ def _tstr(s) -> str:
 def _serialize_template(d: dict) -> str:
     c, co, roles = d.get("council", {}), d.get("coordinator", {}), d.get("roles", [])
     L = ["# 由 cli-council 网页控制台保存", f"task = {_tstr(d.get('task', ''))}"]
+    if d.get("retain_notice"):
+        L.insert(0, _TEMPLATE_NOTICE)
     if d.get("principles", "").strip():
         L.append(f"principles = {_tstr(d['principles'])}")
     L.append("")
@@ -2569,6 +2587,7 @@ PAGE = r"""<!doctype html><html lang="zh"><head><meta charset="utf-8">
 <link rel="stylesheet" href="/vendor/xterm.css">
 <style>
  body{font:13px/1.5 -apple-system,"PingFang SC",sans-serif;margin:0;background:#101416;color:#dde5e9}
+ .console-footer{padding:8px 12px;color:#8a99a3;text-align:center;font-size:11px;white-space:nowrap}
  .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#171d21;
    border-bottom:1px solid #262f35;padding:10px 14px;position:sticky;top:0;z-index:5}
  .bar b{font-size:15px;margin-right:4px}
@@ -2592,7 +2611,7 @@ PAGE = r"""<!doctype html><html lang="zh"><head><meta charset="utf-8">
  .row input[type=number]{width:70px}
  .coord{border:1px dashed #35525e;border-radius:8px;padding:10px;margin-bottom:10px}
  .coord textarea{width:100%;min-height:64px;box-sizing:border-box}
- #rolecards{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:10px}
+ #rolecards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:10px}
  .rc{background:#12181c;border:1px solid #2a343b;border-radius:8px;padding:10px}
  .rc .rrow{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;align-items:center}
  .rc input.nm{width:110px;font-weight:700}.rc input.cmd{flex:1;font:11px ui-monospace,Menlo,monospace}
@@ -2758,6 +2777,7 @@ PAGE = r"""<!doctype html><html lang="zh"><head><meta charset="utf-8">
 
 <details class="logs"><summary>运行日志 / journal / 产出说明</summary>
  <pre id="weblog"></pre><pre id="journal"></pre><pre id="notes"></pre></details>
+<footer class="console-footer"><span class="council-credit">Cli-Council %VERSION% · wanglab @ Heriot-Watt · MITNC-1.1</span></footer>
 <script>
 const $=id=>document.getElementById(id);
 const CLIS=%CLIS%;
@@ -4180,7 +4200,7 @@ tickState();setInterval(tickState,2500);setInterval(tickTerms,1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){tickState();tickTerms();}});
 tickAgents();setInterval(tickAgents,2000);
 </script></body></html>"""
-PAGE = PAGE.replace("%CLIS%", json.dumps(CLI_CHOICES))
+PAGE = PAGE.replace("%CLIS%", json.dumps(CLI_CHOICES)).replace("%VERSION%", _VERSION)
 
 
 # ------------------------------------------------------------------ http layer
