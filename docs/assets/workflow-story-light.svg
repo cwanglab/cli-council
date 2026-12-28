@@ -220,25 +220,25 @@
 
     <!-- Option 1: Extend from Playbook End -->
     <g transform="translate(148, 11)">
-      <rect x="0" y="0" width="234" height="42" rx="6" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
+      <rect x="0" y="0" width="248" height="42" rx="6" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
       <text x="12" y="17" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Extend from Playbook End</text>
       <text x="12" y="33" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9" fill="#475569">append steps + resume --force</text>
     </g>
 
     <!-- Option 2: Branch from Any Step #K -->
-    <g transform="translate(394, 11)">
-      <rect x="0" y="0" width="286" height="42" rx="6" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
+    <g transform="translate(408, 11)">
+      <rect x="0" y="0" width="302" height="42" rx="6" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
       <text x="12" y="17" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Branch from Any Step #K</text>
       <text x="12" y="33" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9" fill="#475569">rounds/stepK · --from-step (Roadmap)</text>
     </g>
 
     <!-- Option 3: Start New Playbook -->
-    <g transform="translate(692, 11)">
-      <rect x="0" y="0" width="212" height="42" rx="6" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
+    <g transform="translate(722, 11)">
+      <rect x="0" y="0" width="234" height="42" rx="6" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
       <text x="12" y="17" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Start New Playbook</text>
       <text x="12" y="33" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9" fill="#475569">Save as (copy) · council plan</text>
     </g>
 
-    <text x="1056" y="36" text-anchor="end" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="10.5" font-weight="600" fill="#475569">wanglab @ Heriot-Watt</text>
+    <text x="1056" y="36" text-anchor="end" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="10.5" font-weight="600" fill="#475569">cwanglab@HWU</text>
   </g>
 </svg>

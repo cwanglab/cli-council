@@ -8,18 +8,23 @@
 
 <p align="center">
   <strong>Turn any complex task into an editable multi-LLM Playbook — written and directed by a Coordinator over real, persistent <code>tmux</code> CLIs, operable by humans or external AI agents.</strong><br>
-  <sub>Zero API keys · Zero config mutation · Full native CLI skills &amp; live takeover · Developed by <strong>wanglab @ Heriot-Watt</strong> (Heriot-Watt University)</sub>
+  <sub>Zero API keys · Zero config mutation · Full native CLI skills &amp; live takeover · Developed by <strong>cwanglab@HWU</strong> (Heriot-Watt University)</sub>
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Version-0.17.2-F97316?style=flat-square&labelColor=161B22" alt="Version 0.17.2"></a>
+  <a href="https://github.com/cwanglab/cli-council/stargazers"><img src="https://img.shields.io/github/stars/cwanglab/cli-council?style=flat-square&logo=github&label=Stars&color=f59e0b&labelColor=161b22" alt="GitHub Stars"></a>
+  <a href="https://github.com/cwanglab/cli-council/releases"><img src="https://img.shields.io/github/downloads/cwanglab/cli-council/total?style=flat-square&logo=github&label=Downloads&color=10b981&labelColor=161b22" alt="Release Downloads"></a>
+  <a href="https://github.com/cwanglab/cli-council"><img src="https://komarev.com/ghpvc/?username=cwanglab-cli-council&label=Views&color=38bdf8&style=flat-square" alt="README Views"></a>
+  <a href="https://github.com/cwanglab/cli-council/releases/latest"><img src="https://img.shields.io/github/v/release/cwanglab/cli-council?style=flat-square&label=Release&color=6366f1&labelColor=161b22" alt="Latest Release"></a><br>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MITNC--1.1-EA580C?style=flat-square&labelColor=161B22" alt="License MITNC-1.1"></a>
-  <a href="#supported-clis--platform-parity"><img src="https://img.shields.io/badge/Platform-macOS%20%C2%B7%20Linux-30363D?style=flat-square&labelColor=161B22" alt="Platform macOS and Linux"></a>
-  <a href="docs/GUI-VALIDATION.md"><img src="https://img.shields.io/badge/Tests-619%20passing-22C55E?style=flat-square&labelColor=161B22" alt="619 Tests Passing"></a>
-  <a href="PROVENANCE.md"><img src="https://img.shields.io/badge/Provenance-RFC%203161%20%C2%B7%20OpenTimestamps-30363D?style=flat-square&labelColor=161B22" alt="Provenance RFC 3161 and OpenTimestamps"></a>
+  <a href="#supported-clis--platform-parity"><img src="https://img.shields.io/badge/Platform-macOS%20%7C%20Linux-30363D?style=flat-square&labelColor=161B22" alt="Platform macOS and Linux"></a>
+  <a href="#quick-start-60-seconds"><img src="https://img.shields.io/badge/Python-3.11%2B-30363D?style=flat-square&labelColor=161B22" alt="Python 3.11+"></a>
+  <a href="docs/GUI-VALIDATION.md"><img src="https://img.shields.io/badge/Tests-619%2B%20passing-10B981?style=flat-square&labelColor=161B22" alt="619+ Tests Passing"></a>
+  <a href="#security-licensing--anti-misappropriation"><img src="https://img.shields.io/badge/Zero%20Telemetry-100%25%20Local-30363D?style=flat-square&labelColor=161B22" alt="Zero Telemetry 100% Local"></a>
 </p>
 
 <p align="center">
+  <sub>Passive GitHub &amp; badge counters only — Cli-Council itself runs 100% locally with zero client telemetry.</sub><br>
   <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a>
 </p>
 
@@ -304,18 +309,85 @@ Cli-Council ships unified behavior across **macOS** and **Linux** (including hea
 
 ---
 
+## FAQ
+
+<details>
+<summary><strong>Does Cli-Council require API keys or risk account bans?</strong></summary>
+
+No. Cli-Council never asks for API keys, never scrapes credentials, never proxies OAuth tokens, and never modifies your global CLI configuration. It drives your official, already-authenticated local CLIs inside an isolated `tmux` socket (`tmux -L cli-council`) with an enforced ban-safe pacing floor (`15–25s` default + random jitter, `≥ 8s` hard floor) so traffic matches real human terminal cadence.
+
+</details>
+
+<details>
+<summary><strong>How is Cli-Council different from CrewAI, AutoGPT, or LangGraph?</strong></summary>
+
+API agent frameworks wrap raw HTTP model endpoints, charge per-token API bills, and re-implement simplified tool loops that strip away your coding CLI's native skills, sandboxes, MCP servers, and compaction logic. Cli-Council is a zero-dependency Python stdlib orchestrator that drives real interactive coding CLIs in inspectable `tmux` panes — letting humans or external AI agents pause, interject, inspect diffs, or attach directly to any live pane mid-run.
+
+</details>
+
+<details>
+<summary><strong>Does Cli-Council collect telemetry or send usage data?</strong></summary>
+
+Never. Cli-Council runs 100% locally on `127.0.0.1` loopback with zero analytics beacons, zero phone-home calls, and zero usage tracking. The Stars, Release Downloads, and Views counters displayed in this README are passive GitHub and badge counters only.
+
+</details>
+
+<details>
+<summary><strong>Can I resume, extend, or branch a playbook from any step?</strong></summary>
+
+Yes. Today you can resume interrupted runs (`council resume`), extend a finished playbook from the end (append steps + `council resume --force`), duplicate into a new playbook (`Save as (copy)` / `council plan`), or fork from any earlier step's persisted artifacts under `.council/runs/<id>/rounds/<stepK>/`. First-class `--from-step` branching and one-click Studio branch graphs are tracked in [`docs/ROADMAP.md`](docs/ROADMAP.md).
+
+</details>
+
+<details>
+<summary><strong>Why is Cli-Council licensed under MITNC-1.1 instead of standard MIT?</strong></summary>
+
+`MITNC-1.1` (MIT + No Capture License) keeps Cli-Council permissive for individuals, academic researchers, and internal engineering teams while explicitly prohibiting closed-source capture or rebranded commercial repackaging without authorization. Authorship and release integrity are backed by [`NOTICE`](NOTICE), [`CITATION.cff`](CITATION.cff), and cryptographic timestamps in [`PROVENANCE.md`](PROVENANCE.md).
+
+</details>
+
+---
+
+## Community, Star History & Contributors
+
+<p align="center">
+  <a href="https://github.com/cwanglab/cli-council/discussions"><strong>GitHub Discussions</strong></a> ·
+  <a href="CONTRIBUTING.md"><strong>Contributing Guide</strong></a> ·
+  <a href="SECURITY.md"><strong>Security Policy</strong></a> ·
+  <a href="docs/ROADMAP.md"><strong>Roadmap</strong></a> ·
+  <a href="PROVENANCE.md"><strong>Provenance &amp; Timestamps</strong></a>
+</p>
+
+<p align="center">
+  <a href="https://www.star-history.com/#cwanglab/cli-council&Date">
+   <picture>
+     <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=cwanglab/cli-council&type=Date&theme=dark" />
+     <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=cwanglab/cli-council&type=Date" />
+     <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=cwanglab/cli-council&type=Date" width="760" />
+   </picture>
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/cwanglab/cli-council/graphs/contributors">
+    <img src="https://contrib.rocks/image?repo=cwanglab/cli-council" alt="Contributors" />
+  </a>
+</p>
+
+---
+
 ## Academic Attribution & Citation
 
-Cli-Council is developed and maintained by **wanglab @ Heriot-Watt** (**Heriot-Watt University**).
+Cli-Council is developed and maintained by **cwanglab@HWU** (**Heriot-Watt University**).
 
 If you use Cli-Council in academic research, technical reports, benchmarks, or engineering evaluations, please cite this repository using GitHub's **"Cite this repository"** button (powered by [`CITATION.cff`](CITATION.cff)) or the BibTeX entry below:
 
 ```bibtex
-@software{wanglab_cli_council_2026,
-  author       = {{wanglab @ Heriot-Watt}},
+@software{cwanglab_cli_council_2026,
+  author       = {{cwanglab@HWU}},
   title        = {{Cli-Council: Ban-Safe, Zero-API Multi-CLI Orchestration over tmux}},
   institution  = {Heriot-Watt University},
-  version      = {0.17.2},
+  version      = {0.17.3},
   year         = {2026},
   url          = {https://github.com/cwanglab/cli-council},
   license      = {LicenseRef-MITNC-1.1}
@@ -332,6 +404,13 @@ If you use Cli-Council in academic research, technical reports, benchmarks, or e
 | [`docs/GUI-HANDOFF-2026-09-22.md`](docs/GUI-HANDOFF-2026-09-22.md) | Studio & WebUI architecture, DOM reuse contract, and operator guide |
 | [`docs/GUI-VALIDATION.md`](docs/GUI-VALIDATION.md) | Reproducible Python, Node VM, private tmux, and headless Playwright QA commands |
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | Active engineering priorities (incl. `--from-step` branching & one-click continuation) |
-| [`CHANGELOG.md`](CHANGELOG.md) | Release history from `0.10` through `0.17.2` |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`SECURITY.md`](SECURITY.md) | Local dev workflow, attribution guard policy, and private vulnerability disclosure |
+| [`CHANGELOG.md`](CHANGELOG.md) | Release history from `0.10` through `0.17.3` |
 | [`PROVENANCE.md`](PROVENANCE.md) | Cryptographic release hashes, RFC 3161 `.tsr`, OpenTimestamps `.ots`, SWHID, and Zenodo DOI |
 | [`NOTICE`](NOTICE) · [`CITATION.cff`](CITATION.cff) · [`LICENSE`](LICENSE) | Attribution, CMI notice, academic citation metadata, and `MITNC-1.1` license |
+
+---
+
+<p align="center">
+  <sub>Built by <strong>cwanglab@HWU</strong> (Heriot-Watt University) · MITNC-1.1 · Zero Client Telemetry</sub>
+</p>

@@ -8,18 +8,23 @@
 
 <p align="center">
   <strong>把复杂任务写成一份可编辑的多模型剧本（Playbook），由 Coordinator 担任编剧与导演，在真实 <code>tmux</code> CLI 会话中实现真正的多智能体协同 —— 人类与外部 AI 代理均可全程操控。</strong><br>
-  <sub>零 API 密钥 · 零全局配置改动 · 完整保留原生 Skills 与实时接管 · 由 <strong>wanglab @ Heriot-Watt</strong>（赫瑞-瓦特大学 · Heriot-Watt University）研发维护</sub>
+  <sub>零 API 密钥 · 零全局配置改动 · 完整保留原生 Skills 与实时接管 · 由 <strong>cwanglab@HWU</strong>（赫瑞-瓦特大学 · Heriot-Watt University）研发维护</sub>
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Version-0.17.2-F97316?style=flat-square&labelColor=161B22" alt="版本 0.17.2"></a>
+  <a href="https://github.com/cwanglab/cli-council/stargazers"><img src="https://img.shields.io/github/stars/cwanglab/cli-council?style=flat-square&logo=github&label=Stars&color=f59e0b&labelColor=161b22" alt="GitHub Stars"></a>
+  <a href="https://github.com/cwanglab/cli-council/releases"><img src="https://img.shields.io/github/downloads/cwanglab/cli-council/total?style=flat-square&logo=github&label=Downloads&color=10b981&labelColor=161b22" alt="发布下载量"></a>
+  <a href="https://github.com/cwanglab/cli-council"><img src="https://komarev.com/ghpvc/?username=cwanglab-cli-council&label=Views&color=38bdf8&style=flat-square" alt="README 浏览量"></a>
+  <a href="https://github.com/cwanglab/cli-council/releases/latest"><img src="https://img.shields.io/github/v/release/cwanglab/cli-council?style=flat-square&label=Release&color=6366f1&labelColor=161b22" alt="最新版本"></a><br>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MITNC--1.1-EA580C?style=flat-square&labelColor=161B22" alt="许可证 MITNC-1.1"></a>
-  <a href="#支持的-cli-与跨平台能力"><img src="https://img.shields.io/badge/Platform-macOS%20%C2%B7%20Linux-30363D?style=flat-square&labelColor=161B22" alt="支持 macOS 与 Linux"></a>
-  <a href="docs/GUI-VALIDATION.md"><img src="https://img.shields.io/badge/Tests-619%20passing-22C55E?style=flat-square&labelColor=161B22" alt="619 项测试通过"></a>
-  <a href="PROVENANCE.md"><img src="https://img.shields.io/badge/Provenance-RFC%203161%20%C2%B7%20OpenTimestamps-30363D?style=flat-square&labelColor=161B22" alt="RFC 3161 与 OpenTimestamps 存证"></a>
+  <a href="#支持的-cli-与跨平台能力"><img src="https://img.shields.io/badge/Platform-macOS%20%7C%20Linux-30363D?style=flat-square&labelColor=161B22" alt="支持 macOS 与 Linux"></a>
+  <a href="#60-秒快速开始"><img src="https://img.shields.io/badge/Python-3.11%2B-30363D?style=flat-square&labelColor=161B22" alt="Python 3.11+"></a>
+  <a href="docs/GUI-VALIDATION.md"><img src="https://img.shields.io/badge/Tests-619%2B%20passing-10B981?style=flat-square&labelColor=161B22" alt="619+ 项测试通过"></a>
+  <a href="#安全边界许可协议与防盗存证"><img src="https://img.shields.io/badge/Zero%20Telemetry-100%25%20Local-30363D?style=flat-square&labelColor=161B22" alt="零遥测 100% 本地运行"></a>
 </p>
 
 <p align="center">
+  <sub>以上 Stars / Downloads / Views 仅为 GitHub 与徽章被动计数 —— Cli-Council 本身 100% 本地运行、零客户端遥测。</sub><br>
   <a href="README.md">English</a> · <strong>简体中文</strong>
 </p>
 
@@ -304,18 +309,85 @@ Cli-Council 在 **macOS** 与 **Linux** 上保持统一的版本、模板格式�
 
 ---
 
+## 常见问题（FAQ）
+
+<details>
+<summary><strong>Cli-Council 需要 API Key 吗？会有账号封禁风险吗？</strong></summary>
+
+不需要。Cli-Council 不索要任何 API Key、不抓取凭据、不代理 OAuth/Token，也绝不修改各 CLI 的全局配置。它在独立的 `tmux` 套接字（`tmux -L cli-council`）中直接驱动你本机已登录的官方 CLI，并强制执行防封号节奏地板（默认 `15–25s` + 随机抖动，底层 `≥ 8s` 硬地板），使交互节奏贴近真实人工终端操作。
+
+</details>
+
+<details>
+<summary><strong>Cli-Council 与 CrewAI、AutoGPT 或 LangGraph 有什么区别？</strong></summary>
+
+传统 API Agent 框架通过封装模型 HTTP 接口按 Token 计费，并重新拼凑工具循环，丢掉了各大编码 CLI 原生自带的 Skills、沙箱、MCP 服务和上下文压缩机制。Cli-Council 是零第三方依赖的 Python 标准库编排引擎，在透明可观察的 `tmux` 窗格中直接驱动真实交互式 CLI —— 人类或外部 AI 代理可在运行中随时暂停、插话、查看 diff 或直接接管任意终端。
+
+</details>
+
+<details>
+<summary><strong>Cli-Council 会收集遥测或上报使用数据吗？</strong></summary>
+
+绝不收集。Cli-Council 100% 运行在本机 `127.0.0.1` 回环地址上，零遥测、零埋点、零外部上报。README 顶部展示的 Stars、Release Downloads 与 Views 仅为 GitHub 及徽章平台的被动统计计数。
+
+</details>
+
+<details>
+<summary><strong>可以从任意步骤断点续跑、追加延伸或分叉一个剧本吗？</strong></summary>
+
+可以。当前版本支持中断续跑（`council resume`）、完工后从末尾追加步骤继续执行（追加步骤 + `council resume --force`）、另存为新剧本（`另存(复制)` / `council plan`），以及基于 `.council/runs/<id>/rounds/<stepK>/` 落盘产物从任意历史步骤发起新探索；原生 `--from-step` 参数与 Studio 一键分支图已列入 [`docs/ROADMAP.md`](docs/ROADMAP.md)。
+
+</details>
+
+<details>
+<summary><strong>为什么采用 MITNC-1.1 许可证而不是标准 MIT？</strong></summary>
+
+`MITNC-1.1`（MIT + No Capture License）对个人开发者、学术研究与工程团队保持宽松可用，同时明确禁止未经授权的闭源圈占或换皮商业打包转售；署名与版本真实性由 [`NOTICE`](NOTICE)、[`CITATION.cff`](CITATION.cff) 以及 [`PROVENANCE.md`](PROVENANCE.md) 中的密码学时间戳共同保障。
+
+</details>
+
+---
+
+## 社区、Star 趋势与贡献者
+
+<p align="center">
+  <a href="https://github.com/cwanglab/cli-council/discussions"><strong>GitHub Discussions</strong></a> ·
+  <a href="CONTRIBUTING.md"><strong>贡献指南</strong></a> ·
+  <a href="SECURITY.md"><strong>安全策略</strong></a> ·
+  <a href="docs/ROADMAP.md"><strong>路线图</strong></a> ·
+  <a href="PROVENANCE.md"><strong>来源与时间戳存证</strong></a>
+</p>
+
+<p align="center">
+  <a href="https://www.star-history.com/#cwanglab/cli-council&Date">
+   <picture>
+     <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=cwanglab/cli-council&type=Date&theme=dark" />
+     <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=cwanglab/cli-council&type=Date" />
+     <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=cwanglab/cli-council&type=Date" width="760" />
+   </picture>
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/cwanglab/cli-council/graphs/contributors">
+    <img src="https://contrib.rocks/image?repo=cwanglab/cli-council" alt="Contributors" />
+  </a>
+</p>
+
+---
+
 ## 学术署名与引用
 
-Cli-Council 由 **wanglab @ Heriot-Watt**（**赫瑞-瓦特大学 · Heriot-Watt University**）研发维护。
+Cli-Council 由 **cwanglab@HWU**（**赫瑞-瓦特大学 · Heriot-Watt University**）研发维护。
 
 如在学术论文、技术报告、基准评测或工程研究中使用 Cli-Council，请通过 GitHub 页面右侧的 **Cite this repository**（基于 [`CITATION.cff`](CITATION.cff)）或以下 BibTeX 条目引用：
 
 ```bibtex
-@software{wanglab_cli_council_2026,
-  author       = {{wanglab @ Heriot-Watt}},
+@software{cwanglab_cli_council_2026,
+  author       = {{cwanglab@HWU}},
   title        = {{Cli-Council: Ban-Safe, Zero-API Multi-CLI Orchestration over tmux}},
   institution  = {Heriot-Watt University},
-  version      = {0.17.2},
+  version      = {0.17.3},
   year         = {2026},
   url          = {https://github.com/cwanglab/cli-council},
   license      = {LicenseRef-MITNC-1.1}
@@ -332,6 +404,13 @@ Cli-Council 由 **wanglab @ Heriot-Watt**（**赫瑞-瓦特大学 · Heriot-Watt
 | [`docs/GUI-HANDOFF-2026-09-22.md`](docs/GUI-HANDOFF-2026-09-22.md) | 工作台与经典控制台复用边界及操作说明 |
 | [`docs/GUI-VALIDATION.md`](docs/GUI-VALIDATION.md) | Python 合约、Node VM、私有 tmux 与无头 Playwright 验证步骤 |
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | 演进路线图（含 `--from-step` 步骤分支与收敛后一键续写）与贡献边界 |
-| [`CHANGELOG.md`](CHANGELOG.md) | `0.10` 至 `0.17.2` 版本更新日志 |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`SECURITY.md`](SECURITY.md) | 本地开发与测试规范、零 AI 署名守卫及私密漏洞披露通道 |
+| [`CHANGELOG.md`](CHANGELOG.md) | `0.10` 至 `0.17.3` 版本更新日志 |
 | [`PROVENANCE.md`](PROVENANCE.md) | 密码学版本指纹、RFC 3161 `.tsr`、OpenTimestamps `.ots`、SWHID 与 Zenodo DOI |
 | [`NOTICE`](NOTICE) · [`CITATION.cff`](CITATION.cff) · [`LICENSE`](LICENSE) | 署名与 CMI 声明、学术引用元数据及 `MITNC-1.1` 完整条款 |
+
+---
+
+<p align="center">
+  <sub>Built by <strong>cwanglab@HWU</strong> (Heriot-Watt University) · MITNC-1.1 · Zero Client Telemetry</sub>
+</p>
