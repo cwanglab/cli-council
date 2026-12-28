@@ -1,0 +1,244 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" width="1120" height="640" role="img" aria-label="Cli-Council Playbook Lifecycle: Brief Coordinator, Execute Playbook with Live Step Highlighting, Real-Time Steering, Quota Auto-Pause, Artifacts & Stall Logs, and Post-Completion Evolution">
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#F97316"/>
+    </marker>
+    <marker id="arr-muted-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#6E7681"/>
+    </marker>
+    <pattern id="dots-dark" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#1D222B"/>
+    </pattern>
+  </defs>
+
+  <!-- Outer Frame -->
+  <rect x="0.5" y="0.5" width="1119" height="639" rx="12" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+  <rect x="1" y="1" width="1118" height="638" rx="11.5" fill="url(#dots-dark)"/>
+
+  <!-- Top Header Bar -->
+  <rect x="24" y="1" width="136" height="2.5" rx="1.25" fill="#F97316"/>
+  <text x="24" y="29" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#FB923C">PLAYBOOK LIFECYCLE</text>
+  <text x="192" y="29" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12" font-weight="500" fill="#8B949E">·  Turn Complex Tasks into Editable Multi-LLM Playbooks Directed in Real Time</text>
+
+  <g transform="translate(886, 11)">
+    <rect x="0" y="0" width="210" height="24" rx="5" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <circle cx="13" cy="12" r="3.2" fill="#22C55E"/>
+    <text x="24" y="15.5" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="10" font-weight="600" fill="#C9D1D9">HUMAN OR AGENT OPERABLE</text>
+  </g>
+  <line x1="1" y1="46" x2="1119" y2="46" stroke="#21262D" stroke-width="1"/>
+
+  <!-- ==================== BAND 1: 01 · BRIEF THE DIRECTOR ==================== -->
+  <g>
+    <rect x="24" y="58" width="1072" height="120" rx="10" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <text x="40" y="79" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="10.5" font-weight="700" letter-spacing="1" fill="#8B949E">01 · BRIEF THE DIRECTOR</text>
+    <text x="1080" y="79" text-anchor="end" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.5" font-weight="600" fill="#6E7681">ZERO API KEYS · NATIVE CLIs</text>
+
+    <!-- 1A: Human or External AI Agent -->
+    <g transform="translate(40, 90)">
+      <rect x="0" y="0" width="232" height="76" rx="7" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+      <rect x="12" y="10" width="60" height="19" rx="4" fill="#1C150F" stroke="#F97316" stroke-opacity="0.65" stroke-width="1"/>
+      <text x="42" y="23" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.5" font-weight="700" fill="#FB923C">Human</text>
+      <text x="84" y="23" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9" font-weight="600" fill="#6E7681">OR</text>
+      <rect x="96" y="10" width="124" height="19" rx="4" fill="#0E1D15" stroke="#22C55E" stroke-opacity="0.55" stroke-width="1"/>
+      <text x="158" y="23" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.5" font-weight="700" fill="#4ADE80">External AI Agent</text>
+
+      <text x="12" y="49" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12.5" font-weight="700" fill="#F0F6FC">Give Task to Cli-Council</text>
+      <text x="12" y="65" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.5" fill="#8B949E">Studio UI · bin/council CLI</text>
+    </g>
+
+    <!-- Arrow 1A -> 1B -->
+    <line x1="274" y1="128" x2="312" y2="128" stroke="#F97316" stroke-width="1.75" marker-end="url(#arr-dark)"/>
+    <text x="292" y="119" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.5" font-weight="600" fill="#8B949E">Task</text>
+
+    <!-- 1B: Coordinator (Writer & Director) -->
+    <g transform="translate(316, 90)">
+      <rect x="0" y="0" width="478" height="76" rx="7" fill="#0D1117" stroke="#F97316" stroke-opacity="0.65" stroke-width="1.25"/>
+      <rect x="0" y="8" width="3.5" height="60" rx="1.75" fill="#F97316"/>
+      <text x="16" y="24" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13" font-weight="700" fill="#F0F6FC">Coordinator</text>
+      <rect x="102" y="10" width="126" height="19" rx="4" fill="#1C150F" stroke="#F97316" stroke-opacity="0.6" stroke-width="1"/>
+      <text x="165" y="22.5" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9" font-weight="700" fill="#FB923C">WRITER &amp; DIRECTOR</text>
+      <text x="464" y="23" text-anchor="end" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.5" font-weight="600" fill="#FB923C">council plan</text>
+
+      <text x="16" y="46" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.8" fill="#C9D1D9"><tspan font-weight="700" fill="#F0F6FC">Cast &amp; CLIs:</tspan> Codex · Gemini/Agy · Kimi · Claude · Muse · Custom</text>
+      <text x="16" y="64" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.8" fill="#8B949E"><tspan font-weight="700" fill="#C9D1D9">Native Skills &amp; MCP:</tspan> attach per-role or all-roles seamlessly</text>
+    </g>
+
+    <!-- Arrow 1B -> 1C -->
+    <line x1="796" y1="128" x2="834" y2="128" stroke="#F97316" stroke-width="1.75" marker-end="url(#arr-dark)"/>
+    <text x="814" y="119" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.5" font-weight="600" fill="#8B949E">Drafts</text>
+
+    <!-- 1C: Editable TOML Playbook -->
+    <g transform="translate(838, 90)">
+      <rect x="0" y="0" width="242" height="76" rx="7" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+      <rect x="12" y="10" width="102" height="19" rx="4" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+      <text x="63" y="23" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.5" font-weight="600" fill="#FB923C">code-audit.toml</text>
+      <text x="12" y="49" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12.5" font-weight="700" fill="#F0F6FC">Editable TOML Playbook</text>
+      <text x="12" y="65" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.5" fill="#8B949E">Roles · [[flow]] · Isolation · Gates</text>
+    </g>
+  </g>
+
+  <!-- Connector Band 1 -> Band 2 -->
+  <line x1="959" y1="178" x2="959" y2="193" stroke="#F97316" stroke-width="1.75" marker-end="url(#arr-dark)"/>
+
+  <!-- ==================== BAND 2: 02 · EXECUTE PLAYBOOK ==================== -->
+  <g>
+    <rect x="24" y="196" width="1072" height="180" rx="10" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <text x="40" y="217" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="10.5" font-weight="700" letter-spacing="1" fill="#FB923C">02 · EXECUTE PLAYBOOK — LIVE STEP HIGHLIGHTING</text>
+    <text x="1080" y="217" text-anchor="end" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.5" font-weight="600" fill="#8B949E">SEQUENTIAL · PARALLEL GROUPS · DYNAMIC DIRECTOR</text>
+
+    <!-- Step #1: Done -->
+    <g transform="translate(40, 229)">
+      <rect x="0" y="0" width="242" height="86" rx="7" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+      <rect x="0" y="8" width="3" height="70" rx="1.5" fill="#22C55E"/>
+      <rect x="12" y="9" width="76" height="18" rx="4" fill="#0E1D15" stroke="#22C55E" stroke-opacity="0.5" stroke-width="1"/>
+      <text x="50" y="21.5" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.5" font-weight="700" fill="#4ADE80">#1 ✓ DONE</text>
+      <text x="230" y="21" text-anchor="end" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.5" fill="#8B949E">Codex</text>
+      <text x="12" y="45" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12.5" font-weight="700" fill="#F0F6FC">maintainer</text>
+      <text x="12" y="61" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.5" fill="#8B949E">Writes scope, diff &amp; invariants</text>
+      <text x="12" y="76" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9" fill="#4ADE80">VERDICT: APPROVE · nonce ok</text>
+    </g>
+
+    <!-- Arrow #1 -> #2 -->
+    <line x1="284" y1="272" x2="302" y2="272" stroke="#F97316" stroke-width="1.75" marker-end="url(#arr-dark)"/>
+
+    <!-- Step #2: RUNNING (Active Focal Highlight!) -->
+    <g transform="translate(306, 229)">
+      <rect x="0" y="0" width="242" height="86" rx="7" fill="#1C150F" stroke="#F97316" stroke-width="2"/>
+      <rect x="10" y="0.5" width="222" height="3" rx="1.5" fill="#F97316"/>
+      <rect x="12" y="10" width="94" height="18" rx="4" fill="#F97316"/>
+      <text x="59" y="22.5" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.5" font-weight="700" fill="#0D1117">#2 ▶ RUNNING</text>
+      <text x="230" y="22" text-anchor="end" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.5" font-weight="700" fill="#FB923C">Kimi K3.2</text>
+      <text x="12" y="46" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12.5" font-weight="700" fill="#F0F6FC">logic-reviewer</text>
+      <text x="12" y="62" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.5" fill="#FDE68A">Audits races w/ native CLI skills</text>
+      <text x="12" y="77" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9" font-weight="600" fill="#FB923C">aria-current="step" · live stream</text>
+    </g>
+
+    <!-- Arrow #2 -> #3 -->
+    <line x1="550" y1="272" x2="568" y2="272" stroke="#6E7681" stroke-width="1.5" marker-end="url(#arr-muted-dark)"/>
+
+    <!-- Step #3: Parallel · Isolated -->
+    <g transform="translate(572, 229)">
+      <rect x="0" y="0" width="242" height="86" rx="7" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+      <rect x="12" y="9" width="88" height="18" rx="4" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+      <text x="56" y="21.5" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.2" font-weight="700" fill="#C9D1D9">#3 ⇉ PARALLEL</text>
+      <!-- Shield + ISOLATED badge -->
+      <rect x="150" y="9" width="80" height="18" rx="4" fill="#141C24" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1"/>
+      <path d="M 160 13.5 L 164 15 L 164 18.5 C 164 21 162 22.3 160 23 C 158 22.3 156 21 156 18.5 L 156 15 Z" fill="none" stroke="#38BDF8" stroke-width="1.2"/>
+      <text x="197" y="21.5" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="8.8" font-weight="700" fill="#7DD3FC">ISOLATED</text>
+
+      <text x="12" y="45" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12.5" font-weight="700" fill="#F0F6FC">test-reviewer</text>
+      <text x="230" y="45" text-anchor="end" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.5" fill="#8B949E">Gemini/Agy</text>
+      <text x="12" y="61" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.5" fill="#7DD3FC">visibility = "product_only"</text>
+      <text x="12" y="76" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9" fill="#8B949E">Blind review · shielded context</text>
+    </g>
+
+    <!-- Arrow #3 -> #4 -->
+    <line x1="816" y1="272" x2="834" y2="272" stroke="#6E7681" stroke-width="1.5" marker-end="url(#arr-muted-dark)"/>
+
+    <!-- Step #4: Gate / Convergence -->
+    <g transform="translate(838, 229)">
+      <rect x="0" y="0" width="242" height="86" rx="7" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+      <rect x="12" y="9" width="74" height="18" rx="4" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+      <text x="49" y="21.5" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.2" font-weight="700" fill="#8B949E">#4 ○ GATE</text>
+      <text x="230" y="21" text-anchor="end" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.5" fill="#8B949E">Coordinator</text>
+      <text x="12" y="45" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12.5" font-weight="700" fill="#F0F6FC">Convergence Gate</text>
+      <text x="12" y="61" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.5" fill="#8B949E">Checks reports, tests &amp; verdict</text>
+      <text x="12" y="76" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9" fill="#8B949E">Closes or routes next round</text>
+    </g>
+
+    <!-- Vertical taps down to Shared Workspace Bus -->
+    <line x1="161" y1="315" x2="161" y2="327" stroke="#30363D" stroke-width="1.25"/>
+    <line x1="427" y1="315" x2="427" y2="327" stroke="#F97316" stroke-width="1.5"/>
+    <line x1="693" y1="315" x2="693" y2="327" stroke="#38BDF8" stroke-opacity="0.7" stroke-width="1.25" stroke-dasharray="3 2"/>
+    <line x1="959" y1="315" x2="959" y2="327" stroke="#30363D" stroke-width="1.25"/>
+
+    <!-- Shared Workspace & Artifact Bus -->
+    <g transform="translate(40, 327)">
+      <rect x="0" y="0" width="1040" height="36" rx="6" fill="#0D1117" stroke="#30363D" stroke-dasharray="5 3" stroke-width="1"/>
+      <rect x="8" y="8" width="154" height="20" rx="4" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+      <text x="85" y="21.5" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.5" font-weight="700" fill="#FB923C">SHARED WORKSPACE BUS</text>
+      <text x="176" y="22" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="10" fill="#C9D1D9">workspace files · diffs · .council/runs/&lt;id&gt;/rounds/ · COUNCIL_NOTES.md</text>
+      <text x="1028" y="22" text-anchor="end" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.5" fill="#8B949E">File handoff (token-efficient) · direct chatter optional</text>
+    </g>
+  </g>
+
+  <!-- Branching Connectors from Active Step #2 -> Band 3 -->
+  <path d="M 427 376 L 427 386 M 208 386 L 912 386" fill="none" stroke="#F97316" stroke-width="1.5"/>
+  <line x1="208" y1="386" x2="208" y2="395" stroke="#F97316" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+  <line x1="560" y1="386" x2="560" y2="395" stroke="#F97316" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+  <line x1="912" y1="386" x2="912" y2="395" stroke="#F97316" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+
+  <!-- ==================== BAND 3: 03 · REAL-TIME STEERING, QUOTA RESILIENCE & OBSERVABILITY ==================== -->
+  <g>
+    <rect x="24" y="398" width="1072" height="150" rx="10" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <text x="40" y="418" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="10.5" font-weight="700" letter-spacing="1" fill="#8B949E">03 · REAL-TIME STEERING, QUOTA RESILIENCE &amp; OBSERVABILITY</text>
+    <text x="1080" y="418" text-anchor="end" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.5" font-weight="600" fill="#6E7681">INTERVENE MID-FLIGHT WITHOUT LOSING CONTEXT</text>
+
+    <!-- Card 3A: Mid-Run Steering & Takeover -->
+    <g transform="translate(40, 430)">
+      <rect x="0" y="0" width="336" height="106" rx="7" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+      <rect x="0" y="8" width="3.5" height="90" rx="1.75" fill="#F97316"/>
+      <text x="16" y="23" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13" font-weight="700" fill="#F0F6FC">Live Steering &amp; Interruption</text>
+      <text x="16" y="44" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.8" fill="#C9D1D9">· Coordinator Interject / ASK-HUMAN gate</text>
+      <text x="16" y="62" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.8" fill="#C9D1D9">· Jump into any role's live tmux / Studio pane</text>
+      <text x="16" y="80" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.8" fill="#8B949E">· Operable by Human OR External AI Agent</text>
+      <text x="16" y="96" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9" font-weight="600" fill="#FB923C">council decide · atomic pause.json lock</text>
+    </g>
+
+    <!-- Card 3B: Quota Hit -> Auto-Pause & Swap -->
+    <g transform="translate(392, 430)">
+      <rect x="0" y="0" width="336" height="106" rx="7" fill="#0D1117" stroke="#F59E0B" stroke-opacity="0.55" stroke-width="1"/>
+      <rect x="0" y="8" width="3.5" height="90" rx="1.75" fill="#F59E0B"/>
+      <text x="16" y="23" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13" font-weight="700" fill="#F0F6FC">Quota Hit → Auto-Pause</text>
+      <rect x="234" y="9" width="90" height="18" rx="4" fill="#23180C" stroke="#F59E0B" stroke-opacity="0.65" stroke-width="1"/>
+      <text x="279" y="21.5" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9" font-weight="700" fill="#FBBF24">on_rate_limit</text>
+      <text x="16" y="44" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.8" fill="#C9D1D9">· Auto-pauses cleanly on token exhaustion</text>
+      <text x="16" y="62" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.8" fill="#C9D1D9">· Wait for reset OR swap to another LLM</text>
+      <text x="16" y="80" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.8" fill="#8B949E">· Hot-switch CLI/model (ask | wait | switch)</text>
+      <text x="16" y="96" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9" font-weight="600" fill="#FBBF24">Preserves full playbook &amp; prior outputs</text>
+    </g>
+
+    <!-- Card 3C: Artifacts & Stall Journal -->
+    <g transform="translate(744, 430)">
+      <rect x="0" y="0" width="336" height="106" rx="7" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+      <rect x="0" y="8" width="3.5" height="90" rx="1.75" fill="#22C55E"/>
+      <text x="16" y="23" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13" font-weight="700" fill="#F0F6FC">Artifacts &amp; Stall Journal</text>
+      <text x="16" y="44" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.8" fill="#C9D1D9">· Final + intermediate deliverables anytime</text>
+      <text x="16" y="62" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.8" fill="#C9D1D9">· Detailed journal.jsonl &amp; Run Logs trace</text>
+      <text x="16" y="80" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.8" fill="#8B949E">· Pinpoints exact step &amp; cause of any stall</text>
+      <text x="16" y="96" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9" font-weight="600" fill="#4ADE80">Artifacts &amp; Reports · .council/runs/&lt;id&gt;/</text>
+    </g>
+  </g>
+
+  <!-- ==================== BAND 4: 04 · EVOLVE AFTER COMPLETION ==================== -->
+  <g transform="translate(24, 562)">
+    <rect x="0" y="0" width="1072" height="64" rx="10" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <rect x="0" y="0" width="4" height="64" rx="2" fill="#F97316"/>
+
+    <text x="18" y="26" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#FB923C">04 · EVOLVE</text>
+    <text x="18" y="46" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13" font-weight="700" fill="#F0F6FC">Not satisfied?</text>
+
+    <!-- Option 1: Extend from Playbook End -->
+    <g transform="translate(148, 11)">
+      <rect x="0" y="0" width="234" height="42" rx="6" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+      <text x="12" y="17" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="11.5" font-weight="700" fill="#F0F6FC">Extend from Playbook End</text>
+      <text x="12" y="33" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9" fill="#8B949E">append steps + resume --force</text>
+    </g>
+
+    <!-- Option 2: Branch from Any Step #K -->
+    <g transform="translate(394, 11)">
+      <rect x="0" y="0" width="286" height="42" rx="6" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+      <text x="12" y="17" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="11.5" font-weight="700" fill="#F0F6FC">Branch from Any Step #K</text>
+      <text x="12" y="33" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9" fill="#8B949E">rounds/stepK · --from-step (Roadmap)</text>
+    </g>
+
+    <!-- Option 3: Start New Playbook -->
+    <g transform="translate(692, 11)">
+      <rect x="0" y="0" width="212" height="42" rx="6" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+      <text x="12" y="17" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="11.5" font-weight="700" fill="#F0F6FC">Start New Playbook</text>
+      <text x="12" y="33" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9" fill="#8B949E">Save as (copy) · council plan</text>
+    </g>
+
+    <text x="1056" y="36" text-anchor="end" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="10.5" font-weight="600" fill="#8B949E">wanglab @ Heriot-Watt</text>
+  </g>
+</svg>

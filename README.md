@@ -7,8 +7,8 @@
 </p>
 
 <p align="center">
-  <strong>Orchestrate real, persistent coding CLIs inside dedicated <code>tmux</code> sessions — zero API keys, zero config mutation, full human takeover.</strong><br>
-  <sub>Developed by <strong>wanglab @ Heriot-Watt</strong> (Heriot-Watt University)</sub>
+  <strong>Turn any complex task into an editable multi-LLM Playbook — written and directed by a Coordinator over real, persistent <code>tmux</code> CLIs, operable by humans or external AI agents.</strong><br>
+  <sub>Zero API keys · Zero config mutation · Full native CLI skills &amp; live takeover · Developed by <strong>wanglab @ Heriot-Watt</strong> (Heriot-Watt University)</sub>
 </p>
 
 <p align="center">
@@ -25,28 +25,100 @@
 
 ---
 
+> **The Director + Playbook Model**: Hand a complex task to **Cli-Council** (from a human operator *or* another AI agent) and let the **Coordinator** act as **Writer & Director** — casting mainstream coding CLIs (`Codex`, `Gemini/Agy`, `Kimi`, `Claude`, `Muse`, or custom CLIs) into an editable TOML Playbook with live step highlighting, mid-run steering, quota auto-pause/LLM hot-swap, and full stall diagnostics.
+
 <p align="center">
-  <img src="docs/assets/studio-demo.gif" alt="Cli-Council Studio interactive walkthrough showing multi-pane xterm.js streaming, role switching, artifact inspection, and the atomic human decision gate" width="960">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/workflow-story-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/workflow-story-light.svg">
+    <img alt="Cli-Council Playbook Lifecycle: Brief Coordinator, Execute Playbook with Live Step Highlighting, Real-Time Steering, Quota Auto-Pause, Artifacts & Stall Logs, and Post-Completion Evolution" src="docs/assets/workflow-story-dark.svg" width="960">
+  </picture>
 </p>
 
 <p align="center">
-  <sub><em>Cli-Council Studio driving a three-role <code>code-audit.toml</code> run (<code>maintainer</code>, <code>logic-reviewer</code>, <code>test-reviewer</code>) with live PTY → SSE → <code>xterm.js</code> streaming, report inspection, and an atomic <code>ASK-HUMAN</code> decision gate.</em></sub>
+  <img src="docs/assets/studio-demo.gif" alt="Cli-Council Studio 6-act walkthrough: Director & Playbook step highlighting, Multi-LLM Studio & native skills, Mid-run steering & takeover, Quota hit auto-pause & LLM swap, Live artifacts & stall-diagnostic logs, and Role isolation & playbook evolution" width="960">
 </p>
+
+<p align="center">
+  <sub><em>6-Act Studio Walkthrough on <code>code-audit.toml</code> (<code>./demo-workspace/cache-engine</code> PR #142): (1) Live highlighted Playbook → (2) Multi-LLM terminals with native skills → (3) Mid-run <code>ASK-HUMAN</code> steering → (4) Quota hit auto-pause &amp; LLM hot-swap → (5) Inline deliverables &amp; stall-diagnostic <code>journal.jsonl</code> → (6) Per-role isolation &amp; playbook evolution.</em></sub>
+</p>
+
+---
+
+## How Playbook Orchestration Works
+
+| Stage | What Cli-Council Does | How You (or an Agent) Control It |
+| :--- | :--- | :--- |
+| **1. Brief the Director** | Human **or external AI agent** submits a complex task; **Coordinator** casts mainstream CLIs (`Codex`, `Gemini/Agy`, `Kimi`, `Claude`, `Muse`, custom CLIs) and drafts an editable TOML Playbook. | `council plan` or Studio **Playbook** / **Roles & Models** |
+| **2. Live Step Highlighting** | Executes sequential turns, parallel fan-out groups (`parallel = true`), or dynamic Coordinator routing — **highlighting the exact active step (`▶ Running`)** inside the Playbook. | Studio `#playbook` (`aria-current="step"`) & live progress bar |
+| **3. Mid-Run Steering & Takeover** | Pause and steer through the Coordinator at any turn, **or** jump straight into any role's live `tmux` / Studio terminal to interrupt and adjust work mid-flight — operable by human or agent. | `Interject`, `ASK-HUMAN`, `council decide`, or `tmux -L cli-council attach` |
+| **4. Seamless Native CLI Skills** | Because real native CLIs are driven directly, almost all existing CLI **skills, tools, sandboxes, and MCP servers** work out-of-the-box on a single role **or** across all roles. | Native CLI login & skills preserved; zero wrapper lock-in |
+| **5. Shared Files + Selective Isolation** | Roles collaborate cleanly through **shared workspace files & reports** (recommended, token-efficient; direct cross-role chatter is optional though discouraged as token-wasteful), while specific reviewers can be **blind-isolated**. | `visibility = "full"` vs. `visibility = "product_only"` per role |
+| **6. Artifacts & Intermediate Outputs** | Inspect final and intermediate deliverables at any point during or after a run — code diffs, per-step reports, and `COUNCIL_NOTES.md`. | Studio **Artifacts & Reports** (`#artifacts`) & `.council/runs/<id>/` |
+| **7. Token Quota Resilience** | When any LLM hits a rate limit or exhausts token quota, Cli-Council **auto-pauses cleanly** without losing playbook state — letting you **wait for quota reset** or **hot-swap to another LLM**. | `on_rate_limit = "ask" \| "wait" \| "switch"` + fallback chain |
+| **8. Stall-Diagnostic Work Journal** | Every dispatch, pacing wait, verdict, pause, and screen check is recorded so you see **exactly where and why** a run paused or stalled. | Studio **Run Logs** (`#logs`) & structured `journal.jsonl` |
+| **9. Evolve After Completion** | Not satisfied with the outcome? **Extend** from the end of the playbook, **spin up a new playbook**, or **branch from any earlier step**'s persisted artifacts. | Append steps + `resume --force`; `Save as (copy)` / `council plan`; fork from `.council/runs/<id>/rounds/<stepK>/` (`--from-step` & one-click UI branch on [`ROADMAP.md`](docs/ROADMAP.md)) |
 
 ---
 
 ## Why Cli-Council?
 
-Multi-agent coding frameworks usually wrap raw model APIs, forcing you to pay per-token API bills while stripping away the native tools, sandboxes, MCP integrations, and approval workflows already built into your coding CLIs. **Cli-Council** takes the opposite engineering stance: it coordinates your **real local CLIs** directly inside an isolated `tmux` socket (`tmux -L cli-council`), writing full prompts to disk, delivering a single-line pointer over tmux buffers, verifying report files and per-turn nonces, and handing control back to you whenever a human judgment call is needed.
+Multi-agent coding frameworks usually wrap raw model APIs, forcing you to pay per-token API bills while stripping away the native tools, sandboxes, MCP integrations, and approval workflows already built into your coding CLIs. **Cli-Council** takes the opposite engineering stance: it coordinates your **real local CLIs** directly inside an isolated `tmux` socket (`tmux -L cli-council`), writing full prompts to disk, delivering a single-line pointer over tmux buffers, verifying report files and per-turn nonces, and handing control back to you whenever a judgment call or quota event occurs.
 
 | Dimension | **Cli-Council** | API Agent Frameworks | Manual Terminal Tabs |
 | :--- | :--- | :--- | :--- |
 | **Billing & Credentials** | **Zero API keys** — reuses each CLI's existing subscription & login | Separate API keys + per-token billing | Uses existing logins |
 | **Ban-Safe Pacing** | **Enforced pacing floor** (`15–25s` default + random jitter, `≥ 8s` hard floor) | Unbounded burst traffic | Manual cadence |
 | **Native CLI Capabilities** | **100% preserved** — native tools, MCP, skills, sandboxes, compaction | Re-implemented approximations | Preserved |
-| **Human Takeover** | **Live at any second** — attach via `tmux` or type directly in Studio | Abort & restart required | Manual only |
+| **Quota Exhaustion Handling** | **Auto-pause → wait for reset OR swap LLM mid-run** | Hard failure / manual restart | Manual copy-paste |
+| **Human & Agent Takeover** | **Live at any second** — Coordinator `Interject`, `council decide`, or `tmux attach` | Abort & restart required | Manual only |
 | **Crash Recovery & Locking** | **Crash-safe** `journal.jsonl`, `state.json`, per-workspace lock, atomic `pause.json` | Varies; rarely terminal-resumable | None |
-| **Config & Auth Hygiene** | **Zero mutation** — never proxies logins, copies credentials, or edits global CLI config | Requires credential storage | Clean |
+
+---
+
+## Visual Walkthrough
+
+Both Studio (`/studio`) and the Classic Console (`/`) ship with a **native bilingual UI (`EN / 中文`)** — English by default, with an instant non-destructive top-bar toggle (`?lang=en|zh`) that switches every label live without reloading the page, interrupting terminal streams, or discarding unsaved playbook drafts.
+
+### 1. Playbook Execution with Live Step Highlighting
+
+Author or let the Coordinator draft an editable TOML playbook combining sequential steps and parallel fan-out (`Run with previous`). While running, Studio highlights the exact active step (`#2 ▶ Running`) and exposes single-step terminal injection and `Save as (copy)` evolution controls.
+
+<p align="center">
+  <img src="docs/assets/studio-playbook.png" alt="Cli-Council Studio Playbook view showing code-audit.toml with Step #1 maintainer completed, Step #2 logic-reviewer highlighted amber as Running, and Step #3 test-reviewer marked parallel" width="960">
+</p>
+
+### 2. Live Multi-Pane Studio Workspace
+
+Monitor every role's real `tmux` session concurrently, watch native CLI skills run live over shared workspace files, zoom or focus individual panes, and pop out any session into a native system terminal without interrupting the engine.
+
+<p align="center">
+  <img src="docs/assets/studio-hero.png" alt="Cli-Council Studio live multi-pane workspace showing logic-reviewer on Kimi K3.2 and maintainer on Codex gpt-5.4" width="960">
+</p>
+
+### 3. Mid-Run Steering & Atomic Decision Gate (`pause.json`)
+
+Pause cleanly via Coordinator `Interject` or a role's `ASK-HUMAN:` checkpoint. Studio and `council decide` share a single-claim lock on `pause.json`, surfacing structured report excerpts and injecting human or external-agent guidance directly into subsequent prompts.
+
+<p align="center">
+  <img src="docs/assets/studio-decision.png" alt="Cli-Council Studio human decision gate showing an ASK-HUMAN prompt, report excerpt, feedback box, and live terminal below" width="960">
+</p>
+
+### 4. Token Quota Exhaustion Auto-Pause & LLM Hot-Swap (`on_rate_limit`)
+
+When a role hits its usage ceiling, Cli-Council pauses automatically before the next dispatch, displays live quota snapshots across roles, and lets you **top up and continue**, **wait for quota reset**, or **switch to another CLI/model mid-run** (e.g., Codex → Kimi K3.2) without losing prior deliverables.
+
+<p align="center">
+  <img src="docs/assets/studio-ratelimit.png" alt="Cli-Council Studio rate-limit auto-pause panel showing per-role quota usage, Wait for reset, Switch CLI dropdown selecting Kimi K3.2, and the preserved maintainer terminal below" width="960">
+</p>
+
+### 5. Visual Role, Isolation & Model Editor
+
+Configure each role's CLI, model, reasoning effort, report isolation (`All reports` vs. `Product only` blind review), autonomy (`Always ask` / `workspace` / `full`), and in-session model switching (`Apply to terminal`) with optimistic revision locking shared between form and raw TOML editors.
+
+<p align="center">
+  <img src="docs/assets/webui-template.png" alt="Cli-Council visual role and model editor showing maintainer on Codex and logic-reviewer on Kimi K3.2 with visibility, effort, and revision-safe save controls" width="960">
+</p>
 
 ---
 
@@ -64,36 +136,6 @@ Multi-agent coding frameworks usually wrap raw model APIs, forcing you to pay pe
 - **Process & Screen-Fingerprint Guards**: Before every dispatch, the engine verifies the bound `tmux` pane and foreground process (refusing injection if a CLI crashed back to `bash`/`zsh`), checks adapter-specific ready/busy/dialog/compaction fingerprints, and preserves uncommitted user drafts or open CLI menus.
 - **Atomic `pause.json` Decision Gate**: Roles can raise `ASK-HUMAN:` checkpoints (compatible with legacy `ASK-PI:`), coordinators can emit `DECISION: ASK`, and operators can interject at any step. CLI (`council decide`) and WebUI/Studio share a single-claim lock on `pause.json` with idempotent `request_id` receipts.
 - **Loopback-Only Live Terminal Streaming**: Studio (`/studio`) and the classic console (`/`) share one backend bound strictly to `127.0.0.1`, streaming panes via local PTY → SSE → vendored `xterm.js` with `ignore-size` so browser resizes never perturb CLI screen geometry.
-
----
-
-## Visual Walkthrough
-
-Both Studio (`/studio`) and the Classic Console (`/`) ship with a **native bilingual UI (`EN / 中文`)** — English by default, with an instant non-destructive top-bar toggle (`?lang=en|zh`) that switches every label live without reloading the page, interrupting terminal streams, or discarding unsaved playbook drafts.
-
-### 1. Live Multi-Pane Studio Workspace
-
-Monitor every role's real `tmux` session concurrently, zoom or focus individual panes, inspect live status and run identity, and pop out any session into a native system terminal without interrupting the engine.
-
-<p align="center">
-  <img src="docs/assets/studio-hero.png" alt="Cli-Council Studio live multi-pane workspace showing logic-reviewer on Kimi K3.2 and maintainer on Codex gpt-5.4" width="960">
-</p>
-
-### 2. Atomic Human-in-the-Loop Decision Gate (`pause.json`)
-
-When a role hits an architectural trade-off (`ASK-HUMAN:`), reaches a turn ceiling, encounters a rate-limit window, or requires manual screen inspection, the engine pauses cleanly and surfaces structured evidence plus single-claim resolution controls across both Studio and `council decide`.
-
-<p align="center">
-  <img src="docs/assets/studio-decision.png" alt="Cli-Council Studio human decision gate showing an ASK-HUMAN prompt, report excerpt, feedback box, and live terminal below" width="960">
-</p>
-
-### 3. Visual Playbook, Role & Model Editor
-
-Edit role assignments, per-CLI models and reasoning effort levels, report visibility (`full` vs. `product_only`), autonomy levels (`ask` vs. `workspace` vs. `full`), and in-session model switching (`Apply to terminal`) with optimistic revision locking shared between form and raw TOML editors.
-
-<p align="center">
-  <img src="docs/assets/webui-template.png" alt="Cli-Council visual role and model editor showing maintainer on Codex and logic-reviewer on Kimi K3.2 with visibility, effort, and revision-safe save controls" width="960">
-</p>
 
 ---
 
@@ -141,15 +183,16 @@ python3 -m tests.studio_preview --port 8780 --lang en
 ### Common CLI Operations
 
 ```sh
+council plan pair-review.toml --workspace /path/to/repo --task "Refactor cache TTL" --out draft.toml
 council run code-audit.toml --workspace /path/to/repo --task "Audit PR #142" --dry
 council run code-audit.toml --workspace /path/to/repo --task "Audit PR #142"
-council plan pair-review.toml --workspace /path/to/repo --task "Refactor cache TTL" --out draft.toml
 council decide 'feedback:Keep O(1) lazy eviction with bounded sweep_expired(64)' --workspace /path/to/repo
+council decide 'switch:kimi:K3.2' --workspace /path/to/repo   # Hot-swap LLM on quota pause
 council ls                             # List active role sessions on the cli-council socket
 tmux -L cli-council attach             # Live takeover in terminal (Ctrl-b d to detach)
 council manual --workspace /path/to/repo
 council stop --workspace /path/to/repo
-council resume --workspace /path/to/repo
+council resume --workspace /path/to/repo          # Resume unfinished run (or --force to extend)
 ```
 
 > **One installed copy per workspace**: Per-workspace run locks live under `<install-root>/.council-running.d/`. Always manage a given workspace from the same Cli-Council installation so locks remain authoritative.
@@ -173,7 +216,7 @@ All playbooks are plain TOML files under [`templates/`](templates/). Shipped rea
 
 ```toml
 task = "Audit cache-engine PR #142 for race conditions and missing boundary tests."
-principles = "Cite file paths, line numbers, and reproducible test commands."
+principles = "Collaborate through workspace files & reports. Cite paths, line numbers, and reproducible tests."
 
 [council]
 workspace = "./workspace"
@@ -288,7 +331,7 @@ If you use Cli-Council in academic research, technical reports, benchmarks, or e
 | [`docs/DESIGN-QA.md`](docs/DESIGN-QA.md) | Architectural invariants (`T1–T25`), dispatch safety, pause protocol, and isolation boundaries |
 | [`docs/GUI-HANDOFF-2026-09-22.md`](docs/GUI-HANDOFF-2026-09-22.md) | Studio & WebUI architecture, DOM reuse contract, and operator guide |
 | [`docs/GUI-VALIDATION.md`](docs/GUI-VALIDATION.md) | Reproducible Python, Node VM, private tmux, and headless Playwright QA commands |
-| [`docs/ROADMAP.md`](docs/ROADMAP.md) | Active engineering priorities and contribution boundaries |
+| [`docs/ROADMAP.md`](docs/ROADMAP.md) | Active engineering priorities (incl. `--from-step` branching & one-click continuation) |
 | [`CHANGELOG.md`](CHANGELOG.md) | Release history from `0.10` through `0.17.2` |
 | [`PROVENANCE.md`](PROVENANCE.md) | Cryptographic release hashes, RFC 3161 `.tsr`, OpenTimestamps `.ots`, SWHID, and Zenodo DOI |
 | [`NOTICE`](NOTICE) · [`CITATION.cff`](CITATION.cff) · [`LICENSE`](LICENSE) | Attribution, CMI notice, academic citation metadata, and `MITNC-1.1` license |

@@ -7,8 +7,8 @@
 </p>
 
 <p align="center">
-  <strong>在独立 <code>tmux</code> 会话中编排真实的本地编码 CLI —— 零 API 密钥、零全局配置改动、随时无缝人工接管。</strong><br>
-  <sub>由 <strong>wanglab @ Heriot-Watt</strong>（赫瑞-瓦特大学 · Heriot-Watt University）研发维护</sub>
+  <strong>把复杂任务写成一份可编辑的多模型剧本（Playbook），由 Coordinator 担任编剧与导演，在真实 <code>tmux</code> CLI 会话中实现真正的多智能体协同 —— 人类与外部 AI 代理均可全程操控。</strong><br>
+  <sub>零 API 密钥 · 零全局配置改动 · 完整保留原生 Skills 与实时接管 · 由 <strong>wanglab @ Heriot-Watt</strong>（赫瑞-瓦特大学 · Heriot-Watt University）研发维护</sub>
 </p>
 
 <p align="center">
@@ -25,28 +25,100 @@
 
 ---
 
+> **「导演 + 剧本」多智能体协同范式**：把复杂任务交给 **Cli-Council**（既可由人类操作，也可由外部 AI 代理调用），由 **Coordinator（编剧与导演）** 配置几乎所有主流编码 CLI 角色（`Codex`、`Gemini/Agy`、`Kimi`、`Claude`、`Muse` 或自定义 CLI）并生成可编辑的 TOML 剧本；执行时**实时高亮当前步骤**，支持随时插话或切入终端接管、额度耗尽自动暂停等待或热切换模型，并提供精准定位卡顿的详尽运行日志。
+
 <p align="center">
-  <img src="docs/assets/studio-demo-zh.gif" alt="Cli-Council Studio 中文界面交互演示：实时多窗格 xterm.js 终端流、角色切换、产物查看与原子人工决策闸门" width="960">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/workflow-story-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/workflow-story-light.svg">
+    <img alt="Cli-Council 剧本全生命周期：提交任务给导演 → 实时高亮执行剧本 → 随时插话接管、额度自动暂停换模与卡顿定位日志 → 完工后继续演进或分支" src="docs/assets/workflow-story-dark.svg" width="960">
+  </picture>
 </p>
 
 <p align="center">
-  <sub><em>Cli-Council Studio 驱动三角色 <code>code-audit.toml</code> 代码审计（<code>maintainer</code>、<code>logic-reviewer</code>、<code>test-reviewer</code>），展示实时 PTY → SSE → <code>xterm.js</code> 终端流、报告审阅与原子 <code>ASK-HUMAN</code> 决策闸门。</em></sub>
+  <img src="docs/assets/studio-demo-zh.gif" alt="Cli-Council Studio 六幕故事演示：导演编剧与剧本高亮、多模型工作台与原生 Skills、随时插话决策与终端接管、额度耗尽自动暂停与换模、随时查看产物与卡顿定位日志、角色隔离与剧本演进" width="960">
 </p>
+
+<p align="center">
+  <sub><em>六幕故事全流程演示（<code>code-audit.toml</code> · <code>./demo-workspace/cache-engine</code> PR #142）：(1) 剧本实时高亮正在执行的第 2 步 → (2) 多模型终端协同调用原生 Skills → (3) 运行中 <code>ASK-HUMAN</code> 插话纠偏 → (4) 额度用尽自动暂停与热切换 LLM → (5) 内联预览中间/最终产物与 <code>journal.jsonl</code> 卡顿诊断 → (6) 角色隔离与剧本续写/另存演进。</em></sub>
+</p>
+
+---
+
+## 剧本式多模型协作是如何工作的？
+
+| 阶段 | Cli-Council 的核心机制 | 人类 / 外部 AI 代理如何操控 |
+| :--- | :--- | :--- |
+| **1. 任务交给编剧与导演** | 人类**或其它 AI 代理**把复杂任务交给 Cli-Council；**Coordinator（编剧与导演）** 配置各主流模型角色（`Codex`、`Gemini/Agy`、`Kimi`、`Claude`、`Muse`、自定义 CLI）并起草可编辑的 TOML 剧本。 | `council plan` 或工作台「剧本编辑 / 角色与模型」 |
+| **2. 剧本运行与步骤高亮** | 按序、并行组（`parallel = true`）或动态导演模式推进，**在剧本视图中实时高亮当前正在执行的步骤（`▶ 正在执行`）**。 | 工作台 `#playbook`（`aria-current="step"`）与顶部进度栏 |
+| **3. 随时打断与中途纠偏** | 可随时与导演对话插话、响应 `ASK-HUMAN`，**或**直接切入任意角色的真实 `tmux` / 网页终端打断并调整工作 —— 人类和外部 AI 代理均可操作。 | 「插话」、`ASK-HUMAN`、`council decide` 或 `tmux -L cli-council attach` |
+| **4. 无缝复用原生 CLI Skills** | 直接驱动本机真实 CLI，因此几乎所有原生 **Skills、工具链、沙箱与 MCP 服务**都可在**单个角色**或**全部角色**上零改造无缝使用。 | 完整保留原生 CLI 登录与技能生态，零封装锁死 |
+| **5. 共享文件协作 + 选择性隔离** | 推荐角色通过**共享工作区文件与落盘报告**交接（节省 Token、结果可审计；允许角色直接对话但通常更费 Token，不建议作为主力）；同时可对评审角色做**选择性隔离**。 | 按角色配置 `visibility = "full"`（看全部报告）或 `"product_only"`（只看产出盲评） |
+| **6. 随时查看最终与中间产物** | 运行中或结束后随时列出并内联预览代码改动、各步骤阶段报告与 `COUNCIL_NOTES.md`。 | 工作台「产物与报告」（`#artifacts`）与 `.council/runs/<id>/` |
+| **7. Token 额度耗尽自动暂停** | 当某家模型耗尽额度或触发限流时，引擎**自动安全暂停**且不丢任何进度 —— 支持**等待额度重置**或**立即切换其它 LLM 继续执行**。 | `on_rate_limit = "ask" \| "wait" \| "switch"` 与备选模型链 |
+| **8. 详尽日志与卡顿定位** | 每次派发、防封等待、核验结果、暂停原因与屏幕检测均落盘留痕，**精准定位卡在哪个步骤、为什么卡住**，保障任务高效收尾。 | 工作台「运行记录」（`#logs`）与结构化 `journal.jsonl` |
+| **9. 完工后灵活演进与分支** | 对结果不满意？可从剧本末尾**追加步骤继续执行**、**另起新剧本**，或从**任意历史步骤**的落盘产物出发继续分支探索。 | 追加步骤 + `resume --force`；「另存(复制)」/ `council plan`；基于 `.council/runs/<id>/rounds/<stepK>/` 分支（一键 UI 续写与 `--from-step` 已列入 [`ROADMAP.md`](docs/ROADMAP.md)） |
 
 ---
 
 ## 为什么选择 Cli-Council？
 
-常见的多智能体编码框架通常直接封装底层模型 API，不仅产生高昂的按 Token 计费成本，还会丢失各大编码 CLI 原生自带的工具链、沙箱、MCP 服务、上下文压缩与权限审批机制。**Cli-Council** 坚持截然不同的工程路线：在独立的 `tmux` 套接字（`tmux -L cli-council`）中直接调度**你本机已登录的真实 CLI**。引擎将完整提示词写入文件，通过 tmux 缓冲区投递单行短指令，依据落盘报告与独立完成标记（nonce）核验交付，并在任何关键决策点把控制权干净地交回给你。
+常见的多智能体编码框架通常直接封装底层模型 API，不仅产生高昂的按 Token 计费成本，还会丢失各大编码 CLI 原生自带的工具链、沙箱、MCP 服务、上下文压缩与权限审批机制。**Cli-Council** 坚持截然不同的工程路线：在独立的 `tmux` 套接字（`tmux -L cli-council`）中直接调度**你本机已登录的真实 CLI**。引擎将完整提示词写入文件，通过 tmux 缓冲区投递单行短指令，依据落盘报告与独立完成标记（nonce）核验交付，并在需要人类决策或触及额度限流时把控制权干净地交回给你。
 
 | 对比维度 | **Cli-Council** | API Agent 框架 | 手动切换终端标签页 |
 | :--- | :--- | :--- | :--- |
 | **费用与凭据** | **零 API 费用** —— 直接复用各 CLI 已有订阅与本机登录 | 需单独申请 API Key 并按 Token 计费 | 复用已有登录 |
 | **防封号节奏保护** | **强制节奏地板**（默认 `15–25s` + 随机抖动，底层 `≥ 8s` 硬地板） | 无保护突发高频请求 | 全靠人工控制 |
 | **原生 CLI 能力** | **100% 完整保留** —— 原生工具、MCP、Skills、沙箱与压缩机制 | 需重新拼接近似实现 | 完整保留 |
-| **实时人工接管** | **任意时刻无缝接管** —— 直接 `tmux attach` 或在工作台键盘操作 | 通常只能中断重来 | 仅手动操作 |
+| **额度耗尽容错** | **自动暂停 → 等待重置 或 热切换另一家 LLM 续跑** | 报错中断，需手动重跑 | 手动复制上下文 |
+| **实时人工/代理接管** | **任意时刻无缝接管** —— 导演插话、`council decide` 或 `tmux attach` | 通常只能中断重来 | 仅手动操作 |
 | **崩溃恢复与并发锁** | **崩溃安全** `journal.jsonl`、`state.json`、按工作区加锁、原子 `pause.json` | 视框架而定，难与真实终端对齐 | 无 |
-| **配置与认证隔离** | **零篡改** —— 绝不代办登录、绝不复制凭据、绝不改写全局 CLI 配置 | 需托管凭据 | 干净 |
+
+---
+
+## 界面实拍
+
+工作台（`/studio`）与经典控制台（`/`）均提供**原生中英文双语界面（`EN / 中文`）** —— 默认英文，顶部栏一键无刷新切换中文（支持 `?lang=zh` / `?lang=en`），切换过程中不断开实时终端流、不丢失未保存的剧本草稿。
+
+### 1. 剧本编辑与实时执行步骤高亮
+
+手动编排或由导演起草可编辑 TOML 剧本，支持串行与并行组（勾选「与上一条同时跑」）。运行中，工作台会用琥珀色边框实时高亮正在执行的步骤（`#2 ▶ 正在执行`），并提供单步注入与「另存(复制)」演进入口。
+
+<p align="center">
+  <img src="docs/assets/studio-playbook-zh.png" alt="Cli-Council Studio 中文剧本编辑视图：展示 code-audit.toml 中第 1 步 maintainer 完成、第 2 步 logic-reviewer 琥珀色高亮正在执行、第 3 步 test-reviewer 并行隔离" width="960">
+</p>
+
+### 2. 多窗格实时终端工作台（Studio）
+
+同屏观察各角色的真实 `tmux` 会话与原生 CLI Skills 运行过程，随时切换全览或专注模式、检查运行进度与交付证据，并一键弹出系统原生终端接管，全程不中断引擎调度。
+
+<p align="center">
+  <img src="docs/assets/studio-hero-zh.png" alt="Cli-Council Studio 中文实时多窗格工作台：展示 Kimi K3.2 logic-reviewer 与 Codex gpt-5.4 maintainer" width="960">
+</p>
+
+### 3. 运行中插话纠偏与原子决策闸门（`pause.json`）
+
+当角色遇到架构取舍（`ASK-HUMAN:`）或操作员主动点击「插话」时，引擎自动暂停并展示完整证据摘录与结构化决策栏；CLI（`council decide`）与网页端原子互斥认领，将人类或外部 AI 代理的指导直接注入后续提示词。
+
+<p align="center">
+  <img src="docs/assets/studio-decision-zh.png" alt="Cli-Council Studio 中文人工决策闸门：展示 ASK-HUMAN 提问、报告摘录、反馈输入框与下方实时终端" width="960">
+</p>
+
+### 4. Token 额度耗尽自动暂停与热切换 LLM（`on_rate_limit`）
+
+当某家模型的额度用尽或触及限流窗口时，Cli-Council 在下一次派发前自动安全暂停，汇总各角色剩余额度快照，支持一键**「充值继续」**、**「暂停等 reset」**或直接**「更换 AI」**（例如从 Codex 无缝切至 Kimi K3.2 接着跑），全程保留剧本进度与历史产出。
+
+<p align="center">
+  <img src="docs/assets/studio-ratelimit-zh.png" alt="Cli-Council Studio 中文额度耗尽自动暂停面板：展示各角色额度表、暂停等 reset、更换 AI 选择 Kimi K3.2 按钮与下方保留的 maintainer 终端" width="960">
+</p>
+
+### 5. 可视化角色、隔离策略与模型编辑器
+
+直观配置每个角色的 CLI、模型型号、推理强度（effort）、报告可见范围（`看全部报告` / `只看产出` 盲评隔离）、权限档位（`每次都问` / `workspace` / `full`）与会话内热切换（`应用到终端`），表单与 TOML 源码编辑器共用版本锁防止覆盖草稿。
+
+<p align="center">
+  <img src="docs/assets/webui-template-zh.png" alt="Cli-Council 中文角色与模型编辑器：展示 Codex maintainer 与 Kimi K3.2 logic-reviewer 配置与版本安全保存栏" width="960">
+</p>
 
 ---
 
@@ -64,36 +136,6 @@
 - **前景进程与屏幕指纹守卫**：每次派发前复核绑定窗格与前台进程（CLI 退回 `bash`/`zsh` 时坚决拒发），通过适配器指纹识别空闲、忙碌、压缩、权限框和额度提示，保护输入框内未提交草稿与已打开的菜单。
 - **原子 `pause.json` 人工决策闸门**：角色可在报告中写 `ASK-HUMAN:`（兼容旧标记 `ASK-PI:`），导演可提交 `DECISION: ASK`，操作员也可随时点击「插话」。命令行（`council decide`）与网页工作台共用 `pause.json` 单次认领锁与幂等 `request_id` 回执。
 - **纯回环实时终端流**：工作台（`/studio`）与经典控制台（`/`）复用同一后端，仅绑定 `127.0.0.1`，通过本地 PTY → SSE → 内置 `xterm.js` 渲染实时终端，并启用 `ignore-size` 确保浏览器缩放绝不干扰角色窗格尺寸。
-
----
-
-## 界面实拍
-
-工作台（`/studio`）与经典控制台（`/`）均提供**原生中英文双语界面（`EN / 中文`）** —— 默认英文，顶部栏一键无刷新切换中文（支持 `?lang=zh` / `?lang=en`），切换过程中不断开实时终端流、不丢失未保存的剧本草稿。
-
-### 1. 多窗格实时终端工作台（Studio）
-
-同屏观察各角色的真实 `tmux` 会话，随时切换全览或专注模式、检查运行进度与交付证据，并一键弹出系统原生终端接管，全程不中断引擎调度。
-
-<p align="center">
-  <img src="docs/assets/studio-hero-zh.png" alt="Cli-Council Studio 中文实时多窗格工作台：展示 Kimi K3.2 logic-reviewer 与 Codex gpt-5.4 maintainer" width="960">
-</p>
-
-### 2. 原子人工决策闸门（`pause.json`）
-
-当角色遇到架构取舍（`ASK-HUMAN:`）、触及发言上限、遇到额度限流或需要人工核查屏幕时，引擎自动暂停并展示完整证据摘录与结构化操作按钮；CLI 与网页端原子互斥认领，避免并发冲突。
-
-<p align="center">
-  <img src="docs/assets/studio-decision-zh.png" alt="Cli-Council Studio 中文人工决策闸门：展示 ASK-HUMAN 提问、报告摘录、反馈输入框与下方实时终端" width="960">
-</p>
-
-### 3. 可视化剧本、角色与模型编辑器
-
-直观配置每个角色的 CLI、模型型号、推理强度（effort）、报告可见范围（`看全部报告` / `只看产出`）、权限档位（`ask` / `workspace` / `full`）与会话内切换（`应用到终端`），表单与 TOML 源码编辑器共用版本锁防止覆盖草稿。
-
-<p align="center">
-  <img src="docs/assets/webui-template-zh.png" alt="Cli-Council 中文角色与模型编辑器：展示 Codex maintainer 与 Kimi K3.2 logic-reviewer 配置与版本安全保存栏" width="960">
-</p>
 
 ---
 
@@ -141,15 +183,16 @@ python3 -m tests.studio_preview --port 8780 --lang zh
 ### 常用命令
 
 ```sh
+council plan pair-review.toml --workspace /path/to/repo --task "重构缓存 TTL" --out draft.toml
 council run code-audit.toml --workspace /path/to/repo --task "审计 PR #142" --dry
 council run code-audit.toml --workspace /path/to/repo --task "审计 PR #142"
-council plan pair-review.toml --workspace /path/to/repo --task "重构缓存 TTL" --out draft.toml
 council decide 'feedback:保留 O(1) 惰性淘汰并增加有界 sweep_expired(64)' --workspace /path/to/repo
+council decide 'switch:kimi:K3.2' --workspace /path/to/repo   # 额度暂停时热切换 LLM
 council ls                             # 列出 cli-council 套接字上的角色会话
 tmux -L cli-council attach             # 终端实时接管（Ctrl-b 再按 d 分离）
 council manual --workspace /path/to/repo
 council stop --workspace /path/to/repo
-council resume --workspace /path/to/repo
+council resume --workspace /path/to/repo          # 断点续跑（或加 --force 从末尾继续延伸）
 ```
 
 > **同一工作区请使用同一份安装管理**：按工作区区分的运行锁保存在 `<安装根目录>/.council-running.d/`，不同代码副本之间不共享锁；不同工作区可同时并行运行。
@@ -173,7 +216,7 @@ council resume --workspace /path/to/repo
 
 ```toml
 task = "审计 cache-engine PR #142 的并发竞争条件与缺失的边界测试。"
-principles = "引用精确文件路径、行号与可复现的测试命令。"
+principles = "通过工作区文件与落盘报告协作。引用精确文件路径、行号与可复现的测试命令。"
 
 [council]
 workspace = "./workspace"
@@ -288,7 +331,7 @@ Cli-Council 由 **wanglab @ Heriot-Watt**（**赫瑞-瓦特大学 · Heriot-Watt
 | [`docs/DESIGN-QA.md`](docs/DESIGN-QA.md) | 架构设计问答（`T1–T25`）、派发安全、暂停协议与隔离边界 |
 | [`docs/GUI-HANDOFF-2026-09-22.md`](docs/GUI-HANDOFF-2026-09-22.md) | 工作台与经典控制台复用边界及操作说明 |
 | [`docs/GUI-VALIDATION.md`](docs/GUI-VALIDATION.md) | Python 合约、Node VM、私有 tmux 与无头 Playwright 验证步骤 |
-| [`docs/ROADMAP.md`](docs/ROADMAP.md) | 演进路线图与贡献边界 |
+| [`docs/ROADMAP.md`](docs/ROADMAP.md) | 演进路线图（含 `--from-step` 步骤分支与收敛后一键续写）与贡献边界 |
 | [`CHANGELOG.md`](CHANGELOG.md) | `0.10` 至 `0.17.2` 版本更新日志 |
 | [`PROVENANCE.md`](PROVENANCE.md) | 密码学版本指纹、RFC 3161 `.tsr`、OpenTimestamps `.ots`、SWHID 与 Zenodo DOI |
 | [`NOTICE`](NOTICE) · [`CITATION.cff`](CITATION.cff) · [`LICENSE`](LICENSE) | 署名与 CMI 声明、学术引用元数据及 `MITNC-1.1` 完整条款 |
