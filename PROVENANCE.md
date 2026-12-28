@@ -20,9 +20,10 @@ the release existed. Timestamps alone cannot establish authorship or ownership.
 
 Get the release tarball and verification files from
 [GitHub Releases](https://github.com/cwanglab/cli-council/releases).
-For `v0.17.4`, the publisher will archive the RFC 3161
+For `v0.17.4`, the publisher archived the RFC 3161
 timestamps, OpenTimestamps proof and Software Heritage save receipt under
-`provenance/v0.17.4/` on `main` immediately **after tagging**. This keeps the
+[provenance/v0.17.4/](https://github.com/cwanglab/cli-council/tree/main/provenance/v0.17.4)
+on `main` immediately **after tagging**. This keeps the
 tag independent of its own checksums. Treat pending receipts as unverified.
 Keep the originals when adding a confirmed Bitcoin anchor or an archive ID.
 
