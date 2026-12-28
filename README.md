@@ -8,7 +8,7 @@
 
 <p align="center">
   <strong>Turn any complex task into an editable multi-LLM Playbook — written and directed by a Coordinator over real, persistent <code>tmux</code> CLIs, operable by humans or external AI agents.</strong><br>
-  <sub>Zero API keys · Zero config mutation · Full native CLI skills &amp; live takeover · Developed by <strong>cwanglab@HWU</strong> (Heriot-Watt University)</sub>
+  <sub>Zero API keys · Zero config mutation · Full native CLI skills &amp; live takeover · Developed by <a href="https://cwanglab.github.io"><strong>cwanglab</strong></a></sub>
 </p>
 
 <p align="center">
@@ -342,7 +342,7 @@ Yes. Today you can resume interrupted runs (`council resume`), extend a finished
 <details>
 <summary><strong>Why is Cli-Council licensed under MITNC-1.1 instead of standard MIT?</strong></summary>
 
-`MITNC-1.1` (MIT + No Capture License) keeps Cli-Council permissive for individuals, academic researchers, and internal engineering teams while explicitly prohibiting closed-source capture or rebranded commercial repackaging without authorization. Authorship and release integrity are backed by [`NOTICE`](NOTICE), [`CITATION.cff`](CITATION.cff), and cryptographic timestamps in [`PROVENANCE.md`](PROVENANCE.md).
+`MITNC-1.1` (MIT + No Capture License) keeps Cli-Council free to use, modify, and redistribute — including for individuals, academic researchers, and ordinary commercial teams — provided every copy and derivative retains `LICENSE`, [`NOTICE`](NOTICE), file-level copyright headers, and Copyright Management Information (17 U.S.C. § 1202(c)) intact. What it excludes are **Excluded Parties**: foundation-model providers (and hosting/distribution intermediaries acting for those restricted models) that train on public third-party works while imposing asymmetric research restrictions or asymmetric VIP/exclusive gating on their frontier models, as well as unauthorized stripping or alteration of attribution/CMI. All positions and rights of interpretation regarding this license choice represent solely [cwanglab](https://cwanglab.github.io). Authorship and release integrity are further backed by [`CITATION.cff`](CITATION.cff) and cryptographic timestamps in [`PROVENANCE.md`](PROVENANCE.md).
 
 </details>
 
@@ -376,20 +376,20 @@ Yes. Today you can resume interrupted runs (`council resume`), extend a finished
 
 ---
 
-## Academic Attribution & Citation
+## Attribution, Disclaimer & Citation
 
-Cli-Council is developed and maintained by **cwanglab@HWU** (**Heriot-Watt University**).
+Cli-Council is developed and maintained by [cwanglab](https://cwanglab.github.io). All positions, licensing statements, and rights of interpretation concerning this project represent solely **cwanglab** and do not represent or imply the official stance or endorsement of any university or other third-party institution.
 
 If you use Cli-Council in academic research, technical reports, benchmarks, or engineering evaluations, please cite this repository using GitHub's **"Cite this repository"** button (powered by [`CITATION.cff`](CITATION.cff)) or the BibTeX entry below:
 
 ```bibtex
 @software{cwanglab_cli_council_2026,
-  author       = {{cwanglab@HWU}},
+  author       = {{cwanglab}},
   title        = {{Cli-Council: Ban-Safe, Zero-API Multi-CLI Orchestration over tmux}},
-  institution  = {Heriot-Watt University},
-  version      = {0.17.3},
+  version      = {0.17.4},
   year         = {2026},
   url          = {https://github.com/cwanglab/cli-council},
+  note         = {Website: https://cwanglab.github.io},
   license      = {LicenseRef-MITNC-1.1}
 }
 ```
@@ -405,12 +405,12 @@ If you use Cli-Council in academic research, technical reports, benchmarks, or e
 | [`docs/GUI-VALIDATION.md`](docs/GUI-VALIDATION.md) | Reproducible Python, Node VM, private tmux, and headless Playwright QA commands |
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | Active engineering priorities (incl. `--from-step` branching & one-click continuation) |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`SECURITY.md`](SECURITY.md) | Local dev workflow, attribution guard policy, and private vulnerability disclosure |
-| [`CHANGELOG.md`](CHANGELOG.md) | Release history from `0.10` through `0.17.3` |
+| [`CHANGELOG.md`](CHANGELOG.md) | Release history from `0.10` through `0.17.4` |
 | [`PROVENANCE.md`](PROVENANCE.md) | Cryptographic release hashes, RFC 3161 `.tsr`, OpenTimestamps `.ots`, SWHID, and Zenodo DOI |
 | [`NOTICE`](NOTICE) · [`CITATION.cff`](CITATION.cff) · [`LICENSE`](LICENSE) | Attribution, CMI notice, academic citation metadata, and `MITNC-1.1` license |
 
 ---
 
 <p align="center">
-  <sub>Built by <strong>cwanglab@HWU</strong> (Heriot-Watt University) · MITNC-1.1 · Zero Client Telemetry</sub>
+  <sub>Built by <a href="https://cwanglab.github.io"><strong>cwanglab</strong></a> · Stance &amp; interpretation represent solely cwanglab · MITNC-1.1 · Zero Client Telemetry</sub>
 </p>

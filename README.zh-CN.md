@@ -8,7 +8,7 @@
 
 <p align="center">
   <strong>把复杂任务写成一份可编辑的多模型剧本（Playbook），由 Coordinator 担任编剧与导演，在真实 <code>tmux</code> CLI 会话中实现真正的多智能体协同 —— 人类与外部 AI 代理均可全程操控。</strong><br>
-  <sub>零 API 密钥 · 零全局配置改动 · 完整保留原生 Skills 与实时接管 · 由 <strong>cwanglab@HWU</strong>（赫瑞-瓦特大学 · Heriot-Watt University）研发维护</sub>
+  <sub>零 API 密钥 · 零全局配置改动 · 完整保留原生 Skills 与实时接管 · 由 <a href="https://cwanglab.github.io"><strong>cwanglab</strong></a> 研发维护</sub>
 </p>
 
 <p align="center">
@@ -342,7 +342,7 @@ Cli-Council 在 **macOS** 与 **Linux** 上保持统一的版本、模板格式�
 <details>
 <summary><strong>为什么采用 MITNC-1.1 许可证而不是标准 MIT？</strong></summary>
 
-`MITNC-1.1`（MIT + No Capture License）对个人开发者、学术研究与工程团队保持宽松可用，同时明确禁止未经授权的闭源圈占或换皮商业打包转售；署名与版本真实性由 [`NOTICE`](NOTICE)、[`CITATION.cff`](CITATION.cff) 以及 [`PROVENANCE.md`](PROVENANCE.md) 中的密码学时间戳共同保障。
+`MITNC-1.1`（MIT + No Capture License）允许普通个人、科研人员与商业团队免费使用、修改与再分发 Cli-Council，前提是完整保留 `LICENSE`、[`NOTICE`](NOTICE)、文件级版权头及版权管理信息（CMI，17 U.S.C. § 1202(c)），不得删改署名。该协议真正排除的对象是**被排除方（Excluded Parties）**——即使用公开第三方作品训练通用/基础大模型，却对公开发布的前沿模型施加不对称科研限制或仅向特邀/独家渠道开放不对称圈地的 AI 模型机构（及其托管/分销该受限模型的中介），同时禁止未经授权删改署名与 CMI。本项目关于许可证与相关声明的立场及解释权仅代表 [cwanglab](https://cwanglab.github.io)；版本真实性由 [`CITATION.cff`](CITATION.cff) 与 [`PROVENANCE.md`](PROVENANCE.md) 中的密码学时间戳共同背书。
 
 </details>
 
@@ -376,20 +376,20 @@ Cli-Council 在 **macOS** 与 **Linux** 上保持统一的版本、模板格式�
 
 ---
 
-## 学术署名与引用
+## 署名、立场声明与引用
 
-Cli-Council 由 **cwanglab@HWU**（**赫瑞-瓦特大学 · Heriot-Watt University**）研发维护。
+Cli-Council 由 [cwanglab](https://cwanglab.github.io) 研发维护。本项目的所有立场、许可证声明及解释权仅代表 **cwanglab**，不代表任何高校或第三方机构的官方立场或背书。
 
 如在学术论文、技术报告、基准评测或工程研究中使用 Cli-Council，请通过 GitHub 页面右侧的 **Cite this repository**（基于 [`CITATION.cff`](CITATION.cff)）或以下 BibTeX 条目引用：
 
 ```bibtex
 @software{cwanglab_cli_council_2026,
-  author       = {{cwanglab@HWU}},
+  author       = {{cwanglab}},
   title        = {{Cli-Council: Ban-Safe, Zero-API Multi-CLI Orchestration over tmux}},
-  institution  = {Heriot-Watt University},
-  version      = {0.17.3},
+  version      = {0.17.4},
   year         = {2026},
   url          = {https://github.com/cwanglab/cli-council},
+  note         = {Website: https://cwanglab.github.io},
   license      = {LicenseRef-MITNC-1.1}
 }
 ```
@@ -405,12 +405,12 @@ Cli-Council 由 **cwanglab@HWU**（**赫瑞-瓦特大学 · Heriot-Watt Universi
 | [`docs/GUI-VALIDATION.md`](docs/GUI-VALIDATION.md) | Python 合约、Node VM、私有 tmux 与无头 Playwright 验证步骤 |
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | 演进路线图（含 `--from-step` 步骤分支与收敛后一键续写）与贡献边界 |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`SECURITY.md`](SECURITY.md) | 本地开发与测试规范、零 AI 署名守卫及私密漏洞披露通道 |
-| [`CHANGELOG.md`](CHANGELOG.md) | `0.10` 至 `0.17.3` 版本更新日志 |
+| [`CHANGELOG.md`](CHANGELOG.md) | `0.10` 至 `0.17.4` 版本更新日志 |
 | [`PROVENANCE.md`](PROVENANCE.md) | 密码学版本指纹、RFC 3161 `.tsr`、OpenTimestamps `.ots`、SWHID 与 Zenodo DOI |
 | [`NOTICE`](NOTICE) · [`CITATION.cff`](CITATION.cff) · [`LICENSE`](LICENSE) | 署名与 CMI 声明、学术引用元数据及 `MITNC-1.1` 完整条款 |
 
 ---
 
 <p align="center">
-  <sub>Built by <strong>cwanglab@HWU</strong> (Heriot-Watt University) · MITNC-1.1 · Zero Client Telemetry</sub>
+  <sub>由 <a href="https://cwanglab.github.io"><strong>cwanglab</strong></a> 维护 · 立场与解释权仅代表 cwanglab · MITNC-1.1 · 零客户端遥测</sub>
 </p>
