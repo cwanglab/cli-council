@@ -12,10 +12,10 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Version-0.17.1-F97316?style=flat-square&labelColor=161B22" alt="Version 0.17.1"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Version-0.17.2-F97316?style=flat-square&labelColor=161B22" alt="Version 0.17.2"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MITNC--1.1-EA580C?style=flat-square&labelColor=161B22" alt="License MITNC-1.1"></a>
   <a href="#supported-clis--platform-parity"><img src="https://img.shields.io/badge/Platform-macOS%20%C2%B7%20Linux-30363D?style=flat-square&labelColor=161B22" alt="Platform macOS and Linux"></a>
-  <a href="docs/GUI-VALIDATION.md"><img src="https://img.shields.io/badge/Tests-617%20passing-22C55E?style=flat-square&labelColor=161B22" alt="617 Tests Passing"></a>
+  <a href="docs/GUI-VALIDATION.md"><img src="https://img.shields.io/badge/Tests-619%20passing-22C55E?style=flat-square&labelColor=161B22" alt="619 Tests Passing"></a>
   <a href="PROVENANCE.md"><img src="https://img.shields.io/badge/Provenance-RFC%203161%20%C2%B7%20OpenTimestamps-30363D?style=flat-square&labelColor=161B22" alt="Provenance RFC 3161 and OpenTimestamps"></a>
 </p>
 
@@ -68,6 +68,8 @@ Multi-agent coding frameworks usually wrap raw model APIs, forcing you to pay pe
 ---
 
 ## Visual Walkthrough
+
+Both Studio (`/studio`) and the Classic Console (`/`) ship with a **native bilingual UI (`EN / 中文`)** — English by default, with an instant non-destructive top-bar toggle (`?lang=en|zh`) that switches every label live without reloading the page, interrupting terminal streams, or discarding unsaved playbook drafts.
 
 ### 1. Live Multi-Pane Studio Workspace
 
@@ -130,8 +132,8 @@ python3 -m council.studio --port 7788
 A healthy run prints `outcome : converged` along with the report paths and run directory. To preview the Studio UI purely in memory without starting `tmux` or probing any CLI, run:
 
 ```sh
-python3 -m tests.studio_preview --port 8780
-# Open http://127.0.0.1:8780/studio
+python3 -m tests.studio_preview --port 8780 --lang en
+# Open http://127.0.0.1:8780/studio?lang=en  (or ?lang=zh for Chinese UI)
 ```
 
 </details>
@@ -270,7 +272,7 @@ If you use Cli-Council in academic research, technical reports, benchmarks, or e
   author       = {{wanglab @ Heriot-Watt}},
   title        = {{Cli-Council: Ban-Safe, Zero-API Multi-CLI Orchestration over tmux}},
   institution  = {Heriot-Watt University},
-  version      = {0.17.1},
+  version      = {0.17.2},
   year         = {2026},
   url          = {https://github.com/cwanglab/cli-council},
   license      = {LicenseRef-MITNC-1.1}
@@ -287,6 +289,6 @@ If you use Cli-Council in academic research, technical reports, benchmarks, or e
 | [`docs/GUI-HANDOFF-2026-09-22.md`](docs/GUI-HANDOFF-2026-09-22.md) | Studio & WebUI architecture, DOM reuse contract, and operator guide |
 | [`docs/GUI-VALIDATION.md`](docs/GUI-VALIDATION.md) | Reproducible Python, Node VM, private tmux, and headless Playwright QA commands |
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | Active engineering priorities and contribution boundaries |
-| [`CHANGELOG.md`](CHANGELOG.md) | Release history from `0.10` through `0.17.1` |
+| [`CHANGELOG.md`](CHANGELOG.md) | Release history from `0.10` through `0.17.2` |
 | [`PROVENANCE.md`](PROVENANCE.md) | Cryptographic release hashes, RFC 3161 `.tsr`, OpenTimestamps `.ots`, SWHID, and Zenodo DOI |
 | [`NOTICE`](NOTICE) · [`CITATION.cff`](CITATION.cff) · [`LICENSE`](LICENSE) | Attribution, CMI notice, academic citation metadata, and `MITNC-1.1` license |

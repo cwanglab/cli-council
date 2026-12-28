@@ -12,10 +12,10 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Version-0.17.1-F97316?style=flat-square&labelColor=161B22" alt="版本 0.17.1"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Version-0.17.2-F97316?style=flat-square&labelColor=161B22" alt="版本 0.17.2"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MITNC--1.1-EA580C?style=flat-square&labelColor=161B22" alt="许可证 MITNC-1.1"></a>
   <a href="#支持的-cli-与跨平台能力"><img src="https://img.shields.io/badge/Platform-macOS%20%C2%B7%20Linux-30363D?style=flat-square&labelColor=161B22" alt="支持 macOS 与 Linux"></a>
-  <a href="docs/GUI-VALIDATION.md"><img src="https://img.shields.io/badge/Tests-617%20passing-22C55E?style=flat-square&labelColor=161B22" alt="617 项测试通过"></a>
+  <a href="docs/GUI-VALIDATION.md"><img src="https://img.shields.io/badge/Tests-619%20passing-22C55E?style=flat-square&labelColor=161B22" alt="619 项测试通过"></a>
   <a href="PROVENANCE.md"><img src="https://img.shields.io/badge/Provenance-RFC%203161%20%C2%B7%20OpenTimestamps-30363D?style=flat-square&labelColor=161B22" alt="RFC 3161 与 OpenTimestamps 存证"></a>
 </p>
 
@@ -26,7 +26,7 @@
 ---
 
 <p align="center">
-  <img src="docs/assets/studio-demo.gif" alt="Cli-Council Studio 交互演示：实时多窗格 xterm.js 终端流、角色切换、产物查看与原子人工决策闸门" width="960">
+  <img src="docs/assets/studio-demo-zh.gif" alt="Cli-Council Studio 中文界面交互演示：实时多窗格 xterm.js 终端流、角色切换、产物查看与原子人工决策闸门" width="960">
 </p>
 
 <p align="center">
@@ -69,12 +69,14 @@
 
 ## 界面实拍
 
+工作台（`/studio`）与经典控制台（`/`）均提供**原生中英文双语界面（`EN / 中文`）** —— 默认英文，顶部栏一键无刷新切换中文（支持 `?lang=zh` / `?lang=en`），切换过程中不断开实时终端流、不丢失未保存的剧本草稿。
+
 ### 1. 多窗格实时终端工作台（Studio）
 
 同屏观察各角色的真实 `tmux` 会话，随时切换全览或专注模式、检查运行进度与交付证据，并一键弹出系统原生终端接管，全程不中断引擎调度。
 
 <p align="center">
-  <img src="docs/assets/studio-hero.png" alt="Cli-Council Studio 实时多窗格工作台：展示 Kimi K3.2 logic-reviewer 与 Codex gpt-5.4 maintainer" width="960">
+  <img src="docs/assets/studio-hero-zh.png" alt="Cli-Council Studio 中文实时多窗格工作台：展示 Kimi K3.2 logic-reviewer 与 Codex gpt-5.4 maintainer" width="960">
 </p>
 
 ### 2. 原子人工决策闸门（`pause.json`）
@@ -82,7 +84,7 @@
 当角色遇到架构取舍（`ASK-HUMAN:`）、触及发言上限、遇到额度限流或需要人工核查屏幕时，引擎自动暂停并展示完整证据摘录与结构化操作按钮；CLI 与网页端原子互斥认领，避免并发冲突。
 
 <p align="center">
-  <img src="docs/assets/studio-decision.png" alt="Cli-Council Studio 人工决策闸门：展示 ASK-HUMAN 提问、报告摘录、反馈输入框与下方实时终端" width="960">
+  <img src="docs/assets/studio-decision-zh.png" alt="Cli-Council Studio 中文人工决策闸门：展示 ASK-HUMAN 提问、报告摘录、反馈输入框与下方实时终端" width="960">
 </p>
 
 ### 3. 可视化剧本、角色与模型编辑器
@@ -90,7 +92,7 @@
 直观配置每个角色的 CLI、模型型号、推理强度（effort）、报告可见范围（`看全部报告` / `只看产出`）、权限档位（`ask` / `workspace` / `full`）与会话内切换（`应用到终端`），表单与 TOML 源码编辑器共用版本锁防止覆盖草稿。
 
 <p align="center">
-  <img src="docs/assets/webui-template.png" alt="Cli-Council 角色与模型编辑器：展示 Codex maintainer 与 Kimi K3.2 logic-reviewer 配置与版本安全保存栏" width="960">
+  <img src="docs/assets/webui-template-zh.png" alt="Cli-Council 中文角色与模型编辑器：展示 Codex maintainer 与 Kimi K3.2 logic-reviewer 配置与版本安全保存栏" width="960">
 </p>
 
 ---
@@ -130,8 +132,8 @@ python3 -m council.studio --port 7788
 成功后终端显示 `outcome : converged` 并输出报告与运行目录。如果只想纯内存预览工作台界面（不启动 `tmux`、不探测任何本地 CLI），可运行：
 
 ```sh
-python3 -m tests.studio_preview --port 8780
-# 打开 http://127.0.0.1:8780/studio
+python3 -m tests.studio_preview --port 8780 --lang zh
+# 打开 http://127.0.0.1:8780/studio?lang=zh （也可随时点击顶部 EN / 中文 切换）
 ```
 
 </details>
@@ -270,7 +272,7 @@ Cli-Council 由 **wanglab @ Heriot-Watt**（**赫瑞-瓦特大学 · Heriot-Watt
   author       = {{wanglab @ Heriot-Watt}},
   title        = {{Cli-Council: Ban-Safe, Zero-API Multi-CLI Orchestration over tmux}},
   institution  = {Heriot-Watt University},
-  version      = {0.17.1},
+  version      = {0.17.2},
   year         = {2026},
   url          = {https://github.com/cwanglab/cli-council},
   license      = {LicenseRef-MITNC-1.1}
@@ -287,6 +289,6 @@ Cli-Council 由 **wanglab @ Heriot-Watt**（**赫瑞-瓦特大学 · Heriot-Watt
 | [`docs/GUI-HANDOFF-2026-09-22.md`](docs/GUI-HANDOFF-2026-09-22.md) | 工作台与经典控制台复用边界及操作说明 |
 | [`docs/GUI-VALIDATION.md`](docs/GUI-VALIDATION.md) | Python 合约、Node VM、私有 tmux 与无头 Playwright 验证步骤 |
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | 演进路线图与贡献边界 |
-| [`CHANGELOG.md`](CHANGELOG.md) | `0.10` 至 `0.17.1` 版本更新日志 |
+| [`CHANGELOG.md`](CHANGELOG.md) | `0.10` 至 `0.17.2` 版本更新日志 |
 | [`PROVENANCE.md`](PROVENANCE.md) | 密码学版本指纹、RFC 3161 `.tsr`、OpenTimestamps `.ots`、SWHID 与 Zenodo DOI |
 | [`NOTICE`](NOTICE) · [`CITATION.cff`](CITATION.cff) · [`LICENSE`](LICENSE) | 署名与 CMI 声明、学术引用元数据及 `MITNC-1.1` 完整条款 |
