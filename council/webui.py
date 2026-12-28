@@ -2582,15 +2582,35 @@ def _stop(ws: Path) -> tuple[int, dict]:
 
 
 # ------------------------------------------------------------------ page
-PAGE = r"""<!doctype html><html lang="zh"><head><meta charset="utf-8">
+PAGE = r"""<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="/studio-assets/i18n.js"></script>
 <title>cli-council</title>
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="/vendor/xterm.css">
 <style>
+ html.localizing body{visibility:hidden}
  body{font:13px/1.5 -apple-system,"PingFang SC",sans-serif;margin:0;background:#101416;color:#dde5e9}
  .console-footer{padding:8px 12px;color:#8a99a3;text-align:center;font-size:11px;white-space:nowrap}
  .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#171d21;
    border-bottom:1px solid #262f35;padding:10px 14px;position:sticky;top:0;z-index:5}
  .bar b{font-size:15px;margin-right:4px}
+ .bar .studio-link{color:#94bfff;text-decoration:none;font-size:12px}
+ #language-switch{display:inline-flex;align-items:center;padding:2px;gap:1px;border-radius:7px;
+   background:var(--surface,#101416);border:1px solid var(--line,#364147);flex:none}
+ #language-switch input{border:0;padding:4px 7px;font:600 11px/16px system-ui,sans-serif;cursor:pointer;
+   background:transparent;color:var(--secondary,#b9c6d1);border-radius:4px}
+ #language-switch input[aria-pressed=true]{color:var(--on-accent,#101416);background:var(--blue,#aad4ff)}
+ #language-switch input:focus-visible{outline:2px solid currentColor}
+ #progbar,#err,#manual{overflow-wrap:anywhere;min-width:0}
+ #progbar :is(input,select,button,textarea,pre){box-sizing:border-box;max-width:100%}
+ body:not(:has(.studio-app)) :is(.bar,.edit,.panel) :is(input,textarea,select,button){box-sizing:border-box;max-width:100%}
+ @media(max-width:650px){
+   .bar{position:static}
+   .bar,.edit{overflow-wrap:anywhere}
+   .console-footer{font-size:min(11px,3.13vw)}
+   .edit :is(.row,.rrow,.savebar),.panel .kin{flex-wrap:wrap}
+ }
  select,input,textarea{background:#0e1316;color:#dde5e9;border:1px solid #2a343b;border-radius:6px;
    padding:6px 8px;font:inherit}
  textarea{font:12px/1.5 inherit;resize:vertical}
@@ -2672,7 +2692,13 @@ PAGE = r"""<!doctype html><html lang="zh"><head><meta charset="utf-8">
  .f92{color:#7bd8a5}.f93{color:#eac071}.f94{color:#8ebcff}.f95{color:#d5a8f0}.f96{color:#83d5e0}.f97{color:#fff}
 </style></head><body>
 <div class="bar">
- <b>cli-council</b><span id="st" class="pill off">空闲</span>
+ <b>Cli-Council</b>
+ <div id="language-switch" role="group" aria-label="语言">
+  <input type="button" data-lang="en" lang="en" value="EN" aria-label="切换到英文">
+  <input type="button" data-lang="zh" lang="zh-CN" value="中文" aria-label="切换到中文">
+ </div>
+ <a class="studio-link" href="/studio" data-ui-link target="_blank" rel="noopener">工作台 ↗</a>
+ <span id="st" class="pill off">空闲</span>
  <select id="tpl" title="模板"></select>
  <textarea id="task" placeholder="任务(--task)"></textarea>
  <input id="ws" title="工作区(角色的 cwd 与产出目录)。写 ~/xxx 或绝对路径最稳;相对路径按 cli-council 目录解析。点「保存模板」会把它一起存进模板"><button id="wspick" title="用系统对话框选择工作区文件夹">📁 选目录</button>
@@ -2779,6 +2805,7 @@ PAGE = r"""<!doctype html><html lang="zh"><head><meta charset="utf-8">
  <pre id="weblog"></pre><pre id="journal"></pre><pre id="notes"></pre></details>
 <footer class="console-footer"><span class="council-credit">Cli-Council %VERSION% · wanglab @ Heriot-Watt · MITNC-1.1</span></footer>
 <script>
+UI.mount();
 const $=id=>document.getElementById(id);
 const CLIS=%CLIS%;
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -2797,7 +2824,7 @@ function ansi(t){
 }
 async function jget(u){const r=await fetch(u);const j=await r.json();try{Object.defineProperty(j,'_status',{value:r.status});}catch(e){}return j;}
 async function jpost(u,b){const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},
-  body:JSON.stringify(b)});const j=await r.json();try{Object.defineProperty(j,'_status',{value:r.status});}catch(e){}$('err').textContent=j.error||'';return j}
+  body:JSON.stringify(b)});const j=await r.json();try{Object.defineProperty(j,'_status',{value:r.status});}catch(e){}UI.text($('err'),j.error||'');return j}
 
 /* ---------------- template editor ---------------- */
 let T=null,CATALOG={};
@@ -2805,11 +2832,11 @@ let T=null,CATALOG={};
 let MDEF={};
 const MD_CLIS=()=>Object.keys(CATALOG).filter(k=>k!=='echo'&&k!=='other');
 function renderModelDefaults(){const box=$('md_rows');if(!box)return;
-  box.innerHTML=MD_CLIS().map(cli=>{const c=CATALOG[cli]||{},d=MDEF[cli]||{};
+  UI.html(box,MD_CLIS().map(cli=>{const c=CATALOG[cli]||{},d=MDEF[cli]||{};
     return `<div class="row" style="margin:3px 0"><b style="display:inline-block;min-width:56px">${esc(cli)}</b>`
       +modelSel(cli,d.model,`id="md_m_${cli}" onchange="mdSet('${cli}','model',this.value)"`,`用 ${cli} 自己的默认${c.default_hint?': '+c.default_hint:''}`)
       +effortSel(cli,d.model,d.effort,`id="md_e_${cli}" onchange="mdSet('${cli}','effort',this.value)"`)
-      +`<span style="color:#8a99a3;font-size:12px" title="${esc(c.source||'')}">${esc((c.source||'').slice(0,70))}</span></div>`;}).join('');}
+      +`<span style="color:#8a99a3;font-size:12px" title="${esc(c.source||'')}">${esc(c.source||'')}</span></div>`;}).join(''));}
 function mdSet(cli,k,v){if(v==='__custom__'){renderModelDefaults();return;}
   MDEF[cli]=Object.assign({model:'',effort:''},MDEF[cli]||{},{[k]:v});
   if(k==='model'){const m=((CATALOG[cli]||{}).models||[]).find(x=>x.id===v);   // 换型号后,新型号不支持的档位清掉
@@ -2817,15 +2844,15 @@ function mdSet(cli,k,v){if(v==='__custom__'){renderModelDefaults();return;}
   renderModelDefaults();}
 async function loadModelDefaults(){const j=await jget('/api/model_defaults');MDEF=(j&&j.defaults)||{};renderModelDefaults();}
 async function saveModelDefaults(){const j=await jpost('/api/model_defaults',{defaults:MDEF});
-  $('md_msg').style.color=j.ok?'#7fd0b2':'#ff8d79';$('md_msg').textContent=j.ok?'已保存 ✓(之后启动的角色生效)':(j.error||'保存失败');
+  $('md_msg').style.color=j.ok?'#7fd0b2':'#ff8d79';UI.text($('md_msg'),j.ok?'已保存 ✓(之后启动的角色生效)':(j.error||'保存失败'));
   if(j.ok){MDEF=j.defaults;CATALOG=await jget('/api/models');renderModelDefaults();renderEditor();}}
 async function refreshModels(){const b=$('md_refresh');b.disabled=true;$('md_msg').style.color='';
-  $('md_msg').textContent='正在让各家 CLI 更新并重新读取(claude update、codex 服务器目录、Claude 型号实测…约 1 分钟)';
+  UI.text($('md_msg'),'正在让各家 CLI 更新并重新读取(claude update、codex 服务器目录、Claude 型号实测…约 1 分钟)');
   try{const j=await jpost('/api/models/refresh',{});
-    if(!j.catalog){$('md_msg').textContent=j.error||'刷新失败';return null;}
+    if(!j.catalog){UI.text($('md_msg'),j.error||'刷新失败');return null;}
     CATALOG=j.catalog;renderModelDefaults();
-    $('md_log').textContent=(j.log||[]).map(x=>`${x.ok?'✓':'✗'} ${x.cli}: ${x.what} — ${x.detail||''}${x.secs!=null?'('+x.secs+'s)':''}`).join('\n');
-    $('md_msg').style.color='#7fd0b2';$('md_msg').textContent='已刷新 '+new Date().toLocaleTimeString();return j;}
+    UI.text($('md_log'),(j.log||[]).map(x=>`${x.ok?'✓':'✗'} ${x.cli}: ${x.what} — ${x.detail||''}${x.secs!=null?'('+x.secs+'s)':''}`).join('\n'));
+    $('md_msg').style.color='#7fd0b2';UI.text($('md_msg'),'已刷新 '+new Date().toLocaleTimeString('en-GB'));return j;}
   finally{b.disabled=false;}}
 function modelSel(cli,val,attr,emptyLabel){const c=CATALOG[cli]||{};const ms=c.models||[];val=val||'';
   const cd=c.council_default||{};
@@ -2851,15 +2878,15 @@ function effortSel(cli,model,val,attr){const c=CATALOG[cli]||{};val=val||'';
   if(val&&!es.includes(val))o+=`<option value="${esc(val)}" selected>${esc(val)} ⚠ ${m?'该模型不支持':'自填'}</option>`;
   o+=es.map((e,k)=>`<option value="${esc(e)}" ${e===val?'selected':''}>${esc(e)}${k===0?' ★最大':''}</option>`).join('');
   return `<select ${attr} title="推理强度，★ 表示最大档位。${esc(c.effort_note||'')}">${o}</select>`;}
-function setModel(i,sel){if(sel.value==='__custom__'){const v=prompt('模型名(留空=CLI 默认)',T.roles[i].model||'');if(v!==null)T.roles[i].model=v.trim();}else T.roles[i].model=sel.value;
+function setModel(i,sel){if(sel.value==='__custom__'){const v=prompt(UI.t('模型名(留空=CLI 默认)'),T.roles[i].model||'');if(v!==null)T.roles[i].model=v.trim();}else T.roles[i].model=sel.value;
   collect();renderEditor();}                         // 换模型要重画 effort 下拉(档位随模型变)
-function setCoordModel(sel){if(sel.value==='__custom__'){const v=prompt('coordinator 模型名(留空=CLI 默认)',T.coordinator.model||'');if(v!==null)T.coordinator.model=v.trim();}else T.coordinator.model=sel.value;
+function setCoordModel(sel){if(sel.value==='__custom__'){const v=prompt(UI.t('coordinator 模型名(留空=CLI 默认)'),T.coordinator.model||'');if(v!==null)T.coordinator.model=v.trim();}else T.coordinator.model=sel.value;
   collect();renderEditor();}
 async function updateModels(){                       // 刷新清单,并把所有角色+coordinator 设为各家最新最强+最大 effort
   collect();const r=await refreshModels();if(!r)return;
   const apply=(o,cli)=>{const c=CATALOG[cli];if(c&&c.best_model){o.model=c.best_model;o.effort=c.best_effort||'';}};  // 没读到最强就别动,免得清空成 CLI 默认
   T.roles.forEach(r=>apply(r,r.cli));apply(T.coordinator,T.coordinator.cli);renderEditor();
-  $('err').style.color='#7fd0b2';$('err').textContent='模型清单已刷新,所有角色与 coordinator 已设为最新最强 + 最大 effort;点「保存到当前模板」写入,或各角色「应用到终端」立即生效';
+  $('err').style.color='#7fd0b2';UI.text($('err'),'模型清单已刷新,所有角色与 coordinator 已设为最新最强 + 最大 effort;点「保存到当前模板」写入,或各角色「应用到终端」立即生效');
   setTimeout(()=>{$('err').textContent='';$('err').style.color='';},6000);}
 function cliSel(v,attr){return `<select ${attr}>`+CLIS.map(c=>`<option ${c===v?'selected':''}>${c}</option>`).join('')+'</select>'}
 function renderEditor(){
@@ -2875,9 +2902,9 @@ function renderEditor(){
   $('c_auto').value=T.coordinator.autonomy||'full';
   $('c_cli').innerHTML=CLIS.map(c=>`<option ${c===T.coordinator.cli?'selected':''}>${c}</option>`).join('');
   $('c_cli').onchange=()=>{collect();renderEditor();};
-  $('c_modelwrap').innerHTML=modelSel(T.coordinator.cli,T.coordinator.model,'id="c_model" onchange="setCoordModel(this)"');
-  $('c_effortwrap').innerHTML=effortSel(T.coordinator.cli,T.coordinator.model,T.coordinator.effort,'id="c_effort" onchange="T.coordinator.effort=this.value"');
-  $('rolecards').innerHTML=T.roles.map((r,i)=>`<div class="rc">
+  UI.html($('c_modelwrap'),modelSel(T.coordinator.cli,T.coordinator.model,'id="c_model" onchange="setCoordModel(this)"'));
+  UI.html($('c_effortwrap'),effortSel(T.coordinator.cli,T.coordinator.model,T.coordinator.effort,'id="c_effort" onchange="T.coordinator.effort=this.value"'));
+  UI.html($('rolecards'),T.roles.map((r,i)=>`<div class="rc">
     <div class="rrow">
       <input class="nm" value="${esc(r.name)}" onchange="T.roles[${i}].name=this.value">
       ${cliSel(r.cli,`onchange="collect();T.roles[${i}].cli=this.value;renderEditor()"`)}
@@ -2901,7 +2928,7 @@ function renderEditor(){
     <div class="rrow"><input class="cmd" placeholder="自定义启动命令(留空=按上面的模型/权限自动生成;写了则完全按你写的)"
       value="${esc(r.command)}" onchange="T.roles[${i}].command=this.value"></div>
     <textarea placeholder="这个角色的默认 prompt(职责/纪律)" onchange="T.roles[${i}].prompt=this.value">${esc(r.prompt)}</textarea>
-  </div>`).join('');
+  </div>`).join(''));
 }
 function roleSel(v,attr){
   const has=T.roles.some(r=>r.name===v);
@@ -2916,7 +2943,7 @@ function collectFlow(){
 }
 function renderFlow(){
   if(T.flow.length)T.flow[0].parallel=false;   // 第 1 条前面没有条目可以一起跑(上移、删除之后也成立)
-  $('flowcards').innerHTML=T.flow.map((f,i)=>`<div class="rc" id="fc${i}" style="margin-bottom:8px">
+  UI.html($('flowcards'),T.flow.map((f,i)=>`<div class="rc" id="fc${i}" style="margin-bottom:8px">
     <div class="rrow"><b id="fn${i}">#${i+1}</b> ${roleSel(f.role,`onchange="T.flow[${i}].role=this.value"`)}
       <button class="mini" onclick="fmv(${i},-1)">↑</button><button class="mini" onclick="fmv(${i},1)">↓</button>
       <button class="mini" style="background:#5a2a22" onclick="collectFlow();T.flow.splice(${i},1);renderFlow()">删</button>
@@ -2928,7 +2955,7 @@ function renderFlow(){
         title="填入并直接回车,让该角色单独跑这一步(不计入 run 账本)">▶ 单步执行</button></div>
     <textarea id="fp${i}" placeholder="这次出场的默认 prompt(coordinator 只在其上补全,不改写)"
       onchange="T.flow[${i}].prompt=this.value">${esc(f.prompt)}</textarea></div>`).join('')
-    ||'<span style="color:#68757d;font-size:12px">(无剧本 — 全动态导演模式)</span>';
+    ||'<span style="color:#68757d;font-size:12px">(无剧本 — 全动态导演模式)</span>');
 }
 async function inject(i,submit){
   // 送当前 textarea 里的实时内容(不是盘上已保存的),这样"网页里改一改再发"就能用
@@ -2936,9 +2963,9 @@ async function inject(i,submit){
   const j=await jpost('/api/inject',{template:$('tpl').value,workspace:$('ws').value,
     role:role,text:text,submit:submit});
   if(j.ok){$('err').style.color='#7fd0b2';
-    $('err').textContent=submit
+    UI.text($('err'),submit
       ? `已发给 ${role} 并回车 ▶ —— 去下面它的终端看`
-      : `已填入 ${role} 的终端,未发送 ✎ —— 去那个终端改完自己按 Enter`;
+      : `已填入 ${role} 的终端,未发送 ✎ —— 去那个终端改完自己按 Enter`);
     setTimeout(()=>{$('err').textContent='';$('err').style.color='';},4000);}
 }
 function fmv(i,d){collectFlow();const j=i+d;if(j<0||j>=T.flow.length)return;
@@ -2985,25 +3012,25 @@ function isRawDirty(){return !!(RAW_STATE.name&&$('rawtoml')&&$('rawtoml').value
 function hasAnyUnsaved(){return isFormDirty()||isRawDirty();}
 async function loadRaw(explicit=true){
   if(explicit&&isRawDirty()){
-    if(!confirm('TOML 源码有未保存的改动，确定重新载入磁盘版本并覆盖源码草稿吗？'))return false;
+    if(!confirm(UI.t('TOML 源码有未保存的改动，确定重新载入磁盘版本并覆盖源码草稿吗？')))return false;
   }
   const t=$('tpl').value;const seq=++RAW_LOAD_SEQ;const tplSeq=LOAD_SEQ;
   const j=await jget('/api/template_raw?name='+encodeURIComponent(t)+'&with_revision=1');
   if(seq!==RAW_LOAD_SEQ||tplSeq!==LOAD_SEQ||$('tpl').value!==t)return false;
-  if(j.error){$('err').textContent=j.error;return false;}
+  if(j.error){UI.text($('err'),j.error);return false;}
   $('rawtoml').value=j.text;
   RAW_STATE={name:j.name||t,mtime:j.mtime||0,revision:j.revision||'',baselineText:j.text,editVer:RAW_STATE.editVer+1,stale:false};
   return true;
 }
 async function saveRaw(){
-  if(TPL_LOADING){$('err').style.color='#ff8d79';$('err').textContent='模板正在加载中，请稍候再保存';return false;}
+  if(TPL_LOADING){$('err').style.color='#ff8d79';UI.text($('err'),'模板正在加载中，请稍候再保存');return false;}
   const sourceName=RAW_STATE.name;
   if(!sourceName||sourceName!==$('tpl').value){
-    $('err').style.color='#ff8d79';$('err').textContent='源码来源与当前所选模板不一致，请先重新载入后再保存';return false;}
+    $('err').style.color='#ff8d79';UI.text($('err'),'源码来源与当前所选模板不一致，请先重新载入后再保存');return false;}
   if(!RAW_STATE.revision){
-    $('err').style.color='#ff8d79';$('err').textContent='缺少源码版本信息，请先重新载入后再保存（拒绝无版本覆盖）';return false;}
+    $('err').style.color='#ff8d79';UI.text($('err'),'缺少源码版本信息，请先重新载入后再保存（拒绝无版本覆盖）');return false;}
   if(isFormDirty()){
-    if(!confirm('TOML 源码和上方表单两边都有未保存的改动。\n\n点「确定」保存 TOML 源码（上方表单草稿会保留，不会被覆盖，并标为旧版本）；\n点「取消」放弃本次保存，继续核对。'))return false;
+    if(!confirm(UI.t('TOML 源码和上方表单两边都有未保存的改动。\n\n点「确定」保存 TOML 源码（上方表单草稿会保留，不会被覆盖，并标为旧版本）；\n点「取消」放弃本次保存，继续核对。')))return false;
   }
   const frozenText=$('rawtoml').value;
   const expectedRevision=RAW_STATE.revision;
@@ -3023,11 +3050,11 @@ async function saveRaw(){
   RAW_STATE.baselineText=frozenText;
   if(isFormDirty()){
     FORM_STALE=true;
-    $('err').style.color='#7fd0b2';$('err').textContent='源码已保存 ✓（上方表单草稿已保留，未覆盖；如需以磁盘为准请重新载入）';
+    $('err').style.color='#7fd0b2';UI.text($('err'),'源码已保存 ✓（上方表单草稿已保留，未覆盖；如需以磁盘为准请重新载入）');
   }else{
     await loadTpl({keepRawDraft:editedDuringSave});
-    $('err').style.color='#7fd0b2';$('err').textContent='源码已保存 ✓';
-    setTimeout(()=>{if($('err').textContent==='源码已保存 ✓'){$('err').textContent='';$('err').style.color='';}},1500);
+    $('err').style.color='#7fd0b2';UI.text($('err'),'源码已保存 ✓');
+    setTimeout(()=>{if($('err').textContent===UI.t('源码已保存 ✓')){$('err').textContent='';$('err').style.color='';}},1500);
   }
   return true;
 }
@@ -3043,21 +3070,21 @@ function rememberOverrides(){if(!LOADED.name)return;const m=lsGet('cc_tpl_mem',{
   if(Object.keys(o).length)m[LOADED.name]=o;else delete m[LOADED.name];lsSet('cc_tpl_mem',m);}
 async function planTpl(){
   const task=$('task').value.trim();
-  if(!task){$('err').style.color='#ff8d79';$('err').textContent='起草需要任务:先在顶栏“任务”框里填要做什么,再点起草';$('task').focus();return;}
+  if(!task){$('err').style.color='#ff8d79';UI.text($('err'),'起草需要任务:先在顶栏“任务”框里填要做什么,再点起草');$('task').focus();return;}
   collect();                                   // 起草用编辑器当前状态,不必先保存模板
-  if(!$('c_on').checked){$('err').style.color='#ff8d79';$('err').textContent='先在下面「模板编辑」里勾上「启用 coordinator(role1)」并选好它的 CLI,再点起草';$('c_on').focus();return;}
-  if($('c_cli').value!=='echo'&&!$('ok').checked){$('err').style.color='#ff8d79';$('err').textContent='起草会驱动真实 CLI(coordinator):请先勾选顶栏“确认驱动真实 CLI”';return;}
+  if(!$('c_on').checked){$('err').style.color='#ff8d79';UI.text($('err'),'先在下面「模板编辑」里勾上「启用 coordinator(role1)」并选好它的 CLI,再点起草');$('c_on').focus();return;}
+  if($('c_cli').value!=='echo'&&!$('ok').checked){$('err').style.color='#ff8d79';UI.text($('err'),'起草会驱动真实 CLI(coordinator):请先勾选顶栏“确认驱动真实 CLI”');return;}
   const j=await jpost('/api/plan',{template:$('tpl').value,task,workspace:$('ws').value,confirm:$('ok').checked,data:T,
     out:tomlName($('c_draftname').value)});
   if(j.ok){PENDING_DRAFT=j.draft;$('err').style.color='#7fd0b2';
-    $('err').textContent=`coordinator 起草中… 生成后会自动切到 ${j.draft} 供你审改(约一两分钟)`;}
+    UI.text($('err'),`coordinator 起草中… 生成后会自动切到 ${j.draft} 供你审改(约一两分钟)`);}
 }
 /* 「应用到终端」:保存模板,然后让服务端决定——只改了模型/effort 且 CLI 能在会话内换(claude、kimi)就在会话里换,
    上下文保留;其它情况服务端回 needs_relaunch,这里再问一次才重启(重启会丢该角色的对话上下文;运行中不可用)。 */
-function applied(msg){$('err').style.color='#7fd0b2';$('err').textContent=msg;
-  setTimeout(()=>{if($('err').textContent===msg){$('err').textContent='';$('err').style.color='';}},8000);}
+function applied(msg){$('err').style.color='#7fd0b2';UI.text($('err'),msg);
+  setTimeout(()=>{if($('err').textContent===UI.t(msg)){$('err').textContent='';$('err').style.color='';}},8000);}
 async function applyTo(name){
-  if(TPL_LOADING){$('err').textContent='模板正在加载中，请稍候';return;}
+  if(TPL_LOADING){UI.text($('err'),'模板正在加载中，请稍候');return;}
   collect();
   const sourceName=LOADED.name||$('tpl').value;
   const payload={name:sourceName,source_name:sourceName,data:T,workspace:$('ws').value};
@@ -3075,38 +3102,38 @@ async function applyTo(name){
     return;
   }
   if(!j.needs_relaunch)return;                       // 在忙/被驱动中:错误已显示,等一会儿再点
-  if(!confirm(`${name}:${j.error}\n\n现在重启它的终端?(该角色已有的对话上下文会丢失;council 运行中不可用)`))return;
+  if(!confirm(UI.t(`${name}:${j.error}\n\n现在重启它的终端?(该角色已有的对话上下文会丢失;council 运行中不可用)`)))return;
   j=await jpost('/api/launch',{...body,relaunch:true});
   if(j.ok)applied(`已用新设置重启 ${name}:${j.command||''}`);
 }
 function applyRole(i){return applyTo(T.roles[i].name)}
 function applyCoord(){return applyTo('_coordinator')}
 async function pickWS(){
-  const b=$('wspick');b.disabled=true;b.textContent='📁 选择中…(看屏幕上的系统对话框)';
+  const b=$('wspick');b.disabled=true;UI.text(b,'📁 选择中…(看屏幕上的系统对话框)');
   try{
-    const j=await jpost('/api/pickdir',{title:'选择共同工作区(角色读写与最终产出所在的文件夹)'});
+    const j=await jpost('/api/pickdir',{title:UI.t('选择共同工作区(角色读写与最终产出所在的文件夹)')});
     if(j.path){$('ws').value=j.path;await loadRoles();}
-    else if(j.note)$('err').textContent=j.note;
-  }finally{b.disabled=false;b.textContent='📁 选目录';}
+    else if(j.note)UI.text($('err'),j.note);
+  }finally{b.disabled=false;UI.text(b,'📁 选目录');}
 }
 $('wspick').onclick=pickWS;
 async function openWS(kind){
   const path=kind==='ws'?$('ws').value:(kind==='run'?(FI&&FI.latest_run):(FI&&FI.notes));
-  if(!path){$('err').textContent='还没有对应目录/文件';return}
+  if(!path){UI.text($('err'),'还没有对应目录/文件');return}
   const j=await jpost('/api/openws',{workspace:$('ws').value,path});
-  $('err').textContent=j.note||j.error||'';
+  UI.text($('err'),j.note||j.error||'');
 }
 /* ---- 网页内查看产物正文(0.12.0,审查项 #2):点击文件名展开,再点收起 ---- */
 let FILESSIG='',VIEWING='',FILE_VIEW_SEQ=0;
 function paintFiles(files){
   const box=$('files');box.textContent='';
-  if(!files.length){box.textContent='(工作区为空)';return;}
+  if(!files.length){UI.text(box,'(工作区为空)');return;}
   files.forEach(f=>{
     const line=document.createElement('div');
     line.appendChild(document.createTextNode(`${f.mtime}  ${String(f.size).padStart(9)}  `));
     if(f.name.endsWith('/'))line.appendChild(document.createTextNode(f.name));
     else{const a=document.createElement('a');a.href='#';a.textContent=f.name;
-      a.style.color='#7fb4ff';a.title='在网页内查看正文(文本文件,最多显示 256 KB)';
+      a.style.color='#7fb4ff';UI.attr(a,'title','在网页内查看正文(文本文件,最多显示 256 KB)');
       a.onclick=ev=>{ev.preventDefault();viewFile(f.name);};
       line.appendChild(a);}
     box.appendChild(line);
@@ -3118,11 +3145,11 @@ async function viewFile(name){
   const j=await jget('/api/file?workspace='+encodeURIComponent(wsVal)
     +'&name='+encodeURIComponent(name));
   if(seq!==FILE_VIEW_SEQ||($('ws').value||'')!==wsVal)return;
-  if(j.error){$('err').textContent=j.error;return;}
+  if(j.error){UI.text($('err'),j.error);return;}
   VIEWING=name;
-  $('fileviewname').textContent=j.binary
+  UI.text($('fileviewname'),j.binary
     ?`${name} · ${j.size} 字节 · 二进制文件,网页内不显示;请用上方「打开工作区」查看`
-    :`${name} · ${j.size} 字节`+(j.truncated?' · 文件过大,只显示前 256 KB':'');
+    :`${name} · ${j.size} 字节`+(j.truncated?' · 文件过大,只显示前 256 KB':''));
   const view=$('fileview');
   view.textContent=j.binary?'':j.text;
   view.style.display=j.binary?'none':'';
@@ -3135,22 +3162,22 @@ function rmRole(i){collect();
   const r=T.roles[i];if(!r)return;
   const refs=(T.flow||[]).map((f,idx)=>f.role===r.name?idx+1:0).filter(Boolean);
   if(refs.length){
-    if(!confirm(`角色 "${r.name}" 仍被发言剧本第 ${refs.join('、')} 条引用。删除后这些步骤会标为缺失（不会悄悄改派给其他角色），请随后修正。确认删除吗？`))return;
+    if(!confirm(UI.t(`角色 "${r.name}" 仍被发言剧本第 ${refs.join('、')} 条引用。删除后这些步骤会标为缺失（不会悄悄改派给其他角色），请随后修正。确认删除吗？`)))return;
   }
   T.roles.splice(i,1);renderEditor();}
 function addRole(){collect();T.roles.push({name:'role'+(T.roles.length+1),cli:'claude',command:'',autonomy:'full',effort:'',
   visibility:'full',prompt:''});renderEditor();}
 async function saveTpl(){
-  if(TPL_LOADING){$('err').style.color='#ff8d79';$('err').textContent='模板正在加载中，请稍候再保存';return false;}
+  if(TPL_LOADING){$('err').style.color='#ff8d79';UI.text($('err'),'模板正在加载中，请稍候再保存');return false;}
   collect();
   const sourceName=LOADED.name;
   if(!sourceName||sourceName!==$('tpl').value){
-    $('err').style.color='#ff8d79';$('err').textContent='表单来源与当前所选模板不一致，请先重新载入后再保存';return false;}
+    $('err').style.color='#ff8d79';UI.text($('err'),'表单来源与当前所选模板不一致，请先重新载入后再保存');return false;}
   if(!LOADED.revision){
-    $('err').style.color='#ff8d79';$('err').textContent='缺少模板版本信息，请先重新载入后再保存（拒绝无版本覆盖）';return false;}
+    $('err').style.color='#ff8d79';UI.text($('err'),'缺少模板版本信息，请先重新载入后再保存（拒绝无版本覆盖）');return false;}
   const rawDirty=isRawDirty();
   if(rawDirty){
-    if(!confirm('表单和 TOML 源码两边都有未保存的改动。\n\n点「确定」保存上方表单（TOML 源码草稿会保留，不会被覆盖，并标为旧版本）；\n点「取消」放弃本次保存，继续核对。'))return false;
+    if(!confirm(UI.t('表单和 TOML 源码两边都有未保存的改动。\n\n点「确定」保存上方表单（TOML 源码草稿会保留，不会被覆盖，并标为旧版本）；\n点「取消」放弃本次保存，继续核对。')))return false;
   }
   const frozenSnap=snapT();
   const frozenData=JSON.parse(JSON.stringify(T));
@@ -3179,19 +3206,19 @@ async function saveTpl(){
   }
   await loadRoles();
   $('err').style.color='#7fd0b2';
-  $('err').textContent=rawDirty?'已保存 ✓（TOML 源码草稿已保留，未覆盖）':'已保存 ✓';
-  setTimeout(()=>{if($('err').textContent==='已保存 ✓'){$('err').textContent='';$('err').style.color='';}},1500);
+  UI.text($('err'),rawDirty?'已保存 ✓（TOML 源码草稿已保留，未覆盖）':'已保存 ✓');
+  setTimeout(()=>{if($('err').textContent===UI.t('已保存 ✓')){$('err').textContent='';$('err').style.color='';}},1500);
   return true;
 }
 function tomlName(v){v=(v||'').trim();return v&&!v.endsWith('.toml')?v+'.toml':v;}
 async function renameTpl(){
-  if(TPL_LOADING){$('err').textContent='模板正在加载中，请稍候';return;}
+  if(TPL_LOADING){UI.text($('err'),'模板正在加载中，请稍候');return;}
   if(hasAnyUnsaved()){
     $('err').style.color='#e0b050';
-    $('err').textContent='有未保存的表单或源码草稿，请先保存或另存为新模板，再执行改名。';
+    UI.text($('err'),'有未保存的表单或源码草稿，请先保存或另存为新模板，再执行改名。');
     return;
   }
-  if(LOADED.name!==$('tpl').value){$('err').textContent='模板来源不一致，请先重新载入';return;}
+  if(LOADED.name!==$('tpl').value){UI.text($('err'),'模板来源不一致，请先重新载入');return;}
   const cur=LOADED.name||$('tpl').value,name=tomlName($('saveas').value);if(!name||name===cur)return;
   const payload={name:cur,new:name,with_revision:true};
   if(LOADED.revision)payload.expected_revision=LOADED.revision;
@@ -3205,23 +3232,23 @@ async function renameTpl(){
   if(T)T.name=name;
   if(RAW_STATE.name===cur){RAW_STATE.name=name;RAW_STATE.revision=j.revision||RAW_STATE.revision;}
   lsSet('cc_last_tpl',name);
-  $('saveas').value='';$('err').style.color='#7fd0b2';$('err').textContent='已改名为 '+name;
-  setTimeout(()=>{if($('err').textContent==='已改名为 '+name)$('err').textContent='';},2500);
+  $('saveas').value='';$('err').style.color='#7fd0b2';UI.text($('err'),'已改名为 '+name);
+  setTimeout(()=>{if($('err').textContent===UI.t('已改名为 '+name))$('err').textContent='';},2500);
 }
 async function saveAs(){
-  if(TPL_LOADING){$('err').textContent='模板正在加载中，请稍候';return;}
+  if(TPL_LOADING){UI.text($('err'),'模板正在加载中，请稍候');return;}
   collect();const name=tomlName($('saveas').value);if(!name)return;
   const body={name,save_as:true,source_name:LOADED.name||$('tpl').value,data:T,workspace:$('ws').value};
   let j=await jpost('/api/template',body);
   if(!j.ok&&j._status===409&&j.conflict==='exists'){
-    if(!confirm(`已存在同名模板 ${name}，确定覆盖它吗？`))return;
+    if(!confirm(UI.t(`已存在同名模板 ${name}，确定覆盖它吗？`)))return;
     j=await jpost('/api/template',{...body,overwrite:true,expected_revision:j.current_revision});
   }
   if(j.ok){
     const keepRaw=isRawDirty();
     await refreshTplList(name);
     await loadTpl({keepRawDraft:keepRaw});
-    if(keepRaw){RAW_STATE.stale=true;$('err').style.color='#e0b050';$('err').textContent=`已另存为 ${name}（原 TOML 源码草稿已保留）`;}
+    if(keepRaw){RAW_STATE.stale=true;$('err').style.color='#e0b050';UI.text($('err'),`已另存为 ${name}（原 TOML 源码草稿已保留）`);}
   }
 }
 async function refreshTplList(sel){const s=await jget('/api/state?workspace=');
@@ -3262,7 +3289,7 @@ async function loadTpl(opts={}){
   }catch(e){
     if(seq===LOAD_SEQ&&$('tpl').value===t){
       $('err').style.color='#ff8d79';
-      $('err').textContent='模板读取失败，'+(e?.message||String(e));
+      UI.text($('err'),'模板读取失败，'+(e?.message||String(e)));
     }
     return false;
   }finally{
@@ -3304,8 +3331,8 @@ function updatePanelMeta(card,r){
   const cliEl=card.querySelector('.cli');if(cliEl)cliEl.textContent=r.cli;
   const cmdEl=card.querySelector('.cmd');if(cmdEl)cmdEl.textContent='$ '+r.command;
   const idEl=$('id_'+r.name);
-  if(idEl&&(!idEl.textContent||idEl.textContent.startsWith('默认≈'))){
-    idEl.innerHTML=r.default?`<span style="color:#8a99a3">默认≈ ${esc(r.default)}</span>`:'';
+  if(idEl&&(!idEl.textContent||idEl.textContent.startsWith(UI.t('默认≈')))){
+    UI.html(idEl,r.default?`<span style="color:#8a99a3">默认≈ ${esc(r.default)}</span>`:'');
   }
 }
 async function loadRoles(tplSeq,targetTpl){
@@ -3314,7 +3341,7 @@ async function loadRoles(tplSeq,targetTpl){
   const j=await jget(`/api/roles?template=${encodeURIComponent(t)}&workspace=${ws}`);
   if(rSeq!==ROLES_LOAD_SEQ)return;
   if(tplSeq!==undefined&&(tplSeq!==LOAD_SEQ||$('tpl').value!==t))return;
-  if(j.error){$('err').textContent=j.error;return}
+  if(j.error){UI.text($('err'),j.error);return}
   const sameBinding=roles.length===j.length&&roles.length>0&&roles.every((old,idx)=>{
     const nw=j[idx];
     return old.name===nw.name&&old.session===nw.session&&$('k_'+old.name)&&$('t_'+old.name);
@@ -3351,14 +3378,14 @@ async function loadRoles(tplSeq,targetTpl){
         container.appendChild(node);
       }else{
         const tmp=document.createElement('div');
-        tmp.innerHTML=panel(r);
+        UI.html(tmp,panel(r));
         node=tmp.firstElementChild;
         if(node)container.appendChild(node);
       }
     });
   }else{
     resetXterms();
-    container.innerHTML=roles.map(panel).join('');
+    UI.html(container,roles.map(panel).join(''));
   }
   upgradeTerms();
 }
@@ -3607,11 +3634,11 @@ function applyView(){
 function viewControls(){
   const terms=$('terms');if(!terms||$('viewbar'))return;
   const bar=document.createElement('div');bar.id='viewbar';
-  bar.innerHTML=`<span>视图</span>
+  UI.html(bar,`<span>视图</span>
     <button id="vl_auto" title="按窗口宽度自动分 1–3 列">自动</button><button id="vl_2col" title="固定两列并排">两列</button><button id="vl_1col" title="从上到下单列,终端接近全尺寸">单列</button>
     <span style="margin-left:12px">缩放</span>
     <button id="vz_out" title="缩小 10%">A−</button><span id="vzoom" style="min-width:40px;text-align:center">100%</span><button id="vz_in" title="放大 10%(超过面板宽度会出横向滚动条,不裁切)">A+</button>
-    <button id="vz_reset" title="布局与缩放都恢复默认">复位</button>`;
+    <button id="vz_reset" title="布局与缩放都恢复默认">复位</button>`);
   terms.parentElement.insertBefore(bar,terms);
   $('vl_auto').onclick=()=>{VIEW_LAYOUT='auto';applyView()};
   $('vl_2col').onclick=()=>{VIEW_LAYOUT='2col';applyView()};
@@ -3650,7 +3677,7 @@ function showEndedSnapshot(r,snap,msg){
     pre.dataset.endedSnapshot='1';
     if(!selInside(pre)){
       const stick=pre.scrollTop+pre.clientHeight>=pre.scrollHeight-8;
-      pre.textContent=snap.text||'(无输出)';
+      if(snap.text)pre.textContent=snap.text;else UI.text(pre,'(无输出)');
       if(stick)pre.scrollTop=pre.scrollHeight;
     }
   }
@@ -3678,7 +3705,7 @@ function handleTermExit(r,xt){
       if(cur&&cur.instId===xt.instId){
         Object.assign(cur,snap);
         const msg=cur.state==='ended'
-          ?`⛔ 会话已结束 · 末屏只读快照 (${new Date(cur.endedAt).toLocaleTimeString()}${cur.truncated?' · 已截断':''})`
+          ?`⛔ 会话已结束 · 末屏只读快照 (${new Date(cur.endedAt).toLocaleTimeString('en-GB')}${cur.truncated?' · 已截断':''})`
           :'⛔ 连接已断，正在确认会话状态…';
         showEndedSnapshot(r,cur,msg);
       }
@@ -3746,7 +3773,7 @@ function resetXterms(){Object.keys(XTERMS).forEach(teardownTerm);clearEndedScree
 function upgradeTerms(){roles.forEach(upgradeTerm);}
 function selInside(el){const s=window.getSelection();
   return !!(s&&!s.isCollapsed&&s.rangeCount&&el.contains(s.getRangeAt(0).commonAncestorContainer));}
-function note(name,msg){const p=$('p_'+name);if(p)p.textContent=msg;}
+function note(name,msg){const p=$('p_'+name);if(p)UI.text(p,msg);}
 async function copyTextFallback(text,el){
   try{
     if(navigator.clipboard&&navigator.clipboard.writeText){
@@ -3817,13 +3844,15 @@ async function tickAgents(){
   for(const a of j.agents){
     const lane=$('l_'+a.name);if(lane)
       {lane.innerHTML=`<span class="g ${a.state}"></span>`;
-       lane.title=`${ST_LABEL[a.state]||a.state} · ${ago(a.since)}前起 · 依据:${a.source}`;}
+       UI.attr(lane,'title',`${ST_LABEL[a.state]||a.state} · ${ago(a.since)}前起 · 依据:${a.source}`);}
     const sec=$('s_'+a.name);
     if(sec){   // 次要行按优先级:没消息 > 正在用的工具 > 它最后说的话 > 状态词
-      sec.textContent = a.state==='unverifiable' ? `${ago(a.since)}没有新消息`
-        : (a.state==='working'||a.state==='waiting') && a.tool ? a.tool
-        : a.last ? a.last : ST_LABEL[a.state]||'';
-      sec.title=sec.textContent;}
+      const tool=(a.state==='working'||a.state==='waiting')&&a.tool;
+      const status=a.state==='unverifiable'?`${ago(a.since)}没有新消息`:tool||a.last||ST_LABEL[a.state]||'';
+      if(a.state!=='unverifiable'&&!tool&&a.last){
+        // The last terminal line belongs to the session, even when it matches a UI label.
+        sec.textContent=a.last;sec.title=a.last;
+      }else{UI.text(sec,status);UI.attr(sec,'title',status);}}
     const panel=lane&&lane.closest('.panel');
     if(panel){panel.dataset.state=a.state;
       if(isRunning(a.name))panel.setAttribute('data-active','');else panel.removeAttribute('data-active');}
@@ -3838,13 +3867,13 @@ async function tickAgents(){
   if(c.unverifiable)bits.push(`<span style="color:#e0a24a">◌ ${c.unverifiable} 没消息</span>`);
   if(c.idle)bits.push(`<span>· ${c.idle} 空闲</span>`);
   if(c.dead)bits.push(`<span style="color:#8a99a3">○ ${c.dead} 未启动</span>`);
-  const el=$('counts');if(el)el.innerHTML=bits.join('　');
+  const el=$('counts');if(el)UI.html(el,bits.join('　'));
 }
 async function tickTerms(){
   if(PROG_AT&&Date.now()-PROG_AT>=10000){       // 进度过时:撤掉剧本高亮,进度条说实话
     (T.flow||[]).forEach((f,i)=>{const c=$('fc'+i),g=$('fn'+i);if(c)c.removeAttribute('aria-current');if(g)g.innerHTML='#'+(i+1);});
     const t=$('progbar');if(t){t.style.display='';
-      t.textContent=`⚠ 进度已 ${Math.round((Date.now()-PROG_AT)/1000)} 秒没更新(与服务器失联,或标签页被浏览器冻结)—— 正在重试`;}}
+      UI.text(t,`⚠ 进度已 ${Math.round((Date.now()-PROG_AT)/1000)} 秒没更新(与服务器失联,或标签页被浏览器冻结)—— 正在重试`);}}
   for(const r of roles){
     const pSeq=(TERM_POLL_SEQ[r.session]||0)+1;
     TERM_POLL_SEQ[r.session]=pSeq;
@@ -3867,8 +3896,8 @@ async function tickTerms(){
         b.style.cssText='margin-left:6px;padding:1px 6px;border-radius:9px;background:#e0b050;color:#141a1f;font-size:11px;font-weight:700';
         card.querySelector('.phead').insertBefore(b, card.querySelector('.cmd'));}
       if(b){b.style.background=wait?'#d9534f':'#e0b050';b.style.color=wait?'#fff':'#141a1f';
-        b.textContent=wait?'⏸ 等你处理'
-          :(act?('▶ 正在执行'+(PROG.elapsed!=null?' '+Math.floor(PROG.elapsed/60)+'分':'')):'');}
+        UI.text(b,wait?'⏸ 等你处理'
+          :(act?('▶ 正在执行'+(PROG.elapsed!=null?' '+Math.floor(PROG.elapsed/60)+'分':'')):''));}
       if(b&&!act&&!wait)b.remove();}
     const idel=$('id_'+r.name);
     if(idel&&j.identity)idel.textContent='▶ '+j.identity;   // 实际在跑的模型;覆盖灰色「默认≈」
@@ -3886,7 +3915,7 @@ async function tickTerms(){
     else if(ENDED_SCREENS[r.session]){
       const snap=ENDED_SCREENS[r.session];
       snap.state='ended';
-      showEndedSnapshot(r,snap,`⛔ 会话已结束 · 末屏只读快照 (${new Date(snap.endedAt).toLocaleTimeString()}${snap.truncated?' · 已截断':''})`);
+      showEndedSnapshot(r,snap,`⛔ 会话已结束 · 末屏只读快照 (${new Date(snap.endedAt).toLocaleTimeString('en-GB')}${snap.truncated?' · 已截断':''})`);
     }
   }
 }
@@ -3899,7 +3928,7 @@ async function tickState(){
   if(s.version){if(!SERVER_VER)SERVER_VER=s.version;
     else if(s.version!==SERVER_VER){
       if(!LOADED.name||!hasAnyUnsaved()){location.reload();return;}
-      $('err').style.color='#e0b050';$('err').textContent=`服务已更新到 ${s.version},这个页面还是旧代码——保存改动后按 F5`;}}
+      $('err').style.color='#e0b050';UI.text($('err'),`服务已更新到 ${s.version},这个页面还是旧代码——保存改动后按 F5`);}}
   if(!$('tpl').options.length){if(!Object.keys(CATALOG).length){CATALOG=await jget('/api/models');await loadModelDefaults();}
     s.templates.forEach(t=>$('tpl').add(new Option(t,t)));
     const last=lsGet('cc_last_tpl','');
@@ -3910,14 +3939,14 @@ async function tickState(){
     s.templates.forEach(t=>$('tpl').add(new Option(t,t)));$('tpl').value=cur;}
   if(PENDING_DRAFT&&s.plan&&s.plan.state==='waiting'){   // planner 在等你回答(反问/权限画面)
     $('err').style.color='#e0b050';
-    $('err').textContent='coordinator 在等你处理一个画面(很可能是它对任务有疑问要你选):'
-      +'去下面 coordinator 的终端面板直接用 ↑↓+Enter 回答,或点「弹系统终端」;答完它会自己继续。';}
+    UI.text($('err'),'coordinator 在等你处理一个画面(很可能是它对任务有疑问要你选):'
+      +'去下面 coordinator 的终端面板直接用 ↑↓+Enter 回答,或点「弹系统终端」;答完它会自己继续。');}
   if(PENDING_DRAFT&&s.plan&&s.plan.state==='failed'){        // 起草失败:说原因,别再显示"起草中"
     PENDING_DRAFT=null;$('err').style.color='#ff8d79';
-    $('err').textContent='起草失败:'+(s.plan.reason||'见运行日志')+'  —— 常见原因:coordinator 模型名不合法(claude 用 fable / opus / sonnet 或全名 claude-fable-5-1)、未登录、超时';}
+    UI.text($('err'),'起草失败:'+(s.plan.reason||'见运行日志')+'  —— 常见原因:coordinator 模型名不合法(claude 用 fable / opus / sonnet 或全名 claude-fable-5-1)、未登录、超时');}
   // 新一次起草已经在跑,上一次失败的提示却还挂着:换成起草中
-  if(s.progress&&s.progress.state==='planning'&&/^起草失败/.test($('err').textContent)){
-    $('err').style.color='#7fd0b2';$('err').textContent=`coordinator 起草中… 生成后会自动载入 ${s.progress.draft||'草稿'} 供你审改`;}
+  if(s.progress&&s.progress.state==='planning'&&$('err').textContent.startsWith(UI.t('起草失败:'))){
+    $('err').style.color='#7fd0b2';UI.text($('err'),`coordinator 起草中… 生成后会自动载入 ${s.progress.draft||'草稿'} 供你审改`);}
   rememberOverrides();
   // 起草完成 → 自动载入草稿。以服务器的起草记录为准,不再依赖发起它的那个标签页的内存(2026-09-29:
   // 此前"文件一出现就载一次、不论成败",会载入写到一半的草稿、刷新页面后再也不载)。
@@ -3926,21 +3955,21 @@ async function tickState(){
     if(![...$('tpl').options].some(o=>o.value===plan.draft))$('tpl').add(new Option(plan.draft,plan.draft));
     if(hasAnyUnsaved()){
       if(!DISK_WARNED['plan:'+plan.log]){DISK_WARNED['plan:'+plan.log]=1;$('err').style.color='#e0b050';
-        $('err').textContent=`新草稿 ${plan.draft} 已生成，但当前模板有未保存改动（表单或源码），未自动切换；保存后可在下拉中打开`;}
+        UI.text($('err'),`新草稿 ${plan.draft} 已生成，但当前模板有未保存改动（表单或源码），未自动切换；保存后可在下拉中打开`);}
     }else{
       $('tpl').value=plan.draft;
       if(await loadTpl()){lsSet('cc_plans_loaded',[plan.log,...lsGet('cc_plans_loaded',[])].slice(0,30));PENDING_DRAFT=null;
-        const o=[...$('tpl').options].find(x=>x.value===plan.draft);if(o)o.textContent='🆕 '+plan.draft+'(刚起草)';
-        $('err').style.color='#7fd0b2';$('err').textContent=`草稿 ${plan.draft} 已生成并载入`
-          +(plan.planner_alive?';起草它的 coordinator 终端在下面「_planner」面板':'')+',审改后即可启动';}}}
+        const o=[...$('tpl').options].find(x=>x.value===plan.draft);if(o)UI.text(o,'🆕 '+plan.draft+'(刚起草)');
+        $('err').style.color='#7fd0b2';UI.text($('err'),`草稿 ${plan.draft} 已生成并载入`
+          +(plan.planner_alive?';起草它的 coordinator 终端在下面「_planner」面板':'')+',审改后即可启动');}}}
   // 当前模板在磁盘上被改了(如 coordinator 交稿后又改、或你让它改):表单和源码都没动过才自动重载,否则提示、不覆盖
   const cur=$('tpl').value,mt=(s.template_mtimes||{})[cur];
   if(LOADED.name===cur&&mt&&LOADED.mtime&&mt>LOADED.mtime+0.001){
     if(!hasAnyUnsaved()){if(await loadTpl()){$('err').style.color='#7fd0b2';
-        $('err').textContent=`模板 ${cur} 在磁盘上被更新了(例如 coordinator 改了它),已重新载入`;}}
+        UI.text($('err'),`模板 ${cur} 在磁盘上被更新了(例如 coordinator 改了它),已重新载入`);}}
     else if(!DISK_WARNED[cur+mt]){DISK_WARNED[cur+mt]=1;$('err').style.color='#e0b050';
-      $('err').innerHTML=`模板 ${esc(cur)} 在磁盘上被改了,但编辑器里有你未保存的改动（表单或源码）,所以没有自动覆盖。 `
-        +`<button onclick="loadTpl()">丢弃我的改动,载入磁盘上的版本</button>`;}}
+      UI.html($('err'),`模板 ${esc(cur)} 在磁盘上被改了,但编辑器里有你未保存的改动（表单或源码）,所以没有自动覆盖。 `
+        +`<button onclick="loadTpl()">丢弃我的改动,载入磁盘上的版本</button>`);}}
   // run 的五态来自服务器(journal + 运行锁),不是"有没有进程"的二态
   const P=s.progress||{};let ST=P.state||(s.running?'running':'none');
   // 0.16.31 起一个工作区一个 run:s.running / s.live 说的是页面当前选的这个工作区,s.elsewhere 是别的工作区里在跑的。
@@ -3952,25 +3981,27 @@ async function tickState(){
     elsewhere:['▶ 运行中(别的工作区)','on'],planning:['📝 起草中','warn']};
   const lb=LBL[ST]||LBL.none;
   // 别的工作区有 run 在跑:不挡这里启动,但不能不说(2026-10-05 实测:开页头 10 秒显示"未开始",其实别处正跑着)
-  $('st').textContent=lb[0]+(ST==='stopped'&&P.stop_reason?'('+P.stop_reason+')':'')+(others.length?` · 别的工作区在跑 ${others.length} 个`:'');
+  UI.text($('st'),lb[0]+(ST==='stopped'&&P.stop_reason?'('+P.stop_reason+')':'')+(others.length?` · 别的工作区在跑 ${others.length} 个`:''));
   $('st').title=others.map(o=>o.run_id+' · '+o.workspace).join('\n');$('st').className='pill '+lb[1];
   $('go').disabled=s.running;
   const r=s.resumable,showR=!!r&&!s.running;          // 有未收敛的检查点:给「继续上次未完成」,启动也接着跑
   $('resumeb').hidden=!showR;$('freshb').hidden=!showR;
-  if(showR){$('resumeb').textContent=`⏯ 继续上次未完成(${r.run_id} · 已完成 ${r.turns_done} turns · 到 step ${r.step}${r.last_role?' · 上一位 '+r.last_role:''})`;
-    $('resumeb').title='模板 '+(r.template||'?')+' · 检查点 '+(r.updated||'')+' —— 同模板同任务时「▶ 启动」也会接着它继续';
-    $('go').textContent=(r.template===$('tpl').value)?'▶ 启动(接着上次 step '+r.step+' 之后继续)':'▶ 启动(全自动)';}
-  else $('go').textContent='▶ 启动(全自动)';
-  $('termhint').textContent=s.running
-    ?'　⚠ 运行中:网页打键仅在权限/登录画面开放;要自由输入请用面板上的「弹系统终端」,或先点“停止”':'';
+  if(showR){UI.text($('resumeb'),`⏯ 继续上次未完成(${r.run_id} · 已完成 ${r.turns_done} turns · 到 step ${r.step}${r.last_role?' · 上一位 '+r.last_role:''})`);
+    UI.attr($('resumeb'),'title','模板 '+(r.template||'?')+' · 检查点 '+(r.updated||'')+' —— 同模板同任务时「▶ 启动」也会接着它继续');
+    UI.text($('go'),(r.template===$('tpl').value)?'▶ 启动(接着上次 step '+r.step+' 之后继续)':'▶ 启动(全自动)');}
+  else UI.text($('go'),'▶ 启动(全自动)');
+  UI.text($('termhint'),s.running
+    ?'　⚠ 运行中:网页打键仅在权限/登录画面开放;要自由输入请用面板上的「弹系统终端」,或先点“停止”':'');
   const m=s.manual||{},mp=[];
   if(m.manual)mp.push(m.manual+' 条网页手动干预');
   if(!s.running){if(m.git_moved)mp.push('git 有 council 没见过的新提交');
     if(m.panes_active)mp.push(m.panes_active+' 个终端有 council 没收到报告的活动');}
   $('manual').hidden=!mp.length;
-  if(mp.length)$('manual').textContent='⚠ 自 '+(m.since||'上次 run')+' 以来 council 之外有:'+mp.join('、')
-    +' —— 下次启动 run 会写进 COUNCIL_NOTES 并进每个角色的 prompt;明细:council manual --workspace '+$('ws').value;
+  if(mp.length)UI.text($('manual'),'⚠ 自 '+(m.since||'上次 run')+' 以来 council 之外有:'+mp.join('、')
+    +' —— 下次启动 run 会写进 COUNCIL_NOTES 并进每个角色的 prompt;明细:council manual --workspace '+$('ws').value);
   paintProgress(s.progress||{}, s.running, s.live, others);
+  UI.bind($('progbar'));
+  (T?.flow||[]).forEach((_,i)=>UI.bind($('fn'+i)));
   $('weblog').textContent=s.weblog||' ';$('journal').textContent=s.journal||' ';$('notes').textContent=s.notes||' ';
   FI=await jget('/api/files?workspace='+ws);
   if(FI.files){
@@ -4017,7 +4048,7 @@ function paintProgress(p,running,live,others){
       const prevDraft=$('dc_fb')&&$('dc_fb').value?String($('dc_fb').value):'';
       t.dataset.key=key;t.innerHTML=pausePanel(p.pause);if($('dc_cli'))dcModels();
       if(prevDraft){keepFeedbackDraft(prevDraft);$('err').style.color='#e0b050';
-        $('err').textContent='暂停问题已切换，上一题的反馈草稿已保留，未自动提交。';}
+        UI.text($('err'),'暂停问题已切换，上一题的反馈草稿已保留，未自动提交。');}
     }
     t.style.display='';return;
   }
@@ -4064,19 +4095,19 @@ function paintProgress(p,running,live,others){
 }
 // 「⏸ 暂停等你决定」面板:到硬顶 → 提高硬顶/停止;撞限或额度将尽 → 1 充值继续 / 2 等 reset / 3 更换 AI / 停止
 function quotaText(q){const w=q.window_minutes||0,span=w>=10080?'周':(w>=1440?'日':Math.round(w/60)+' 小时');
-  let s=`${span}额度已用 ${Math.round(q.used_percent)}%`;if(q.resets_at)s+=',重置 '+new Date(q.resets_at*1000).toLocaleString();
+  let s=`${span}额度已用 ${Math.round(q.used_percent)}%`;if(q.resets_at)s+=',重置 '+new Date(q.resets_at*1000).toLocaleString('en-GB');
   if(q.credits!=null&&q.credits!=='')s+=';余额 '+q.credits;return s;}
 function pausePanel(pz){
   let h=`⏸ <b style="color:#ffd47a">暂停等你决定</b> · ${esc(pz.reason||'')}<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">`;
   if(pz.why==='feedback'){                         // 反馈检查点:角色/coordinator/你自己(✋ 插话)请你看一眼再往下走(2026-10-07)
-    h+=`<div style="width:100%">${pz.source==='ask'?'<b style="color:#ffd47a">✋ 插话</b>':`<b style="color:#ffd47a">${esc(pz.role||'')}</b> 问你:`}<div style="white-space:pre-wrap;margin:4px 0 6px">${esc(pz.question||'')}</div>`
+    h+=`<div style="width:100%">${pz.source==='ask'?'<b style="color:#ffd47a">✋ 插话</b>':`<b style="color:#ffd47a">${esc(pz.role||'')}</b> 问你:`}<div data-verbatim style="white-space:pre-wrap;margin:4px 0 6px">${esc(pz.question||'')}</div>`
       +(pz.report?`报告 <code>${esc(pz.report)}</code> <button class="mini" onclick="openReport(this.dataset.p)" data-p="${esc(pz.report)}">打开</button>`:'')
-      +(pz.excerpt?`<pre style="max-height:220px;overflow:auto;margin:6px 0 0;padding:6px;background:#0b0f12;border:1px solid #2b3a44;font-size:11px;white-space:pre-wrap">${esc(pz.excerpt)}</pre>`:'')+`</div>`
+      +(pz.excerpt?`<pre data-verbatim style="max-height:220px;overflow:auto;margin:6px 0 0;padding:6px;background:#0b0f12;border:1px solid #2b3a44;font-size:11px;white-space:pre-wrap">${esc(pz.excerpt)}</pre>`:'')+`</div>`
       +`<textarea id="dc_fb" rows="5" style="width:100%" placeholder="你的反馈:要改什么、选哪个、为什么。原文会进入之后每个角色和 coordinator 的提示词,优先级高于剧本和此前的报告"></textarea>`
       +`<button onclick="decide('feedback',$('dc_fb').value)" style="background:#1e7a5a;color:#fff">提交反馈并继续</button>`
       +`<button onclick="decide('continue','')">没有意见,继续</button>`;
   } else if(pz.why==='not_ready'){                 // 派发前认不出画面:给你看它最下面几行,你来判断,答案可记住(2026-10-07)
-    h+=`<pre style="width:100%;max-height:150px;overflow:auto;margin:0;padding:6px;background:#0b0f12;border:1px solid #2b3a44;font-size:11px;white-space:pre-wrap">${esc(pz.screen||'(空屏)')}</pre>`
+    h+=`<pre ${pz.screen?'data-verbatim':''} style="width:100%;max-height:150px;overflow:auto;margin:0;padding:6px;background:#0b0f12;border:1px solid #2b3a44;font-size:11px;white-space:pre-wrap">${esc(pz.screen||'(空屏)')}</pre>`
       +`<span>这画面是什么意思?(可不填)<input id="dc_note" placeholder="例:它在后台跑着一个任务,等于空闲" style="width:260px"></span>`
       +`<label title="记进 ~/.config/cli-council/guidance.jsonl:下次这种画面(数字可不同)直接当空闲,不再问"><input type="checkbox" id="dc_rem" checked>记住这个画面</label>`
       +`<button onclick="decide($('dc_rem').checked?'ready':'once',$('dc_note').value)" style="background:#1e7a5a;color:#fff">它空着,派活</button>`
@@ -4094,7 +4125,7 @@ function pausePanel(pz){
     h+=`<table style="width:100%;font-size:12px;border-collapse:collapse">`+Object.keys(q).map(n=>{const r=q[n]||{},qq=r.quota;
       return `<tr><td style="padding:2px 6px"><b>${esc(n)}</b></td><td style="padding:2px 6px">${esc(r.cli||'')}${r.model?':'+esc(r.model):''}</td>`
         +`<td style="padding:2px 6px;color:${qq?'#ffd47a':'#8a99a3'}">${qq?esc(quotaText(qq)):'剩余额度未知(该 CLI 不在本机留记录)'}</td></tr>`;}).join('')+`</table>`;
-    const when=pz.reset_at?new Date(pz.reset_at*1000).toLocaleString():'';
+    const when=pz.reset_at?new Date(pz.reset_at*1000).toLocaleString('en-GB'):'';
     h+=`<button onclick="decide('continue','')" style="background:#1e7a5a;color:#fff">1 充值继续</button>`
       +`<button onclick="decide('wait','')" title="等到重置时刻再从这一步继续">2 暂停等 reset${when?'(到 '+esc(when)+')':''}</button>`
       +`<span>3 更换 AI: ${cliSel('',`id="dc_cli" onchange="dcModels()"`)} <select id="dc_model"></select> `
@@ -4103,9 +4134,9 @@ function pausePanel(pz){
   }
   return h+`<button onclick="decide('stop','')" style="background:#7a2e24;color:#fff">停止 run</button></div>`;}
 function dcModels(){const cli=$('dc_cli').value,ms=((CATALOG[cli]||{}).models||[]);
-  $('dc_model').innerHTML=`<option value="">(${esc(cli)} 默认模型)</option>`+ms.map(m=>`<option value="${esc(m.id)}">${esc(m.label||m.id)}</option>`).join('');}
+  UI.html($('dc_model'),`<option value="">(${esc(cli)} 默认模型)</option>`+ms.map(m=>`<option value="${esc(m.id)}">${esc(m.label||m.id)}</option>`).join(''));}
 function dcSpec(){const cli=$('dc_cli').value,m=$('dc_model').value;return cli+(m?':'+m:'');}
-async function openReport(p){const j=await jpost('/api/openws',{workspace:$('ws').value,path:p});$('err').textContent=j.note||j.error||'';}
+async function openReport(p){const j=await jpost('/api/openws',{workspace:$('ws').value,path:p});UI.text($('err'),j.note||j.error||'');}
 let ACTIVE_PAUSE=null,PAUSE_REQ_IDS={};
 function keepFeedbackDraft(text){
   $('unsentText').textContent=text;
@@ -4113,7 +4144,7 @@ function keepFeedbackDraft(text){
   $('unsent').open=false;
 }
 async function decide(choice,value){
-  if(!ACTIVE_PAUSE){$('err').style.color='#e0b050';$('err').textContent='当前没有可回答的暂停问题，已保留你的草稿';return false;}
+  if(!ACTIVE_PAUSE){$('err').style.color='#e0b050';UI.text($('err'),'当前没有可回答的暂停问题，已保留你的草稿');return false;}
   const val=value||'';
   const reqKey=JSON.stringify([ACTIVE_PAUSE.run_id,ACTIVE_PAUSE.pause_id,choice,val]);
   if(!PAUSE_REQ_IDS[reqKey])PAUSE_REQ_IDS[reqKey]='req-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);
@@ -4124,7 +4155,7 @@ async function decide(choice,value){
   if(j.error){
     if(j._status===409&&choice==='feedback')keepFeedbackDraft(val);
     $('err').style.color=j._status===409?'#e0b050':'';
-    $('err').textContent=j.error;
+    UI.text($('err'),j.error);
     return false;
   }
   if(j.ok){
@@ -4132,15 +4163,15 @@ async function decide(choice,value){
     const msg='已提交:'+choice+(val?':'+val:'')
       +(j.template_updated?'(模板的硬顶已改为 '+val+',编辑器已按新值重新载入)':(j.template_conflict?'(引擎已收到,但模板在磁盘上已被修改,未自动写回模板)':''))
       +' — 引擎几秒内继续';
-    $('err').style.color='#7fd0b2';$('err').textContent=msg;
+    $('err').style.color='#7fd0b2';UI.text($('err'),msg);
     await tickState();                 // 提高硬顶改了模板文件,这一拍会重载模板并把提示换成"模板在磁盘上被更新了":重载完再把提示放回去
-    $('err').style.color='#7fd0b2';$('err').textContent=msg;}
+    $('err').style.color='#7fd0b2';UI.text($('err'),msg);}
   return true;}
 async function openTerm(s){const j=await jpost('/api/open',{session:s,template:$('tpl').value,workspace:$('ws').value});
-  $('err').textContent=j.note||j.error||'';}
+  UI.text($('err'),j.note||j.error||'');}
 $('tpl').onchange=()=>{
   if(LOADED.name&&$('tpl').value!==LOADED.name&&hasAnyUnsaved()){
-    if(!confirm('当前模板有未保存的改动（表单或 TOML 源码），切换模板将丢弃这些未保存草稿。确定切换吗？')){
+    if(!confirm(UI.t('当前模板有未保存的改动（表单或 TOML 源码），切换模板将丢弃这些未保存草稿。确定切换吗？'))){
       $('tpl').value=LOADED.name;return;
     }
   }
@@ -4154,23 +4185,23 @@ $('go').onclick=async()=>{               // 同步禁用防双击(audit H2 前�
   const j=await jpost('/api/run',{template:$('tpl').value,task:$('task').value,
     workspace:$('ws').value,confirm:$('ok').checked});
   if(j.ok&&j.resumed){$('err').style.color='#7fd0b2';
-    $('err').textContent='检测到同模板同任务的未完成 run '+j.resumed+':接着 step '+(j.step||'?')+' 之后继续(要重新开始请点「从头开始」)';}
+    UI.text($('err'),'检测到同模板同任务的未完成 run '+j.resumed+':接着 step '+(j.step||'?')+' 之后继续(要重新开始请点「从头开始」)');}
   if(!j.ok)$('go').disabled=false;};
 $('resumeb').onclick=async()=>{
   $('resumeb').disabled=true;
   const j=await jpost('/api/resume',{template:$('tpl').value,workspace:$('ws').value});
   $('err').style.color=j.ok?'#7fd0b2':'#ff8d79';
-  $('err').textContent=j.ok?('续跑 '+j.run_id+':已完成 '+j.turns_done+' turns,接着 step '+(j.step||'?')+' 之后继续'):(j.error||'');
+  UI.text($('err'),j.ok?('续跑 '+j.run_id+':已完成 '+j.turns_done+' turns,接着 step '+(j.step||'?')+' 之后继续'):(j.error||''));
   $('resumeb').disabled=false;};
 $('freshb').onclick=async()=>{
-  if(!confirm('忽略上次未完成的检查点,重新开始一个 run?(旧 run 的产出与记录都保留,只是不再续跑它)'))return;
+  if(!confirm(UI.t('忽略上次未完成的检查点,重新开始一个 run?(旧 run 的产出与记录都保留,只是不再续跑它)')))return;
   const j=await jpost('/api/run',{template:$('tpl').value,task:$('task').value,
     workspace:$('ws').value,confirm:$('ok').checked,fresh:true});
-  $('err').style.color=j.ok?'#7fd0b2':'#ff8d79';$('err').textContent=j.ok?'已从头开始新 run':(j.error||'');};
+  $('err').style.color=j.ok?'#7fd0b2':'#ff8d79';UI.text($('err'),j.ok?'已从头开始新 run':(j.error||''));};
 $('dryb').onclick=()=>jpost('/api/run',{template:$('tpl').value,task:$('task').value,
   workspace:$('ws').value,dry:true});
 $('stopb').onclick=()=>jpost('/api/stop',{workspace:$('ws').value});
-$('askb').onclick=async()=>{const j=await jpost('/api/ask',{workspace:$('ws').value});$('err').style.color=j.ok?'#7fd0b2':'';$('err').textContent=j.note||j.error||'';};
+$('askb').onclick=async()=>{const j=await jpost('/api/ask',{workspace:$('ws').value});$('err').style.color=j.ok?'#7fd0b2':'';UI.text($('err'),j.note||j.error||'');};
 // 提示可以关掉:× 记住被关掉的那句话;之后每一拍若又写回同一句就再清掉,
 // 新的提示照常出现。用 MutationObserver 而不是改几十处 textContent 赋值。
 const DISMISSED={};
@@ -4187,12 +4218,12 @@ async function loadFeedback(){const j=await jget('/api/feedback');
   $('fbcount').textContent=j.total||0;$('fbopen').textContent=j.open||0;
   if(j.tail)$('fblist').textContent=j.tail;}
 $('fbsend').onclick=async()=>{const t=$('fbtext').value.trim();
-  if(!t){$('fbnote').textContent='(空的就不记)';return}
+  if(!t){UI.text($('fbnote'),'(空的就不记)');return}
   $('fbsend').disabled=true;
   const j=await jpost('/api/feedback',{workspace:$('ws').value,template:$('tpl').value,text:t});
   $('fbsend').disabled=false;
-  if(j.ok){$('fbtext').value='';$('fbnote').textContent='✓ 已记入反馈文件(第 '+j.total+' 条)';loadFeedback();}
-  else $('fbnote').textContent=j.error||'失败';};
+  if(j.ok){$('fbtext').value='';UI.text($('fbnote'),'✓ 已记入反馈文件(第 '+j.total+' 条)');loadFeedback();}
+  else UI.text($('fbnote'),j.error||'失败');};
 loadFeedback();
 viewControls();
 tickState();setInterval(tickState,2500);setInterval(tickTerms,1000);
@@ -4302,6 +4333,9 @@ class Handler(BaseHTTPRequestHandler):
         q = parse_qs(u.query)
         if u.path == "/":
             self._respond(200, "text/html; charset=utf-8", PAGE.encode())
+        elif u.path == "/studio-assets/i18n.js":
+            asset = Path(__file__).with_name("studio_assets") / "i18n.js"
+            self._respond(200, "text/javascript; charset=utf-8", asset.read_bytes(), (("Cache-Control", "no-cache"),))
         elif u.path == "/api/state":
             ws = Path(q.get("workspace", [""])[0] or (ROOT / "workspace")).expanduser().resolve()
             self._json(200, _state(ws))
@@ -4496,7 +4530,9 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def serve(port: int = 7787) -> None:
-    srv = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    # Classic stays at / and can open Studio against the very same sessions.
+    from .studio import StudioHandler
+    srv = ThreadingHTTPServer(("127.0.0.1", port), StudioHandler)
     print(f"cli-council 控制台: http://127.0.0.1:{port}   (仅本机可访问;Ctrl-C 停止)")
     try:
         srv.serve_forever()

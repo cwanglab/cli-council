@@ -4,4 +4,4 @@
 # Original repository: https://github.com/cwanglab/cli-council
 
 """Cli-Council coordinates persistent CLI sessions over tmux on macOS and Linux."""
-__version__ = "0.17.1"
+__version__ = "0.17.2"

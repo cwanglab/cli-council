@@ -28,12 +28,12 @@
     const options=document.getElementById('theme-options');
     if(!dialog||!options)return;
     const miniature=p=>`<span class="palette-mini" aria-hidden="true" style="${['bg','paper','side','line','accent','terminal'].map((k,i)=>`--preview-${k}:${p.colors[i]}`).join(';')}"><span class="palette-mini-side"><i></i><i></i><i></i><i></i></span><span class="palette-mini-main"><span class="palette-mini-title"><i></i><em></em></span><span class="palette-mini-terminal"><i></i><i></i><i></i></span><span class="palette-mini-inspector"></span></span></span>`;
-    options.innerHTML=palettes.map(p=>`<button type="button" class="theme-option" data-theme-choice="${p.id}" aria-pressed="false" aria-label="${p.name}配色">${miniature(p)}<b>${p.name}</b><small>${p.tag}</small></button>`).join('');
+    UI.html(options,palettes.map(p=>`<button type="button" class="theme-option" data-theme-choice="${p.id}" aria-pressed="false" aria-label="${p.name}配色">${miniature(p)}<b>${p.name}</b><small>${p.tag}</small></button>`).join(''));
     function reflect(id){
       const p=palettes.find(p=>p.id===id);
-      document.getElementById('appearance-current').textContent=p.name;
+      UI.text(document.getElementById('appearance-current'),p.name);
       options.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeChoice===id)));
-      document.getElementById('appearance-trigger').setAttribute('aria-label',`切换配色，当前${p.name}`);
+      UI.attr(document.getElementById('appearance-trigger'),'aria-label',`切换配色，当前${p.name}`);
     }
     function select(id){
       if(!valid(id))return;
@@ -41,8 +41,8 @@
       reflect(id);
       try {
         localStorage.setItem(key,id);
-        status.textContent='配色偏好已保存在这个浏览器；模板修改仍需点击保存模板或保存源码。';
-      } catch {status.textContent='当前环境不允许保存偏好；本页已应用，重新打开可用地址中的 theme 参数恢复。'}
+        UI.text(status,'配色偏好已保存在这个浏览器；模板修改仍需点击保存模板或保存源码。');
+      } catch {UI.text(status,'当前环境不允许保存偏好；本页已应用，重新打开可用地址中的 theme 参数恢复。')}
       const next=new URL(location.href);next.searchParams.set('theme',id);
       try {history.replaceState(null,'',next.href)} catch {}
     }

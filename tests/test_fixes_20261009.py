@@ -274,7 +274,7 @@ class ThePageHasTheButtonsAndTheConfirmBeforeARelaunch(unittest.TestCase):
         self.assertIn("{...body,apply:true}", webui.PAGE)
         self.assertIn("if(!j.needs_relaunch)return;", webui.PAGE)
         self.assertIn("{...body,relaunch:true}", webui.PAGE)
-        self.assertLess(webui.PAGE.index("apply:true"), webui.PAGE.index("if(!confirm(`${name}:${j.error}"))
+        self.assertLess(webui.PAGE.index("apply:true"), webui.PAGE.index("if(!confirm(UI.t(`${name}:${j.error}"))
 
     def test_the_preview_fixture_answers_apply_with_a_switch(self):
         from tests import studio_preview

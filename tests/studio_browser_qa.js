@@ -1,6 +1,7 @@
 // Playwright callback. Use a separate tests.studio_preview port from the user's preview.
 // Artifacts are saved under the caller's output/playwright directory.
-async (page, base='http://127.0.0.1:8781') => {
+async (page, base='http://127.0.0.1:8781', lang='en') => {
+  const zh=lang==='zh';
   const result={checks:[],errors:[]};
   const check=(ok,message)=>{if(!ok)throw Error(message);result.checks.push(message)};
   const post=(path,data={})=>page.request.post(base+path,{data});
@@ -19,13 +20,13 @@ async (page, base='http://127.0.0.1:8781') => {
   };
   const clickPost=(path,selector)=>afterPost(path,()=>page.locator(selector).click());
   page.on('pageerror',e=>result.errors.push(e.message));
-  await post('/__preview__/reset');
+  await post('/__preview__/reset',{lang});
   await page.setViewportSize({width:1440,height:1120});
   // 本套件断言轮询镜像(pre)路径;xterm 实时路径由 studio_xterm_qa 覆盖(0.13.0)。
-  await page.goto(base+'/studio?theme=sage&noxterm=1');
+  await page.goto(base+'/studio?theme=sage&noxterm=1&lang='+lang);
   await page.locator('#t_reviewer').waitFor();
   await page.waitForFunction(()=>document.getElementById('t_reviewer').textContent.includes('Permission required'));
-  check(await page.title()==='[模拟预览] Cli-Council — 工作台','Product name is Cli-Council');
+  check(await page.title()===(zh?'[模拟预览] Cli-Council — 工作台':'[Preview] Cli-Council — Studio'),'Product name is Cli-Council');
   check(await page.locator('#terms .panel').count()===3,'All three original terminals are present');
   check(await page.locator('#studio-extra-slot').innerText()==='','No original controls were left unplaced');
   check(await page.evaluate(()=>document.documentElement.scrollWidth===innerWidth),'Desktop page fits');
@@ -41,7 +42,7 @@ async (page, base='http://127.0.0.1:8781') => {
   check((await calls()).length===0,'Navigation and theme issue no POST');
   await clickPost('/api/inject','#flowcards button[onclick="inject(0,false)"]');
   check((await last('/api/inject')).status===409,'Running task still rejects manual prompt injection');
-  await page.waitForFunction(()=>document.getElementById('err').textContent.includes('运行中'));
+  await page.waitForFunction(text=>document.getElementById('err').textContent.includes(text),zh?'运行中':'run is active');
   check(true,'Backend errors remain visible');
   await clickPost('/api/stop','#stopb');
   await page.waitForFunction(()=>!document.getElementById('go').disabled);
@@ -57,7 +58,7 @@ async (page, base='http://127.0.0.1:8781') => {
   await page.locator('#fc3 button[onclick*="T.flow.splice"]').click();
   check(await page.locator('#flowcards .rc').count()===4,'Reorder and remove appearance');
   await clickPost('/api/template','button[onclick="saveTpl()"]');
-  await page.waitForFunction(()=>document.getElementById('err').textContent.includes('已保存 ✓'));
+  await page.waitForFunction(text=>document.getElementById('err').textContent.includes(text),zh?'已保存 ✓':'Saved ✓');
   const saved=await last('/api/template');
   check(saved.body.data.flow.length===4&&saved.body.data.flow[0].prompt.startsWith('UNSAVED'),'Original template save carries edited flow');
   check(saved.body.data.council.ready_timeout===90&&saved.body.data.council.jitter_seconds===10,'Hidden known template fields retained');
@@ -100,11 +101,11 @@ async (page, base='http://127.0.0.1:8781') => {
     const range=document.createRange();range.selectNodeContents(el);
     const selection=getSelection();selection.removeAllRanges();selection.addRange(range);
   });
-  await page.waitForFunction(()=>document.getElementById('p_author').textContent.includes('选区'));
+  await page.waitForFunction(text=>document.getElementById('p_author').textContent.includes(text),zh?'选区':'Text selected');
   check(await page.evaluate(()=>!getSelection().isCollapsed),'Terminal polling preserves text selection');
   await page.evaluate(()=>getSelection().removeAllRanges());
   await page.locator('#studio-page-workbench button[onclick="copyTerm(\'author\')"]').click();
-  await page.waitForFunction(()=>/复制|全选/.test(document.getElementById('p_author').textContent));
+  await page.waitForFunction(zh=>(zh?/复制|全选/:/Copied|All selected/).test(document.getElementById('p_author').textContent),zh);
   check(true,'Original copy and clipboard fallback remain usable');
   await page.evaluate(()=>getSelection().removeAllRanges());
   await page.locator('#task').fill('Fixture run');
@@ -126,9 +127,9 @@ async (page, base='http://127.0.0.1:8781') => {
   await page.locator('#files a').first().waitFor();
   check(await page.locator('#files a').count()===2,'Only files (not directories) are clickable');
   await page.locator('#files a',{hasText:'report-draft.md'}).click();
-  await page.waitForFunction(()=>document.getElementById('fileview').textContent.includes('报告初稿'));
+  await page.waitForFunction(text=>document.getElementById('fileview').textContent.includes(text),zh?'报告初稿':'Report draft');
   check(await page.locator('#fileviewbar').isVisible(),'Artifact content opens in page');
-  check((await page.locator('#fileview').innerText()).includes('fixture 正文'),'Viewer shows the actual file body');
+  check((await page.locator('#fileview').innerText()).includes(zh?'fixture 正文':'fixture text'),'Viewer shows the actual file body');
   await page.locator('#files a',{hasText:'report-draft.md'}).click();
   check(await page.locator('#fileviewbar').isHidden(),'Clicking the same file collapses the viewer');
   await page.locator('.main-nav [data-studio-page="feedback"]').click();
@@ -136,23 +137,23 @@ async (page, base='http://127.0.0.1:8781') => {
   await clickPost('/api/feedback','#fbsend');
   check((await last('/api/feedback')).body.text==='GUI integration fixture feedback','Feedback remains connected');
   // Independent screenshots of default fixture state, without affecting a real run.
-  await post('/__preview__/reset');
-  await page.goto(base+'/studio?theme=sage&noxterm=1');
+  await post('/__preview__/reset',{lang});
+  await page.goto(base+'/studio?theme=sage&noxterm=1&lang='+lang);
   await page.waitForFunction(()=>document.getElementById('t_reviewer')?.textContent.includes('Permission required'));
-  await page.screenshot({path:'output/playwright/cli-council-studio-workbench.png',fullPage:true});
+  await page.screenshot({path:'output/playwright/'+lang+'-cli-council-studio-workbench.png',fullPage:true});
   await page.locator('.main-nav [data-studio-page="script"]').click();
-  await page.screenshot({path:'output/playwright/cli-council-studio-script.png',fullPage:true});
+  await page.screenshot({path:'output/playwright/'+lang+'-cli-council-studio-script.png',fullPage:true});
   await page.setViewportSize({width:390,height:844});
   for(const name of ['script','roles','artifacts','history','settings','feedback','workbench']){
     await page.locator('.main-nav [data-studio-page="'+name+'"]').click();
     check(await page.evaluate(()=>document.documentElement.scrollWidth===innerWidth),'Mobile '+name+' fits');
   }
-  await page.screenshot({path:'output/playwright/cli-council-studio-mobile.png',fullPage:true});
+  await page.screenshot({path:'output/playwright/'+lang+'-cli-council-studio-mobile.png',fullPage:true});
   await page.locator('#appearance-trigger').click();
   await page.locator('[data-theme-choice="graphite"]').click();
   await page.keyboard.press('Escape');
   await page.setViewportSize({width:1440,height:1120});
-  await page.screenshot({path:'output/playwright/cli-council-studio-graphite.png',fullPage:true});
+  await page.screenshot({path:'output/playwright/'+lang+'-cli-council-studio-graphite.png',fullPage:true});
   check(result.errors.length===0,'No browser script errors');
   return result;
 }

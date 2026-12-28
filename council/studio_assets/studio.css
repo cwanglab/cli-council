@@ -30,7 +30,9 @@
 .studio-project-settings summary{cursor:pointer;font-size:11px;color:var(--secondary)}#studio-project-hint{color:var(--muted);margin-left:9px;font:10px var(--mono)}
 .studio-project-fields{display:grid;grid-template-columns:200px minmax(260px,1fr) minmax(240px,1.15fr);gap:14px;margin-top:12px}
 .studio-project-fields label{display:flex;align-content:start;flex-wrap:wrap;gap:6px;font-size:10px;color:var(--muted)}
-#studio-template-slot select{width:100%}#studio-workspace-slot input{width:calc(100% - 90px)}#studio-workspace-slot button{width:82px;padding:7px 5px}
+#studio-template-slot select{width:100%}
+#studio-workspace-slot{display:grid;grid-template-columns:minmax(0,1fr) max-content}
+#studio-workspace-slot input{grid-row:2;width:100%}#studio-workspace-slot button{grid-row:2;min-width:82px;padding:7px 5px}
 #studio-task-slot textarea{width:100%;height:36px;min-height:36px;max-height:180px}
 #studio-consent-slot{margin-top:10px}#studio-consent-slot .chk{color:var(--secondary);font-size:11px;gap:7px}
 #studio-resume-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}#studio-resume-actions:has(>button[hidden]):not(:has(>button:not([hidden]))){display:none}
@@ -115,3 +117,29 @@
 .studio-app #viewbar{margin:0 0 10px;color:var(--muted)}
 .studio-app #viewbar button{border:1px solid var(--line);border-radius:6px;padding:3px 10px;font-size:11px;color:var(--muted)}
 .studio-app #viewbar button.on{border-color:var(--blue);color:var(--blue)}
+
+/* Keep the status, language and theme controls together at small widths. */
+.studio-app .topbar-actions,.studio-app #studio-process-status{min-width:0}
+.studio-app #studio-process-status .pill{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.studio-app .appearance-button{flex:none}
+.studio-app #studio-breadcrumb{white-space:nowrap}
+.studio-app #studio-current-status{white-space:pre-line;overflow-wrap:anywhere}
+.studio-app .section-toolbar{height:auto;min-height:36px;flex-wrap:wrap}
+@media(max-width:650px){
+  .studio-app .breadcrumb span{display:none}
+  .studio-app .topbar-actions{gap:6px}
+  .studio-app .main-nav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));overflow:visible}
+  .studio-app .main-nav button{min-width:0;text-align:center;align-items:center;height:auto;line-height:1.25}
+  .studio-app .main-nav span{overflow-wrap:anywhere}
+  .studio-app .topbar{height:auto;min-height:49px}
+}
+@media(max-width:480px){
+  .studio-app .breadcrumb{display:none}
+  .studio-app .topbar-actions{width:100%}
+  .studio-app #studio-process-status{margin-right:auto}
+  .studio-app .main-nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .studio-app .main-nav button{padding:4px 1px}
+  .studio-app .main-nav button span{font-size:9px}
+  .studio-app .main-nav i{font-size:15px}
+  .studio-app .main-nav button:last-child{grid-column:span 2}
+}

@@ -555,7 +555,9 @@ class BetweenTwoDispatchesTheBarStillSaysRunning(unittest.TestCase):
         page = webui.PAGE
         body = page[page.index("async function decide("):page.index("async function openTerm(")]
         self.assertIn("await tickState();", body)
-        self.assertEqual(body.count("$('err').textContent=msg;"), 2, "set before and restored after the reload")
+        before, after = body.split("await tickState();", 1)
+        self.assertEqual(before.count("UI.text($('err'),msg);"), 1)
+        self.assertEqual(after.count("UI.text($('err'),msg);"), 1, "confirmation restored after reload")
 
 
 class RealCliConfirmIsOnByDefault(unittest.TestCase):

@@ -20,7 +20,9 @@ process.chdir(output);
     ...(values.browser==='chromium'?{channel:'chrome'}:{})});
   const results = {browser:values.browser,version:browser.version(),base:values.base,suites:{}};
   try {
-    for (const name of ['studio_browser_qa','studio_xterm_qa','studio_scroll_qa']) {
+    for (const [name,lang] of [['studio_browser_qa','zh'],['studio_browser_qa','en'],
+                               ['studio_xterm_qa'],['studio_scroll_qa'],['studio_i18n_qa']]) {
+      const suite = lang ? name+'_'+lang : name;
       const context = await browser.newContext();
       try {
         const probe = await context.request.get(values.base+'/__preview__/requests');
@@ -28,7 +30,7 @@ process.chdir(output);
           throw Error('Refusing browser QA: target is not the in-memory preview fixture');
         const page = await context.newPage();
         const callback = vm.runInThisContext('('+fs.readFileSync(path.join(__dirname,name+'.js'),'utf8')+')');
-        try { results.suites[name] = await callback(page, values.base); }
+        try { results.suites[suite] = await callback(page, values.base, lang); }
         catch(error){
           results.failurePage=await page.evaluate(()=>({width:innerWidth,height:innerHeight,scroll:scrollY,
             terms:[...document.querySelectorAll('pre.term')].map(e=>({id:e.id,top:e.scrollTop,
@@ -36,7 +38,7 @@ process.chdir(output);
           await page.screenshot({path:path.join(output,'failure.png'),fullPage:true});
           throw error;
         }
-        console.log(`${values.browser} ${name}: ${results.suites[name].checks.length} checks passed`);
+        console.log(`${values.browser} ${suite}: ${results.suites[suite].checks.length} checks passed`);
       } finally { await context.close(); }
     }
   } catch(error) {

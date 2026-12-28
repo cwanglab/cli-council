@@ -20,6 +20,8 @@
     byId('studio-extra-slot').prepend(document.createTextNode('界面结构发生变化，请使用原界面继续。'));
     return;
   }
+  byId('appearance-trigger').before(byId('language-switch'));
+  bar.querySelector('.studio-link').remove();
   moveId('st','studio-process-status');
   ['go','dryb','stopb','askb'].forEach(id=>{byId(id).classList.add('button');moveId(id,'studio-run-actions')});
   byId('go').classList.add('primary');

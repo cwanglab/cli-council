@@ -73,7 +73,7 @@ class ARebindingSiteIsNotThePage(unittest.TestCase):
 
     def test_a_rebound_name_cannot_read(self):
         host = f"{self.EVIL}:{self.port[webui.Handler]}"
-        for path in ("/", "/api/model_defaults", f"/api/files?workspace={self.ws}", "/vendor/xterm.css"):
+        for path in ("/", "/studio-assets/i18n.js", "/api/model_defaults", f"/api/files?workspace={self.ws}", "/vendor/xterm.css"):
             with self.subTest(path=path):
                 self.assertEqual(self.ask("GET", path, host), 403)
 
@@ -86,7 +86,7 @@ class ARebindingSiteIsNotThePage(unittest.TestCase):
         cls = studio.StudioHandler
         host = f"{self.EVIL}:{self.port[cls]}"
         self.assertEqual(self.stop(host, {"Origin": f"http://{host}"}, cls), 403)
-        for path in ("/studio", "/studio-assets/studio.js", "/api/model_defaults"):
+        for path in ("/studio", "/studio-assets/studio.js", "/studio-assets/i18n.js", "/api/model_defaults"):
             with self.subTest(path=path):
                 self.assertEqual(self.ask("GET", path, host, cls=cls), 403)
                 self.assertEqual(self.ask("GET", path, f"127.0.0.1:{self.port[cls]}", cls=cls), 200)
@@ -101,6 +101,10 @@ class ARebindingSiteIsNotThePage(unittest.TestCase):
                 self.assertEqual(self.ask("GET", "/vendor/xterm.css", host), 200)
                 origin = {"Origin": f"http://{host}"}
                 self.assertEqual(self.stop(host, origin), 404)
+
+    def test_the_classic_server_provides_its_language_catalog(self):
+        host = f"127.0.0.1:{self.port[webui.Handler]}"
+        self.assertEqual(self.ask("GET", "/studio-assets/i18n.js", host), 200)
 
     def test_a_reverse_proxy_that_forwards_to_loopback_is_served(self):   # the shape tests/test_post_origin.py pins
         self.assertEqual(self.stop("127.0.0.1:7788", {"X-Forwarded-Host": "proxy.example",

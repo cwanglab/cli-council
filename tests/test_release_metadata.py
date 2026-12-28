@@ -21,7 +21,7 @@ from council import __version__, engine, modeldefaults, studio, webui
 
 ROOT = Path(__file__).resolve().parents[1]
 URL = "https://github.com/cwanglab/cli-council"
-VERSION = "0.17.1"
+VERSION = "0.17.2"
 LAB = "wanglab @ Heriot-Watt"
 HEADER = [
     f"Copyright (c) 2026 {LAB} (Heriot-Watt University)",
@@ -49,6 +49,18 @@ class ReleaseMetadata(unittest.TestCase):
     def test_credit_appears_once_on_both_pages(self):
         for page in (webui.PAGE, studio.build_page()):
             self.assertEqual(page.count(f"Cli-Council {VERSION} · {LAB} · MITNC-1.1"), 1)
+
+    def test_one_shared_language_switcher_and_local_catalog(self):
+        asset = "/studio-assets/i18n.js"
+        self.assertIn("i18n.js", studio.ASSET_TYPES)
+        for page in (webui.PAGE, studio.build_page()):
+            self.assertIn('<html lang="en">', page)
+            self.assertEqual(page.count(f'<script src="{asset}"></script>'), 1)
+            self.assertEqual(page.count('id="language-switch"'), 1)
+            self.assertEqual(page.count('data-lang="en"'), 1)
+            self.assertEqual(page.count('data-lang="zh"'), 1)
+            self.assertLess(page.index(asset), page.index('UI.mount();'))
+        self.assertIn("provenance/v0.17.1/", (ROOT / "PROVENANCE.md").read_text())
 
     def test_license_and_notice(self):
         self.assertEqual(hashlib.sha256((ROOT / "LICENSE").read_bytes()).hexdigest(),
@@ -90,7 +102,8 @@ class ReleaseMetadata(unittest.TestCase):
         for path in [*(ROOT / "council").glob("*.py"), ROOT / "scripts/git_ai_guard.py"]:
             with self.subTest(path=path.name):
                 self.assertTrue(path.read_text().startswith(NOTICE))
-        for path in (ROOT / "council/studio_assets").iterdir():
+        assets = ROOT / "council/studio_assets"
+        for path in [*assets.iterdir(), ROOT / "tests/studio_i18n_qa.js"]:
             if path.suffix not in (".css", ".js", ".html"):
                 continue
             header = ("<!--\n" + "\n".join(HEADER) + "\n-->" if path.suffix == ".html"

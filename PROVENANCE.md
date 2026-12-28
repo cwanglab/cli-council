@@ -9,21 +9,23 @@ the release existed. Timestamps alone cannot establish authorship or ownership.
 
 Get the release tarball and verification files from
 [GitHub Releases](https://github.com/cwanglab/cli-council/releases).
-The matching [provenance/v0.17.1/](https://github.com/cwanglab/cli-council/tree/main/provenance/v0.17.1)
-directory on `main` is populated **after tagging**. This keeps the tag independent
-of the checksums and receipts it produces. Treat missing or pending receipts as
-unverified. Keep earlier receipts when a proof is upgraded.
+Each release has its own evidence directory on `main`, populated **after tagging**.
+For `v0.17.2`, use `provenance/v0.17.2/`. For the previous release, use
+[provenance/v0.17.1/](https://github.com/cwanglab/cli-council/tree/main/provenance/v0.17.1).
+This keeps the tag independent of the checksums and receipts it produces. Treat
+missing or pending receipts as unverified. Keep earlier receipts when a proof is
+upgraded.
 
 ## 1. Reproduce the archive and check SHA256SUMS
 
-Use the named release asset `cli-council-0.17.1.tar.gz`. GitHub's automatic
+Use the named release asset `cli-council-0.17.2.tar.gz`. GitHub's automatic
 source downloads can have different compression and prefixes. Put the release
 files together in a directory outside the checkout and run the following
 commands there. Compare the manifest across independent copies before trusting it.
 
 ```sh
 shasum -a 256 -c SHA256SUMS
-gzip -dc cli-council-0.17.1.tar.gz | git get-tar-commit-id
+gzip -dc cli-council-0.17.2.tar.gz | git get-tar-commit-id
 cat GIT-OBJECTS
 ```
 
@@ -36,7 +38,7 @@ timestamps out of the archive.
 
 ```bash
 set -euo pipefail
-tag=v0.17.1
+tag=v0.17.2
 name=cli-council-${tag#v}
 commit=$(git rev-parse --verify "$tag^{commit}")
 tree=$(git rev-parse --verify "$commit^{tree}")

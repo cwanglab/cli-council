@@ -69,7 +69,9 @@
   }
   let currentPage='';
   function navigate(name){
-    if(!pages[name])name='workbench';
+    const aliases={terminals:'workbench',playbook:'script',logs:'history',config:'settings'};
+    if(Object.hasOwn(aliases,name))name=aliases[name];
+    if(!Object.hasOwn(pages,name))name='workbench';
     const pageChanged=name!==currentPage;currentPage=name;
     rememberPositions();
     document.querySelectorAll('.studio-page').forEach(p=>p.hidden=p.id!=='studio-page-'+name);
@@ -77,9 +79,9 @@
       b.classList.toggle('active',b.dataset.studioPage===name);
       b.setAttribute('aria-current',b.dataset.studioPage===name?'page':'false');
     });
-    $s('studio-breadcrumb').textContent=pages[name][0];
-    $s('studio-title').textContent=pages[name][1];
-    $s('studio-description').textContent=pages[name][2];
+    UI.text($s('studio-breadcrumb'),pages[name][0]);
+    UI.text($s('studio-title'),pages[name][1]);
+    UI.text($s('studio-description'),pages[name][2]);
     $s('studio-template-save-slot').hidden=!['script','roles','settings'].includes(name);
     const u=new URL(location.href);u.hash=name;history.replaceState(null,'',u.href);
     // 只在真正翻页时回顶;同页切换角色(点左侧派发列表/面板「专注」)必须保持滚动位置,
@@ -103,14 +105,17 @@
     }
     const selectedRole=currentRoles.find(r=>r.name===selected);
     const ws=$s('ws').value;
-    $s('studio-path').textContent=ws||'本地工作区';
+    $s('studio-path').textContent=ws||UI.t('本地工作区');
     $s('studio-path').title=ws;
-    $s('studio-project').textContent=ws.split('/').filter(Boolean).pop()||'本地工作区';
-    $s('studio-template').textContent=$s('tpl').value||'正在读取模板';
+    $s('studio-project').textContent=ws.split('/').filter(Boolean).pop()||UI.t('本地工作区');
+    UI.text($s('studio-template'),$s('tpl').value||'正在读取模板');
     $s('studio-project-hint').textContent=$s('tpl').value;
-    $s('studio-session-count').textContent=currentRoles.length+' 个角色'+(waitingAll.length?` · ${waitingAll.length} 个待处理`:'');
-    $s('studio-current-role').textContent=waitingAll.length?waitingAll.join('、'):(progress.role||'当前没有派发');
-    $s('studio-current-status').textContent=$s('progbar').textContent||'未发现当前运行记录。';
+    UI.text($s('studio-session-count'),currentRoles.length+' 个角色'+(waitingAll.length?` · ${waitingAll.length} 个待处理`:''));
+    UI.text($s('studio-current-role'),waitingAll.length?waitingAll.join('、'):(progress.role||'当前没有派发'));
+    const bar=$s('progbar');
+    const decision=bar.querySelector(':scope > div');
+    const summary=decision?[...bar.childNodes].filter(node=>node!==decision).map(node=>node.textContent).join(''):bar.textContent;
+    $s('studio-current-status').textContent=summary||UI.t('未发现当前运行记录。');
     $s('studio-run-id').textContent=progress.run_id||'—';
     $s('studio-selected-session').textContent=selectedRole?.session||'—';
     $s('studio-attach-current').disabled=!selectedRole;
@@ -125,10 +130,10 @@
       card.dataset.studioRole=r.name;
       if(!card.querySelector('[data-studio-select]')){
         const b=document.createElement('button');b.type='button';b.dataset.studioSelect=r.name;
-        b.className='studio-pane-focus';b.textContent='专注';b.title='专注 '+r.name+' 的原有终端';
+        b.className='studio-pane-focus';UI.text(b,'专注');UI.attr(b,'title','专注 '+r.name+' 的原有终端');
         card.querySelector('.phead').appendChild(b);
-        const latest=document.createElement('button');latest.type='button';latest.textContent='到底部 ↓';
-        latest.className='studio-pane-latest';latest.title='显示最新输出和输入位置';
+        const latest=document.createElement('button');latest.type='button';UI.text(latest,'到底部 ↓');
+        latest.className='studio-pane-latest';UI.attr(latest,'title','显示最新输出和输入位置');
         latest.addEventListener('click',()=>{
           // 实时模式:滚 xterm;镜像/只读末屏快照:滚 pre(0.13.1 前此按钮对实时终端无效)
           const xt=(typeof XTERMS!=='undefined')&&XTERMS[r.session];
@@ -139,14 +144,14 @@
         card.querySelector('.kin input').addEventListener('keydown',e=>{if(!e.isComposing&&e.keyCode!==229&&e.key==='Enter')keepLatest(term)});
       }
       observeTerminal(term);
-      term.setAttribute('aria-label',r.name+' 终端镜像');
+      UI.attr(term,'aria-label',r.name+' 终端镜像');
     });
     restorePositions();
     const navLabel=$s('studio-flow')?.previousElementSibling;
     if(navLabel&&navLabel.classList&&navLabel.classList.contains('nav-label')){
-      navLabel.textContent=waitingAll.length?`当前派发 · 待处理 ${waitingAll.length}`:'当前派发';
+      UI.text(navLabel,waitingAll.length?`当前派发 · 待处理 ${waitingAll.length}`:'当前派发');
     }
-    const signature=JSON.stringify([currentRoles.map(r=>[r.name,r.cli,r.session]),progress.role,waitingAll,selected]);
+    const signature=JSON.stringify([currentRoles.map(r=>[r.name,r.cli,r.session]),progress.role,waitingAll,selected,UI.lang]);
     if(signature!==lastRoleSignature){
       lastRoleSignature=signature;
       const nav=$s('studio-flow');nav.replaceChildren();
@@ -157,7 +162,7 @@
         b.dataset.studioSelect=r.name;
         const marker=document.createElement('span');marker.className='step-indicator';marker.textContent=isWait?'!':String(i+1).padStart(2,'0');
         const copy=document.createElement('div'),title=document.createElement('b'),detail=document.createElement('small');
-        title.textContent=r.name;detail.textContent=isWait?'需要人工处理':r.name===progress.role?'当前派发':r.cli;
+        title.textContent=r.name;UI.text(detail,isWait?'需要人工处理':r.name===progress.role?'当前派发':r.cli);
         copy.append(title,detail);b.append(marker,copy);nav.appendChild(b);
       });
     }
@@ -186,5 +191,6 @@
   paneObserver.observe($s('terms'),{childList:true});
   observer.observe($s('progbar'),{childList:true,subtree:true});
   $s('tpl').addEventListener('change',schedule);$s('ws').addEventListener('change',schedule);
+  UI.onChange(refresh);
   navigate(location.hash.slice(1));refresh();
 })();

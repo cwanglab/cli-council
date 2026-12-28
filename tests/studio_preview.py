@@ -1,6 +1,8 @@
 """Reproducible, in-memory GUI contract preview; NOT a production Council server.
 
 Run ``python3 -m tests.studio_preview --port 8780`` and open /studio.
+For Chinese samples use --lang zh and /studio?lang=zh. Sample prompts, source,
+logs and terminal streams are data and stay intact when switching UI language.
 All API routes below are fixtures. They never delegate to webui.Handler, execute
 commands, inspect CLI configuration, or read/write a Council workspace. Only the
 real Studio HTML/CSS/JS assets are read. No terminal or AI CLI is started.
@@ -26,6 +28,14 @@ from council.studio import ASSETS, ASSET_TYPES, StudioHandler, build_page, webui
 
 PREVIEW_WORKSPACE = "/demo/cli-council/workspace"
 LABEL = "接口联调演示 · 模拟数据，未连接真实 CLI"
+SAMPLE_LANG = "en"
+
+
+def _sample(en: str, zh: str) -> str:
+    return zh if SAMPLE_LANG == "zh" else en
+
+
+
 TPL_NAME = re.compile(r"^[A-Za-z0-9_-]+\.toml$")
 ROLE_NAME = re.compile(r"^[A-Za-z0-9_-]+$")
 CLIS = ["claude", "codex", "agy", "kimi", "muse", "other", "echo"]
@@ -40,19 +50,19 @@ def _role(name: str, cli: str, prompt: str) -> dict:
 
 def _template() -> dict:
     return {
-        "task": "完成技术研究报告，经评审修订后交付。", "principles": "所有结论注明来源；保留原始终端与完整剧本。",
+        "task": _sample("Deliver a technical research report after peer review and revision.", "完成技术研究报告，经评审修订后交付。"), "principles": _sample("Cite sources for every conclusion. Preserve the original terminals and the complete playbook.", "所有结论注明来源；保留原始终端与完整剧本。"),
         "council": dict(workspace=PREVIEW_WORKSPACE, max_rounds=3, until_converge=True,
                         gap_seconds=25, jitter_seconds=10, turn_timeout=600, ready_timeout=90,
                         max_turns_per_run=40, on_rate_limit="stop", converge_guard=True,
                         strip_mcp=True, gate_role="reviewer", pane_width=200, pane_height=50),
-        "coordinator": dict(enabled=True, cli="claude", command="", prompt="逐步协调作者与评审，确认最终验收。",
+        "coordinator": dict(enabled=True, cli="claude", command="", prompt=_sample("Coordinate the author and reviewer, then confirm final acceptance.", "逐步协调作者与评审，确认最终验收。"),
                             briefing_each_step=True, model="demo-coordinator", effort="high", autonomy="workspace"),
-        "roles": [_role("author", "codex", "撰写报告，用明确的证据支持结论。"),
-                  _role("reviewer", "claude", "检查论证、事实与可读性；指出需要修订之处。")],
-        "flow": [dict(role="author", prompt="研究需求并提交报告初稿。"),
-                 dict(role="reviewer", prompt="评审初稿，列出证据缺口与修订建议。"),
-                 dict(role="author", prompt="根据评审修订报告，并逐条回应。"),
-                 dict(role="reviewer", prompt="复核修订版本，通过后给出明确的验收结论。")],
+        "roles": [_role("author", "codex", _sample("Write the report and support each conclusion with evidence.", "撰写报告，用明确的证据支持结论。")),
+                  _role("reviewer", "claude", _sample("Check the logic, facts and readability. Flag anything that needs revision.", "检查论证、事实与可读性；指出需要修订之处。"))],
+        "flow": [dict(role="author", prompt=_sample("Research the requirements and submit a first draft.", "研究需求并提交报告初稿。")),
+                 dict(role="reviewer", prompt=_sample("Review the draft. List gaps in the evidence and suggest revisions.", "评审初稿，列出证据缺口与修订建议。")),
+                 dict(role="author", prompt=_sample("Revise the report and respond to each review comment.", "根据评审修订报告，并逐条回应。")),
+                 dict(role="reviewer", prompt=_sample("Review the revised report and confirm whether it is ready for delivery.", "复核修订版本，通过后给出明确的验收结论。"))],
     }
 
 
@@ -67,7 +77,7 @@ def _toml_value(value) -> str:
 
 
 def _serialize(data: dict) -> str:
-    lines = ["# 接口联调演示：此模板仅存在于预览服务器内存"]
+    lines = [_sample("# Preview only. This template exists in memory.", "# 接口联调演示：此模板仅存在于预览服务器内存")]
     for key in ("task", "principles"):
         lines.append(f"{key} = {_toml_value(data.get(key, ''))}")
     for section in ("council", "coordinator"):
@@ -117,9 +127,9 @@ def _validate(data: dict) -> str | None:
 
 
 def _fixture_catalog() -> dict:
-    catalog = {cli: dict(models=[{"id": f"demo-{cli}", "label": f"{cli} 演示模型"}],
+    catalog = {cli: dict(models=[{"id": f"demo-{cli}", "label": _sample(f"{cli} demo model", f"{cli} 演示模型")}],
                          efforts=["high", "medium", "low"], best_model=f"demo-{cli}",
-                         best_effort="high", source="内存 fixture，未执行 CLI", default_hint="演示默认",
+                         best_effort="high", source=_sample("In-memory preview, no CLI started", "内存 fixture，未执行 CLI"), default_hint=_sample("Preview default", "演示默认"),
                          council_default=DATA.model_defaults.get(cli) or {"model": "", "effort": ""})
                for cli in CLIS}
     levels = ["max", "high", "low"]
@@ -134,7 +144,10 @@ class PreviewData:
         self.lock = threading.RLock()
         self.reset()
 
-    def reset(self) -> None:
+    def reset(self, lang: str | None = None) -> None:
+        global SAMPLE_LANG
+        if lang in ("en", "zh"):
+            SAMPLE_LANG = lang
         self.templates = {"pair-review.toml": _template()}
         self.raw = {name: _serialize(data) for name, data in self.templates.items()}
         self.mtimes = {name: time.time() for name in self.templates}
@@ -147,15 +160,15 @@ class PreviewData:
                              role="reviewer", waiting="reviewer", elapsed=42, since=time.time() - 42,
                              state="waiting_human", turns_done=3),
             "resumable": dict(run_id="run024", template="pair-review.toml", task=_template()["task"],
-                              turns_done=1, step=2, last_role="author", updated="演示检查点"),
-            "weblog": "[模拟] run024：作者初稿完成；reviewer 等待权限处理。",
-            "status": "[模拟] WAITING_HUMAN reviewer",
+                              turns_done=1, step=2, last_role="author", updated=_sample("Preview checkpoint", "演示检查点")),
+            "weblog": _sample("[Preview] run024 · Draft complete. The reviewer needs permission.", "[模拟] run024：作者初稿完成；reviewer 等待权限处理。"),
+            "status": _sample("[Preview] WAITING_HUMAN reviewer", "[模拟] WAITING_HUMAN reviewer"),
             "journal": '\n'.join(json.dumps(e, ensure_ascii=False) for e in [
                 dict(kind="turn_done", role="author", round=1),
                 dict(kind="dispatch", role="reviewer", round=2),
-                dict(kind="waiting_human", role="reviewer", reason="模拟权限确认")]),
-            "notes": "# COUNCIL_NOTES\n\n接口联调演示，所有内容为模拟数据。\n初稿已完成，等待 reviewer 确认权限后继续。",
-            "manual": {"manual": 0, "git_moved": False, "panes_active": 0, "since": "演示开始"},
+                dict(kind="waiting_human", role="reviewer", reason=_sample("Sample permission prompt", "模拟权限确认"))]),
+            "notes": _sample("# COUNCIL_NOTES\n\nPreview with sample data.\nDraft complete. Waiting for reviewer permissions.", "# COUNCIL_NOTES\n\n接口联调演示，所有内容为模拟数据。\n初稿已完成，等待 reviewer 确认权限后继续。"),
+            "manual": {"manual": 0, "git_moved": False, "panes_active": 0, "since": _sample("start of preview", "演示开始")},
         }
 
     def roles(self, template: str) -> list[dict]:
@@ -165,8 +178,8 @@ class PreviewData:
             items.append({**data["coordinator"], "name": "_coordinator"})
         items += data["roles"]
         return [dict(name=r["name"], cli=r["cli"], session="ccpreview_" + r["name"],
-                     command=r.get("command") or f"{r['cli']} [模拟启动命令]",
-                     coordinator=r["name"] == "_coordinator", default="演示模型 · high", alive=True)
+                     command=r.get("command") or _sample(f"{r['cli']} [simulated launch]", f"{r['cli']} [模拟启动命令]"),
+                     coordinator=r["name"] == "_coordinator", default=_sample("Demo model · high", "演示模型 · high"), alive=True)
                 for r in items]
 
 
@@ -243,7 +256,7 @@ class PreviewHandler(StudioHandler):
                 text = self._term_text(session)
                 if text is None:
                     return self._json(400, {"error": "bad preview session"})
-                return self._json(200, dict(alive=True, text=text, identity="演示模型 · high"))
+                return self._json(200, dict(alive=True, text=text, identity=_sample("Demo model · high", "演示模型 · high")))
             if u.path == "/api/models":
                 return self._json(200, _fixture_catalog())
             if u.path == "/api/agents":              # 与 fixture 的进度一致:author 在干活,reviewer 在等人
@@ -263,9 +276,8 @@ class PreviewHandler(StudioHandler):
             if u.path == "/api/file":   # 0.12.0 网页内查看正文的 fixture;只服务上面列出的文本文件
                 name = q.get("name", [""])[0]
                 texts = {
-                    "report-draft.md": "# 报告初稿（模拟数据）\n\n此处为 fixture 正文，仅用于验证网页内查看功能，并非真实产出。\n\n"
-                                       "第一节：背景。\n第二节：发现。\n第三节：建议。\n",
-                    "COUNCIL_NOTES.md": "# 产出说明（模拟数据）\n\n- 报告初稿已完成，见 report-draft.md。\n",
+                    "report-draft.md": _sample("# Report draft (sample data)\n\nThis is fixture text for testing the file viewer.\n\n1. Background\n2. Findings\n3. Recommendations\n", "# 报告初稿（模拟数据）\n\n此处为 fixture 正文，仅用于验证网页内查看功能，并非真实产出。\n\n第一节：背景。\n第二节：发现。\n第三节：建议。\n"),
+                    "COUNCIL_NOTES.md": _sample("# Delivery notes (sample data)\n\n- Report draft ready. See report-draft.md.\n", "# 产出说明（模拟数据）\n\n- 报告初稿已完成，见 report-draft.md。\n"),
                 }
                 if name in texts:
                     text = texts[name]
@@ -274,7 +286,7 @@ class PreviewHandler(StudioHandler):
                 return self._json(404, {"error": f"不存在: {name}(fixture 只模拟列出的文件)"})
             if u.path == "/api/feedback":
                 return self._json(200, dict(total=len(DATA.feedback), open=len(DATA.feedback),
-                                           tail="\n\n".join(DATA.feedback) or "（模拟：尚未提交反馈）"))
+                                           tail="\n\n".join(DATA.feedback) or _sample("(Preview: no feedback yet)", "（模拟：尚未提交反馈）")))
         return self._json(404, {"error": "not found — fixture routes only"})
 
     def _term_text(self, session: str) -> str | None:
@@ -283,6 +295,14 @@ class PreviewHandler(StudioHandler):
             return None
         role = session.removeprefix("ccpreview_")
         waiting = DATA.state.get("progress", {}).get("waiting") == role
+        if SAMPLE_LANG == "en":
+            return (f"\x1b[36m[Preview · no CLI connected]\x1b[0m\nsession: {session}\n\n"
+                    + ("\x1b[33mPermission required — waiting for input\x1b[0m\n"
+                       "Allow reading report-draft.md?\n  ❯ Yes, allow once\n    No\n\n"
+                       "↑↓ Select · Enter to confirm (preview)" if waiting else
+                       f"\x1b[32m{role} · Sample session ready\x1b[0m\n"
+                       "Research notes and draft ready.\n"
+                       "ANSI preview · no live process.\n\n❯ "))
         return (f"\x1b[36m[{LABEL}]\x1b[0m\n"
                 f"session: {session}\n\n"
                 + ("\x1b[33mPermission required — 等待你处理\x1b[0m\n"
@@ -325,7 +345,7 @@ class PreviewHandler(StudioHandler):
         path = urlparse(self.path).path
         with DATA.lock:
             if path == "/__preview__/reset":
-                DATA.reset()
+                DATA.reset(body.get("lang"))
                 return self._json(200, {"ok": True, "note": "模拟数据已重置"})
             if path == "/__preview__/state":
                 for key, value in body.items():
@@ -370,7 +390,7 @@ class PreviewHandler(StudioHandler):
         ok = {"ok": True, "simulated": True, "note": "仅模拟接口，未执行任何外部操作"}
         if path == "/api/models/refresh":
             return 200, {"catalog": _fixture_catalog(), "log": [
-                {"cli": cli, "what": "模拟刷新", "ok": True, "detail": "内存 fixture,未执行任何 CLI"} for cli in CLIS]}
+                {"cli": cli, "what": _sample("Simulated refresh", "模拟刷新"), "ok": True, "detail": _sample("In-memory preview, no CLI started", "内存 fixture,未执行任何 CLI")} for cli in CLIS]}
         if path == "/api/model_defaults":
             want = body.get("defaults")
             if not isinstance(want, dict) or any(cli not in CLIS for cli in want):
@@ -390,7 +410,7 @@ class PreviewHandler(StudioHandler):
                 return 409, {"error": "已有 council 运行中（模拟严格串行），请先停止"}
             fresh = bool(body.get("fresh"))
             run_id = "run025" if fresh else "run024"
-            DATA.state.update(running=True, status="[模拟] RUNNING", weblog="[模拟] 请求已接收，未启动 CLI")
+            DATA.state.update(running=True, status=_sample("[Preview] RUNNING", "[模拟] RUNNING"), weblog=_sample("[Preview] Request received. No CLI started.", "[模拟] 请求已接收，未启动 CLI"))
             DATA.state["progress"] = dict(run_id=run_id, template=template, step=1 if fresh else 2,
                                           flow_index=0 if fresh else 1, role="author" if fresh else "reviewer", elapsed=0)
             return 200, {**ok, "log": "内存中的 run.log", "run_id": run_id, "resumed": "" if fresh else run_id,
@@ -401,7 +421,7 @@ class PreviewHandler(StudioHandler):
             return 200, {**ok, "run_id": DATA.state["progress"].get("run_id"),
                          "note": "已记下:当前这一步做完、派下一步之前会暂停等你的反馈(面板会出现在进度条位置,并有桌面通知)"}
         if path == "/api/stop":
-            DATA.state.update(running=False, status="[模拟] STOPPED")
+            DATA.state.update(running=False, status=_sample("[Preview] STOPPED", "[模拟] STOPPED"))
             DATA.state["progress"].pop("waiting", None)
             DATA.state["progress"].pop("role", None)
             return 200, {**ok, "run_id": DATA.state["progress"]["run_id"]}
@@ -426,7 +446,7 @@ class PreviewHandler(StudioHandler):
             DATA.templates[name] = copy.deepcopy(data)
             DATA.templates[name]["task"] = body["task"]
             DATA.raw[name] = _serialize(DATA.templates[name])
-            DATA.state["plan"] = {"state": "ok", "log": "模拟起草已完成"}
+            DATA.state["plan"] = {"state": "ok", "log": _sample("Sample draft ready", "模拟起草已完成")}
             return 200, {**ok, "draft": name}
         if path == "/api/template":
             name, data = body.get("name", ""), body.get("data", {})
@@ -525,14 +545,14 @@ class PreviewHandler(StudioHandler):
                 return 400, {"error": "unknown role"}
             if body.get("apply"):          # 「应用到终端」:模拟一次成功的会话内切换
                 return 200, {**ok, "session": role["session"], "command": role["command"],
-                             "switched": True, "identity": "演示模型 · high"}
+                             "switched": True, "identity": _sample("Demo model · high", "演示模型 · high")}
             return 200, {**ok, "session": role["session"], "command": role["command"],
                          "relaunched": bool(body.get("relaunch"))}
         if path == "/api/feedback":
             text = body.get("text", "").strip()
             if not text or len(text) > 20000:
                 return 400, {"error": "反馈为空或过长"}
-            DATA.feedback.append("[模拟反馈，仅内存]\n" + text)
+            DATA.feedback.append(_sample("[Preview feedback, in memory only]\n", "[模拟反馈，仅内存]\n") + text)
             return 200, {**ok, "total": len(DATA.feedback), "file": "内存中的 FEEDBACK.md"}
         if path == "/api/pickdir":
             return 200, {**ok, "path": PREVIEW_WORKSPACE + "/selected"}
@@ -541,9 +561,11 @@ class PreviewHandler(StudioHandler):
         return 404, {"error": "not found — fixture routes only"}
 
 
-def serve(port: int = 8780) -> None:
+def serve(port: int = 8780, lang: str = "en") -> None:
+    DATA.reset(lang)
     with ThreadingHTTPServer(("127.0.0.1", port), PreviewHandler) as server:
-        print(f"{LABEL}\nhttp://127.0.0.1:{server.server_port}/studio", flush=True)
+        print(_sample("Interactive preview · no CLI connected", LABEL), flush=True)
+        print(f"http://127.0.0.1:{server.server_port}/studio?lang={lang}", flush=True)
         print("Memory fixtures only. No AI CLI, tmux, or real workspace is accessed.", flush=True)
         try:
             server.serve_forever()
@@ -554,4 +576,6 @@ def serve(port: int = 8780) -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8780)
-    serve(parser.parse_args().port)
+    parser.add_argument("--lang", choices=("en", "zh"), default="en", help="Language for simulated content")
+    args = parser.parse_args()
+    serve(args.port, args.lang)

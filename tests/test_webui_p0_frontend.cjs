@@ -14,6 +14,7 @@ const assert = require('node:assert/strict');
 
 const ROOT = path.resolve(__dirname, '..');
 const webPy = fs.readFileSync(path.join(ROOT, 'council/webui.py'), 'utf8');
+const i18nJs = fs.readFileSync(path.join(ROOT, 'council/studio_assets/i18n.js'), 'utf8');
 const studioJs = fs.readFileSync(path.join(ROOT, 'council/studio_assets/studio.js'), 'utf8');
 const Xterm = require(path.join(ROOT, 'council/vendor/xterm/xterm.min.js')).Terminal;
 
@@ -111,7 +112,13 @@ function createHarness(opts = {}) {
   for (const id of ids) $(id);
   $('terms').parentElement = new FakeElement('terms-parent');
 
-  const storage = new Map();
+  const storage = opts.storage || new Map();
+  const languageButtons = ['en','zh'].map(lang => {
+    const button = new FakeElement(lang, 'input');
+    button.dataset.lang = lang;
+    return button;
+  });
+  const label = {nodeType: 3, nodeValue: '保存到当前模板'};
   const fetchCalls = [];
   const esInstances = [];
   let clip = '';
@@ -165,9 +172,10 @@ function createHarness(opts = {}) {
       createTextNode: t => ({ nodeType: 3, textContent: String(t) }),
       createRange: () => ({ selectNodeContents() {} }),
       querySelector: () => null,
-      querySelectorAll: () => [],
+      querySelectorAll: selector => selector === '[data-lang]' ? languageButtons : [],
+      documentElement: {},
       head: { appendChild() {} },
-      body: { appendChild() {} },
+      body: { childNodes: [label], appendChild() {} },
       hidden: false,
       addEventListener() {},
       fonts: { ready: Promise.resolve() },
@@ -176,7 +184,8 @@ function createHarness(opts = {}) {
       getSelection: () => ({ isCollapsed: true, rangeCount: 0, removeAllRanges() {}, addRange() {} }),
       scrollTo() {},
     },
-    location: { search: opts.noxterm ? '?noxterm=1' : '', href: 'http://127.0.0.1:7787/', reload() { ctx._reloaded = true; } },
+    location: { search: opts.noxterm ? '?noxterm=1' : '', href: 'http://127.0.0.1:7787/' + (opts.query || ''), reload() { ctx._reloaded = true; } },
+    history: {replaceState(_state, _title, href) { ctx.location.href = href; }},
     localStorage: {
       getItem: k => (storage.has(k) ? storage.get(k) : null),
       setItem: (k, v) => storage.set(k, String(v)),
@@ -224,11 +233,12 @@ function createHarness(opts = {}) {
   assert(bootIdx > 0, 'Could not find boot section');
   const scriptNoBoot = PAGE_SCRIPT.slice(0, bootIdx);
   vm.createContext(ctx);
+  vm.runInContext(i18nJs, ctx);
   vm.runInContext(scriptNoBoot, ctx);
 
   const evalIn = code => vm.runInContext(code, ctx);
   return {
-    ctx, nodes, $, fetchCalls, esInstances, termInstances, confirmCalls, evalIn,
+    ctx, nodes, $, fetchCalls, esInstances, termInstances, confirmCalls, evalIn, languageButtons, label,
     getClip: () => clip,
     setConfirm: v => { confirmReply = v; },
   };
@@ -349,7 +359,11 @@ async function runTest(name, fn) {
       assert.equal(h.evalIn('TPL_LOADING'),false);
       assert.equal(h.evalIn('T.name'),'prior');
       assert.equal(h.$('rawtoml').value,'kept');
+      assert.match(h.$('err').textContent,/revisions differ|broken source|offline/);
+      h.evalIn("UI.setLanguage('zh')");
+      assert.equal(await h.ctx.loadTpl(),false);
       assert.match(h.$('err').textContent,/版本不一致|broken source|offline/);
+      h.evalIn("UI.setLanguage('en')");
     }
     mode='roles';
     assert.equal(await h.ctx.loadTpl(),false);
@@ -601,6 +615,81 @@ async function runTest(name, fn) {
     assert.equal(origEs.closed, false, 'Unchanged EventSource was closed!');
   });
 
+  await runTest('Live bilingual switch preserves drafts, dirty state, xterm and SSE', async () => {
+    const storage = new Map(), h = createHarness({storage});
+    assert.equal(h.label.nodeValue, 'Save template');
+    assert.equal(h.ctx.document.documentElement.lang, 'en');
+    h.evalIn("T = {flow:[]}; XTERM_READY=true; RAW_STATE.name='preview.toml'");
+    const role = {name:'author', session:'cc_author', cli:'echo', alive:true};
+    for (const id of ['k_author','p_author','d_author','x_author','t_author']) h.$(id);
+    h.ctx._tmpRole = role;
+    h.evalIn('roles = [_tmpRole]');
+    h.ctx.upgradeTerm(role);
+    const terminal = h.termInstances[0], stream = h.esInstances[0];
+    assert(terminal && stream);
+    stream.emit('message', {data: Buffer.from('active').toString('base64')});
+    const drafts = ['task','e_prin','rawtoml','k_author','dc_fb','c_prompt'].map(id=>h.$(id));
+    for (const el of drafts) el.value = '保存到当前模板';
+    for (const lang of ['zh','en','zh']) {
+      h.languageButtons.find(b=>b.dataset.lang===lang).dispatchEvent({type:'click'});
+      assert.equal(h.label.nodeValue, lang==='zh'?'保存到当前模板':'Save template');
+      assert.equal(h.ctx.document.documentElement.lang, lang==='zh'?'zh-CN':'en');
+      assert.equal(storage.get('cli-council-lang'), lang);
+      assert(drafts.every(el => el===h.$(el.id) && el.value==='保存到当前模板'));
+      assert.equal(h.evalIn('isRawDirty() && hasAnyUnsaved()'),true);
+      assert.equal(h.esInstances.length,1);
+      assert.equal(h.termInstances.length,1);
+      assert.equal(terminal.disposed,false);
+      assert.equal(stream.closed,false);
+      assert.equal(h.ctx._reloaded,false);
+      assert.equal(h.fetchCalls.length,0);
+    }
+    assert.equal(createHarness({storage}).label.nodeValue, '保存到当前模板');
+    assert.equal(createHarness({storage,query:'?lang=invalid'}).label.nodeValue, '保存到当前模板');
+    const query = createHarness({storage,query:'?theme=sage&lang=en#roles'});
+    assert.equal(query.label.nodeValue,'Save template');
+    query.languageButtons[1].dispatchEvent({type:'click'});
+    assert.match(query.ctx.location.href,/\?theme=sage&lang=zh#roles$/);
+    storage.set('cli-council-lang','en');
+    assert.equal(createHarness({storage,query:'?lang=zh'}).label.nodeValue,'保存到当前模板');
+  });
+
+  await runTest('Catalog, notices, progress, prompts and confirmations translate in both directions', async () => {
+    const h=createHarness();
+    const cases=[
+      ['best — Claude Code 自选最强(现为 Opus) ★最强', '★★ Best'],
+      ['Falcon(知识截至 2025) · 未验证能否使用', 'availability unverified'],
+      ['CLI 默认: local', 'CLI default: local'],
+      ['muse 未安装 + muse --help(实时)', 'Muse unavailable'],
+      ['Claude Code claude 本体注册表(每个系列取最新一版);尚未验证可用性,请点「刷新各家模型列表」', 'Refresh the catalog'],
+      ['✓ claude: claude update(检查并安装新版本) — 版本未变,仍是 1.0(3s)', 'Version unchanged at 1.0'],
+      ['coordinator 起草中… 生成后会自动载入 草稿 供你审改', 'preparing draft'],
+      ['起草失败:', 'Draft failed:'],
+      ['已提交:continue — 引擎几秒内继续', 'Submitted continue'],
+      ['模型名(留空=CLI 默认)', 'Model name'],
+      ['author:会话内换模型没成:offline\n\n现在重启它的终端?(该角色已有的对话上下文会丢失;council 运行中不可用)', 'Restart the terminal now?'],
+      ['别的工作区在跑 3 个', '3 running elsewhere'],
+      ['⏸ 暂停 · 等你决定 · 别的工作区在跑 2 个', 'Paused · Needs Decision · 2 running elsewhere'],
+      ['author、reviewer', 'author, reviewer'],
+      ['(屏幕上:Ready?)、', 'on screen: Ready?'],
+      ['■ 已停止(进程已退出,没有记录停止原因)', 'Process exited without a recorded reason'],
+      ['1 条网页手动干预、git 有 council 没见过的新提交、2 个终端有 council 没收到报告的活动', 'Git has new commits'],
+      ['⏸ 暂停 · 等你决定', 'Paused · Needs Decision'],
+      ['正在执行 · 剧本第 2/4 条 · 已 0分47秒', 'running · step 2/4 · 0m47s'],
+      ['你按了「✋ 插话」:下一步派发前等你的反馈', 'Interjection requested'],
+      ['已到 turn 硬顶 10(已用 9,下一步要 2 个)', 'Turn limit 10 reached'],
+      ['author(codex)额度将尽:周额度已用 95%,重置 12-31 10:00;余额 2', 'weekly quota used 95%'],
+    ];
+    const ui=h.evalIn('UI');
+    for (const [zh,en] of cases) {
+      const text=ui.t(zh);
+      assert(text.includes(en), text+' missing '+en);
+      assert.doesNotMatch(text,/[\u4e00-\u9fff]/);
+    }
+    ui.setLanguage('zh');
+    for (const [zh] of cases) assert.equal(ui.t(zh),zh);
+  });
+
   // 7. C11: Studio sidebar waiting_all badges & redraw on partial clear
   await runTest('C11: Studio sidebar marks all waiting_all roles and redraws when one clears', async () => {
     const nodes = {};
@@ -625,6 +714,7 @@ async function runTest(name, fn) {
       document: {
         getElementById: id => nodes[id] || null,
         querySelectorAll: () => [],
+        querySelector: () => null,
         createElement: tag => new FakeElement('', tag),
         addEventListener() {},
       },
@@ -644,12 +734,15 @@ async function runTest(name, fn) {
       get PROG_AT() { return Date.now(); },
     };
     vm.createContext(ctx);
+    vm.runInContext(i18nJs, ctx);
     vm.runInContext(studioJs, ctx);
 
     const labelsOf = () => nodes['studio-flow'].children.map(btn => {
       const div = btn.children[1];
       return [div.children[0].textContent, div.children[1].textContent];
     });
+    assert.deepEqual(Object.fromEntries(labelsOf()), {author:'Needs attention', reviewer:'Needs attention'});
+    vm.runInContext("UI.setLanguage('zh')", ctx);
     const first = Object.fromEntries(labelsOf());
     assert.equal(first.author, '需要人工处理', 'Sidebar missed parallel waiting role author!');
     assert.equal(first.reviewer, '需要人工处理', 'Sidebar missed waiting role reviewer!');
@@ -661,6 +754,8 @@ async function runTest(name, fn) {
     const second = Object.fromEntries(labelsOf());
     assert.equal(second.author, 'codex', 'Sidebar did not redraw when author cleared waiting_all!');
     assert.equal(second.reviewer, '需要人工处理');
+    vm.runInContext("UI.setLanguage('en')", ctx);
+    assert.deepEqual(Object.fromEntries(labelsOf()), {author:'codex', reviewer:'Needs attention'});
   });
 
   // 8. 2026-12-24 frontend: pause panel binds run_id + pause_id + request_id and preserves draft on 409

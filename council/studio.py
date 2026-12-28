@@ -23,6 +23,7 @@ ASSET_TYPES = {
     "design.css": "text/css; charset=utf-8",
     "themes.css": "text/css; charset=utf-8",
     "studio.css": "text/css; charset=utf-8",
+    "i18n.js": "text/javascript; charset=utf-8",
     "layout.js": "text/javascript; charset=utf-8",
     "studio.js": "text/javascript; charset=utf-8",
     "themes.js": "text/javascript; charset=utf-8",
@@ -39,8 +40,6 @@ def build_page() -> str:
     shell = (ASSETS / "shell.html").read_text(encoding="utf-8")
     return (
         head
-        + '<meta name="viewport" content="width=device-width,initial-scale=1">'
-        + '<link rel="icon" href="data:,">'
         + '<link rel="stylesheet" href="/studio-assets/design.css">'
         + '<link rel="stylesheet" href="/studio-assets/themes.css">'
         + '<link rel="stylesheet" href="/studio-assets/studio.css">'

@@ -157,7 +157,7 @@ class AWorkingClaudeIsBusyEvenWithoutEscToInterrupt(unittest.TestCase):
         self.assertFalse(ad.busy_re.search(screen), "a finished timer line is not the working line")
 
     def test_the_page_replaces_a_stale_draft_failure_notice_while_a_new_draft_runs(self):
-        self.assertIn("s.progress.state==='planning'&&/^起草失败/.test($('err').textContent)", webui.PAGE)
+        self.assertIn("s.progress.state==='planning'&&$('err').textContent.startsWith(UI.t('起草失败:'))", webui.PAGE)
 
 
 class NoticesCanBeClosed(unittest.TestCase):
