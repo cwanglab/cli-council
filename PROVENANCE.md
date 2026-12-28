@@ -1,35 +1,47 @@
 # Verifying a Cli-Council release
 
-**cwanglab@HWU** (Heriot-Watt University) publishes Cli-Council at
+## Attribution and authority
+
+[cwanglab](https://cwanglab.github.io) publishes Cli-Council at
 [the canonical repository](https://github.com/cwanglab/cli-council). The tagged
 [NOTICE](NOTICE), [LICENSE](LICENSE) and [citation record](CITATION.cff) identify
-the project and its terms. Starting with `v0.17.1`, use the following four checks
+the project and its terms.
+
+All positions, licensing choices, statements, and rights of interpretation
+concerning Cli-Council represent solely cwanglab (https://cwanglab.github.io)
+and do not represent or imply the endorsement, sponsorship, or official
+position of any university, employer, or other third-party institution.
+
+## Release evidence
+
+Starting with `v0.17.1`, use the following four checks
 to connect that attribution to archived source and independent evidence of when
 the release existed. Timestamps alone cannot establish authorship or ownership.
 
 Get the release tarball and verification files from
 [GitHub Releases](https://github.com/cwanglab/cli-council/releases).
-For the latest release, `v0.17.3`, the publisher will archive the RFC 3161
+For `v0.17.4`, the publisher will archive the RFC 3161
 timestamps, OpenTimestamps proof and Software Heritage save receipt under
-`provenance/v0.17.3/` on `main` immediately **after tagging**. This keeps the
+`provenance/v0.17.4/` on `main` immediately **after tagging**. This keeps the
 tag independent of its own checksums. Treat pending receipts as unverified.
 Keep the originals when adding a confirmed Bitcoin anchor or an archive ID.
 
 For earlier releases, use the original evidence and publisher details recorded in
-[provenance/v0.17.2/](https://github.com/cwanglab/cli-council/tree/main/provenance/v0.17.2)
+[provenance/v0.17.3/](https://github.com/cwanglab/cli-council/tree/main/provenance/v0.17.3),
+[provenance/v0.17.2/](https://github.com/cwanglab/cli-council/tree/main/provenance/v0.17.2),
 and [provenance/v0.17.1/](https://github.com/cwanglab/cli-council/tree/main/provenance/v0.17.1).
 Use the matching tag and archive name in the examples below.
 
 ## 1. Reproduce the archive and check SHA256SUMS
 
-Use the named release asset `cli-council-0.17.3.tar.gz`. GitHub's automatic
+Use the named release asset `cli-council-0.17.4.tar.gz`. GitHub's automatic
 source downloads can have different compression and prefixes. Put the release
 files together in a directory outside the checkout and run the following
 commands there. Compare the manifest across independent copies before trusting it.
 
 ```sh
 shasum -a 256 -c SHA256SUMS
-gzip -dc cli-council-0.17.3.tar.gz | git get-tar-commit-id
+gzip -dc cli-council-0.17.4.tar.gz | git get-tar-commit-id
 cat GIT-OBJECTS
 ```
 
@@ -42,7 +54,7 @@ timestamps out of the archive.
 
 ```bash
 set -euo pipefail
-tag=v0.17.3
+tag=v0.17.4
 name=cli-council-${tag#v}
 commit=$(git rev-parse --verify "$tag^{commit}")
 tree=$(git rev-parse --verify "$commit^{tree}")

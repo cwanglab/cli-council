@@ -1,4 +1,4 @@
-# Copyright (c) 2026 cwanglab@HWU
+# Copyright (c) 2026 cwanglab (https://cwanglab.github.io)
 # SPDX-License-Identifier: LicenseRef-MITNC-1.1
 # Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
 # Original repository: https://github.com/cwanglab/cli-council
@@ -22,10 +22,12 @@ from council import __version__, engine, modeldefaults, studio, webui
 
 ROOT = Path(__file__).resolve().parents[1]
 URL = "https://github.com/cwanglab/cli-council"
-VERSION = "0.17.3"
-LAB = "cwanglab@HWU"
+VERSION = "0.17.4"
+LAB = "cwanglab"
+SITE = "https://cwanglab.github.io"
+ATTRIBUTION = f"{LAB} ({SITE})"
 HEADER = [
-    f"Copyright (c) 2026 {LAB}",
+    f"Copyright (c) 2026 {ATTRIBUTION}",
     "SPDX-License-Identifier: LicenseRef-MITNC-1.1",
     "Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE",
     f"Original repository: {URL}",
@@ -44,12 +46,15 @@ class ReleaseMetadata(unittest.TestCase):
                 with self.subTest(command=command):
                     result = subprocess.run(command, cwd=ROOT, env=env, text=True,
                                             check=True, capture_output=True)
-                    self.assertEqual(result.stdout, f"cli-council {VERSION} — {LAB} (LicenseRef-MITNC-1.1)\n")
+                    self.assertEqual(result.stdout, f"cli-council {VERSION} — {ATTRIBUTION} (LicenseRef-MITNC-1.1)\n")
                     self.assertFalse(result.stderr)
 
     def test_credit_appears_once_on_both_pages(self):
+        link = f'<a href="{SITE}" target="_blank" rel="noopener noreferrer">{LAB}</a>'
+        credit = f'<span class="council-credit">Cli-Council {VERSION} · {link} · MITNC-1.1</span>'
         for page in (webui.PAGE, studio.build_page()):
-            self.assertEqual(page.count(f"Cli-Council {VERSION} · {LAB} · MITNC-1.1"), 1)
+            self.assertEqual(page.count('class="council-credit"'), 1)
+            self.assertIn(f'<footer class="console-footer">{credit}</footer>', page)
 
     def test_one_shared_language_switcher_and_local_catalog(self):
         asset = "/studio-assets/i18n.js"
@@ -64,16 +69,43 @@ class ReleaseMetadata(unittest.TestCase):
 
     def test_license_and_notice(self):
         self.assertEqual(hashlib.sha256((ROOT / "LICENSE").read_bytes()).hexdigest(),
-                         "2f4bdef9410c701b766cb90dc9517a1b65f30177fef9e0558595113dda19cff2")
+                         "506a9530e58c2ddf73f7c47091f8d2745d9bc95c71687cca1aae3fa05b47ec73")
         notice = (ROOT / "NOTICE").read_text()
-        self.assertEqual(notice.splitlines()[1], HEADER[0])
-        for value in [*HEADER[:2], URL, "MIT + No Capture License (MITNC-1.1)", "Section 1",
-                      "17 U.S.C. § 1202(c)", "xterm.js", "@xterm/addon-fit"]:
+        self.assertEqual(notice.splitlines()[:6], [
+            "Cli-Council", HEADER[0], f"Website: {SITE}", f"Canonical Source: {URL}",
+            "License: MIT + No Capture License (MITNC-1.1) · Source-Available", HEADER[1],
+        ])
+        for value in ["Section 1", "17 U.S.C. § 1202(c)", "xterm.js", "@xterm/addon-fit"]:
             self.assertIn(value, notice)
         for component in ("xterm", "addon-fit"):
             path = f"council/vendor/xterm/LICENSE.{component}"
             self.assertIn(path, notice)
             self.assertIn("Permission is hereby granted", (ROOT / path).read_text())
+
+    def test_stance_and_interpretation(self):
+        for name in ("NOTICE", "PROVENANCE.md"):
+            text = " ".join((ROOT / name).read_text().split())
+            self.assertIn("All positions, licensing choices, statements, and rights of interpretation "
+                          f"concerning Cli-Council represent solely {ATTRIBUTION} and do not represent "
+                          "or imply the endorsement, sponsorship, or official position of any university, "
+                          "employer, or other third-party institution.", text)
+        notice = " ".join((ROOT / "NOTICE").read_text().split())
+        self.assertIn("Name, affiliation, stance, and interpretation", notice)
+        self.assertIn("Derivatives and third-party redistributions must not imply endorsement by "
+                      f"or affiliation with {ATTRIBUTION}", notice)
+        self.assertIn("must not present unmodified or lightly rebranded copies as original independent work.", notice)
+
+    @unittest.skipUnless((ROOT / ".git").exists(), "Requires the Git index of a checkout")
+    def test_no_legacy_institution_in_tracked_core_files(self):
+        # Match spelling and punctuation variants without quoting a retired
+        # attribution in the test itself. Keep release receipts separate.
+        legacy = r"h\.?w\.?u|her[iy]ot[[:space:]‐‑–—-]*watt|赫[瑞里][[:space:]‐‑–—-]*瓦特"
+        matches = subprocess.run([
+            "git", "grep", "-IilE", legacy,
+            "--", ".", ":(exclude)provenance/v0.17.[123]/**", ":(exclude)README.md",
+            ":(exclude)README.zh-CN.md", ":(exclude)docs/assets/*.svg", ":(exclude)docs/assets/social-preview.png",
+        ], cwd=ROOT, text=True, capture_output=True)
+        self.assertEqual(matches.returncode, 1, matches.stdout + matches.stderr)
 
     def test_citation_entity_and_nonstandard_license(self):
         cff = (ROOT / "CITATION.cff").read_text()
@@ -82,17 +114,18 @@ class ReleaseMetadata(unittest.TestCase):
                      f'license-url: "{URL}/blob/main/LICENSE"',
                      'title: "Cli-Council: Ban-Safe, Zero-API Multi-CLI Orchestration over tmux"']:
             self.assertIn(line, cff.splitlines())
-        self.assertIn(f'authors:\n  - name: "{LAB}"\n    website: "{URL}"\n', cff)
+        self.assertIn(f'authors:\n  - name: "{LAB}"\n    website: "{SITE}"\n', cff)
         self.assertIn('message: "If you use Cli-Council in research, engineering workflows, '
                       'or derivative tools, please cite it using this metadata."', cff.splitlines())
-        self.assertNotRegex(cff, r"(?m)^\s*(?:license|email|family-names|given-names):")
+        self.assertNotRegex(cff, r"(?m)^\s*(?:affiliation|license|email|family-names|given-names):")
         self.assertEqual(json.loads(cff.split("keywords: ", 1)[1].splitlines()[0]),
                          ["multi-agent", "cli-orchestration", "tmux", "codex", "gemini", "kimi",
                           "developer-tools", "reproducible-workflows"])
 
     def test_release_evidence_is_dated_after_the_tag(self):
         guide = (ROOT / "PROVENANCE.md").read_text()
-        for item in (LAB, "provenance/v0.17.1/", "provenance/v0.17.2/", f"provenance/v{VERSION}/",
+        for item in (LAB, SITE, "provenance/v0.17.1/", "provenance/v0.17.2/", "provenance/v0.17.3/",
+                     f"provenance/v{VERSION}/",
                      f"tag=v{VERSION}", f"cli-council-{VERSION}.tar.gz", URL + "/releases", "after tagging",
                      "git get-tar-commit-id", "shasum -a 256 -c SHA256SUMS",
                      "ots verify SHA256SUMS.ots", "Software Heritage", "Zenodo", "version DOI"):

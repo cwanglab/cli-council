@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 cwanglab@HWU
+ * Copyright (c) 2026 cwanglab (https://cwanglab.github.io)
  * SPDX-License-Identifier: LicenseRef-MITNC-1.1
  * Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
  * Original repository: https://github.com/cwanglab/cli-council
@@ -99,7 +99,9 @@
 .studio-app .pill{color:var(--muted);background:var(--surface);font-size:10px}.studio-app .pill.on{background:var(--success-tint);color:var(--green)}
 .studio-app .statusbar{font-size:9px}.studio-app #studio-extra-slot:not(:empty){margin-top:20px;border:1px solid var(--warning-line);padding:15px}
 .studio-app .statusbar .council-credit{display:block;white-space:nowrap;color:var(--muted);font:11px/1.4 -apple-system,system-ui,sans-serif}
-@media(max-width:400px){.studio-app .statusbar{justify-content:center}.studio-app .statusbar a{display:none}}
+.studio-app .council-credit a{color:inherit;text-decoration:none}
+.studio-app .council-credit a:hover,.studio-app .council-credit a:focus-visible{text-decoration:underline;text-underline-offset:2px}
+@media(max-width:400px){.studio-app .statusbar{justify-content:center}.studio-app .statusbar>a{display:none}}
 #appearance-modal{font-size:12px}.theme-options{margin-top:20px}.appearance-footer>span{font-size:10px;color:var(--muted)}
 /* With auto-sized grid rows, flex:1 can expand a pre to its full scrollback
    after a hidden page is restored. Keep a bounded terminal scrollport. */

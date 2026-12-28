@@ -2,10 +2,19 @@
 
 本页按版本汇总影响使用、兼容性和维护的改动。安装与模板示例见 [README](README.md)。
 
+## [0.17.4] - 2026-12-28
+
+- 项目对外暂统一署名为 [cwanglab](https://cwanglab.github.io)。[NOTICE](NOTICE) 和
+  [PROVENANCE.md](PROVENANCE.md) 明确，Cli-Council 的立场、许可选择、声明和解释权仅代表
+  cwanglab，不代表任何大学、雇主或其他第三方机构的官方立场，也不暗示其认可或赞助。
+- Studio 和经典控制台的页脚均可点击署名访问 [cwanglab 主页](https://cwanglab.github.io)。
+  `council --version` 同时显示主页地址。
+- 中英文常见问题进一步说明 MITNC-1.1 的授权范围和排除条件。除版权署名外，[许可证](LICENSE)正文未变。
+
 ## [0.17.3] - 2026-12-28
 
-- 源码和模板的版权管理信息（CMI）、LICENSE、NOTICE、CITATION.cff、`council --version`、
-  Studio 与经典控制台页脚及项目图片统一署名为 `cwanglab@HWU`。历史版本的存证保持原样。
+- 统一了当时的机构署名，涵盖源码和模板的版权管理信息（CMI）、LICENSE、NOTICE、CITATION.cff、
+  `council --version`、Studio 与经典控制台页脚及项目图片。历史版本的存证保持原样。
 - 新增[贡献指南](CONTRIBUTING.md)、[安全报告流程](SECURITY.md)、GitHub 问题表单、
   Pull Request 模板和 [Discussions 入口](https://github.com/cwanglab/cli-council/discussions)。
 - 中英文 README 新增可折叠的常见问题，以及 Stars、发布包下载量、访问量、明暗主题 Star History

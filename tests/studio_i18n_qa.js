@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 cwanglab@HWU
+ * Copyright (c) 2026 cwanglab (https://cwanglab.github.io)
  * SPDX-License-Identifier: LicenseRef-MITNC-1.1
  * Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
  * Original repository: https://github.com/cwanglab/cli-council
@@ -27,11 +27,18 @@ async (page, base) => {
   const sizes = [[320,568],[390,844],[480,640],[650,800],[768,1024],[844,390],
     [1024,600],[1440,900],[1920,1080],[2560,914],[3440,1440]];
   const toggle = lang => page.locator('[data-lang="' + lang + '"]').click();
+  const credit = page.locator('footer .council-credit');
+  const site = credit.locator('a');
   async function verifyCredit(label) {
-    const credit = page.locator('footer .council-credit');
     check(await credit.isVisible() &&
-      await credit.innerText() === 'Cli-Council 0.17.3 · cwanglab@HWU · MITNC-1.1',
+      await credit.innerText() === 'Cli-Council 0.17.4 · cwanglab · MITNC-1.1',
       label + ' shows the release, lab and license in the footer');
+    check(await site.isVisible() && await site.evaluate(a =>
+      a.textContent === 'cwanglab' && a.getAttribute('href') === 'https://cwanglab.github.io' &&
+      a.target === '_blank' && a.relList.contains('noopener') && a.relList.contains('noreferrer') &&
+      getComputedStyle(a).color === getComputedStyle(a.parentElement).color &&
+      getComputedStyle(a).textDecorationLine === 'none'),
+      label + ' keeps the muted lab link visible with safe new-tab attributes');
   }
   async function open(path, lang) {
     await page.goto(base + path);
@@ -79,11 +86,24 @@ async (page, base) => {
         check(await page.locator('[data-theme-choice=graphite] b').innerText() ===
           (lang==='en'?'Graphite':'石墨黑'), 'Theme choices follow ' + lang);
         await verify('Appearance ' + query, lang);
+        if (!query) {
+          for (const theme of ['sage','sand','graphite','midnight','cloud']) {
+            await page.locator('[data-theme-choice="' + theme + '"]').click();
+            await verifyCredit('Studio ' + theme);
+          }
+        }
         await page.keyboard.press('Escape');
+      }
+      if (!query) {
+        await site.hover();
+        check(await site.evaluate(a => getComputedStyle(a).textDecorationLine === 'underline'),
+          path + ' underlines the lab link on hover');
+        await page.mouse.move(0, 0);
       }
       const pages = studio ? Object.keys(views) : ['classic'];
       for (const [width,height] of sizes) {
         await page.setViewportSize({width,height});
+        await verifyCredit(path + query + ' at ' + width + 'px');
         for (const name of pages) {
           if (studio) {
             await page.evaluate(name=>{location.hash=name;}, name);

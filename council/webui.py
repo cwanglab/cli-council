@@ -1,4 +1,4 @@
-# Copyright (c) 2026 cwanglab@HWU
+# Copyright (c) 2026 cwanglab (https://cwanglab.github.io)
 # SPDX-License-Identifier: LicenseRef-MITNC-1.1
 # Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
 # Original repository: https://github.com/cwanglab/cli-council
@@ -56,7 +56,7 @@ CLI_CHOICES = ["claude", "codex", "agy", "kimi", "muse", "other", "echo"]   # ge
 # ------------------------------------------------------------------ template io
 # Form saves rebuild TOML from fields. Keep the notice on shipped examples
 # and their copies without adding a copyright claim to personal templates.
-_TEMPLATE_NOTICE = """# Copyright (c) 2026 cwanglab@HWU
+_TEMPLATE_NOTICE = """# Copyright (c) 2026 cwanglab (https://cwanglab.github.io)
 # SPDX-License-Identifier: LicenseRef-MITNC-1.1
 # Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
 # Original repository: https://github.com/cwanglab/cli-council
@@ -2592,6 +2592,8 @@ PAGE = r"""<!doctype html><html lang="en"><head><meta charset="utf-8">
  html.localizing body{visibility:hidden}
  body{font:13px/1.5 -apple-system,"PingFang SC",sans-serif;margin:0;background:#101416;color:#dde5e9}
  .console-footer{padding:8px 12px;color:#8a99a3;text-align:center;font-size:11px;white-space:nowrap}
+ .council-credit a{color:inherit;text-decoration:none}
+ .council-credit a:hover,.council-credit a:focus-visible{text-decoration:underline;text-underline-offset:2px}
  .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#171d21;
    border-bottom:1px solid #262f35;padding:10px 14px;position:sticky;top:0;z-index:5}
  .bar b{font-size:15px;margin-right:4px}
@@ -2803,7 +2805,7 @@ PAGE = r"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 
 <details class="logs"><summary>运行日志 / journal / 产出说明</summary>
  <pre id="weblog"></pre><pre id="journal"></pre><pre id="notes"></pre></details>
-<footer class="console-footer"><span class="council-credit">Cli-Council %VERSION% · cwanglab@HWU · MITNC-1.1</span></footer>
+<footer class="console-footer"><span class="council-credit">Cli-Council %VERSION% · <a href="https://cwanglab.github.io" target="_blank" rel="noopener noreferrer">cwanglab</a> · MITNC-1.1</span></footer>
 <script>
 UI.mount();
 const $=id=>document.getElementById(id);

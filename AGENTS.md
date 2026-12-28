@@ -23,7 +23,8 @@ docs/DESIGN-QA.md; never change credentials or global CLI configuration.
   Apply the same checks to all contributions. Trace commands, shell quoting,
   credential boundaries, hooks and dependency changes before running them.
 - Preserve LICENSE, NOTICE, file headers and third-party notices. Follow the
-  `Copyright (c) 2026 cwanglab@HWU` header convention in [CONTRIBUTING.md](CONTRIBUTING.md).
+  `Copyright (c) 2026 cwanglab (https://cwanglab.github.io)` header convention
+  in [CONTRIBUTING.md](CONTRIBUTING.md).
   Leave the vendored xterm files intact unless performing a reviewed upstream upgrade.
 
 ## Current GUI change
