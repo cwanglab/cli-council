@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 460" width="1080" height="460" role="img" aria-label="Cli-Council System Architecture: Operator Surfaces, Zero-API Council Engine, and Dedicated tmux Socket">
+  <defs>
+    <marker id="arrow-light" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#EA580C"/>
+    </marker>
+  </defs>
+
+  <!-- Outer frame -->
+  <rect x="0.5" y="0.5" width="1079" height="459" rx="12" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
+
+  <!-- Top schematic header -->
+  <text x="28" y="30" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#C2410C">SYSTEM ARCHITECTURE</text>
+  <text x="196" y="30" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12" font-weight="500" fill="#475569">·  Three-Plane Control, Engine, and Native tmux Isolation</text>
+
+  <g transform="translate(866, 13)">
+    <rect x="0" y="0" width="186" height="24" rx="5" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+    <circle cx="14" cy="12" r="3.2" fill="#16A34A"/>
+    <text x="26" y="15.5" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="10.5" font-weight="600" fill="#0F172A">127.0.0.1 LOOPBACK ONLY</text>
+  </g>
+  <line x1="1" y1="48" x2="1079" y2="48" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- ==================== COLUMN 1: OPERATOR SURFACES ==================== -->
+  <g transform="translate(28, 66)">
+    <rect x="0" y="0" width="292" height="326" rx="10" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+    <text x="16" y="25" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="11" font-weight="700" letter-spacing="1" fill="#475569">01 / OPERATOR SURFACES</text>
+    <line x1="1" y1="38" x2="291" y2="38" stroke="#E2E8F0" stroke-width="1"/>
+
+    <!-- Card 1A: Studio & WebUI -->
+    <g transform="translate(14, 52)">
+      <rect x="0" y="0" width="264" height="122" rx="7" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
+      <text x="14" y="24" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">Studio &amp; WebUI Console</text>
+      <rect x="196" y="10" width="56" height="18" rx="4" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1"/>
+      <text x="224" y="22" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.5" font-weight="600" fill="#15803D">/studio</text>
+      <line x1="14" y1="35" x2="250" y2="35" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="14" y="54" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="10.5" fill="#1E293B">· 127.0.0.1 loopback binding</text>
+      <text x="14" y="73" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="10.5" fill="#1E293B">· Host-gated anti-DNS-rebinding</text>
+      <text x="14" y="92" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="10.5" fill="#1E293B">· Live PTY → SSE → xterm.js</text>
+      <text x="14" y="111" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="10.5" fill="#475569">· Playbook editor &amp; pause gate</text>
+    </g>
+
+    <!-- Card 1B: CLI -->
+    <g transform="translate(14, 188)">
+      <rect x="0" y="0" width="264" height="122" rx="7" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
+      <text x="14" y="24" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">Terminal CLI</text>
+      <rect x="172" y="10" width="80" height="18" rx="4" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+      <text x="212" y="22" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.5" font-weight="600" fill="#475569">bin/council</text>
+      <line x1="14" y1="35" x2="250" y2="35" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="14" y="55" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="10.5" fill="#C2410C">$ council run <tspan fill="#0F172A">code-audit.toml</tspan></text>
+      <text x="14" y="74" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="10.5" fill="#C2410C">$ council decide <tspan fill="#0F172A">feedback:…</tspan></text>
+      <text x="14" y="93" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="10.5" fill="#C2410C">$ council ls <tspan fill="#475569">/ resume / stop</tspan></text>
+      <text x="14" y="111" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="10.5" fill="#475569">· Headless-ready (COUNCIL_HEADLESS)</text>
+    </g>
+  </g>
+
+  <!-- Connector 1 -> 2 -->
+  <g>
+    <line x1="322" y1="229" x2="364" y2="229" stroke="#EA580C" stroke-width="1.75" marker-start="url(#arrow-light)" marker-end="url(#arrow-light)"/>
+    <text x="343" y="216" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.5" font-weight="600" fill="#475569">IPC</text>
+  </g>
+
+  <!-- ==================== COLUMN 2: COUNCIL ENGINE ==================== -->
+  <g transform="translate(366, 66)">
+    <rect x="0" y="0" width="348" height="326" rx="10" fill="#F6F8FA" stroke="#EA580C" stroke-opacity="0.55" stroke-width="1.25"/>
+    <rect x="12" y="0.5" width="324" height="2.5" rx="1.25" fill="#EA580C"/>
+    <text x="16" y="25" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="11" font-weight="700" letter-spacing="1" fill="#C2410C">02 / COUNCIL ENGINE</text>
+    <text x="332" y="25" text-anchor="end" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.5" font-weight="600" fill="#475569">ZERO-API CORE</text>
+    <line x1="1" y1="38" x2="347" y2="38" stroke="#E2E8F0" stroke-width="1"/>
+
+    <!-- Module 1 -->
+    <g transform="translate(14, 52)">
+      <rect x="0" y="0" width="320" height="46" rx="6" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
+      <rect x="0" y="8" width="3" height="30" rx="1.5" fill="#EA580C"/>
+      <text x="14" y="20" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">TOML Playbooks &amp; Flow Graph</text>
+      <text x="14" y="36" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.5" fill="#475569">Round-robin · Flow · Parallel · Coordinator</text>
+    </g>
+
+    <!-- Module 2 -->
+    <g transform="translate(14, 105)">
+      <rect x="0" y="0" width="320" height="46" rx="6" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
+      <rect x="0" y="8" width="3" height="30" rx="1.5" fill="#EA580C"/>
+      <text x="14" y="20" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Atomic pause.json Decision Gate</text>
+      <text x="14" y="36" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.5" fill="#475569">ASK-HUMAN · Single-claim CLI &amp; WebUI lock</text>
+    </g>
+
+    <!-- Module 3 -->
+    <g transform="translate(14, 158)">
+      <rect x="0" y="0" width="320" height="46" rx="6" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
+      <rect x="0" y="8" width="3" height="30" rx="1.5" fill="#EA580C"/>
+      <text x="14" y="20" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Ban-Safe Pacing Floor</text>
+      <text x="14" y="36" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.5" fill="#475569">15–25s default + jitter · ≥8s hard floor</text>
+    </g>
+
+    <!-- Module 4 -->
+    <g transform="translate(14, 211)">
+      <rect x="0" y="0" width="320" height="46" rx="6" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
+      <rect x="0" y="8" width="3" height="30" rx="1.5" fill="#EA580C"/>
+      <text x="14" y="20" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Quota &amp; Rate-Limit Recovery</text>
+      <text x="14" y="36" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.5" fill="#475569">Ask · Wait-for-reset · Fallback · Switch</text>
+    </g>
+
+    <!-- Module 5 -->
+    <g transform="translate(14, 264)">
+      <rect x="0" y="0" width="320" height="46" rx="6" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
+      <rect x="0" y="8" width="3" height="30" rx="1.5" fill="#16A34A"/>
+      <text x="14" y="20" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Crash-Safe Journal &amp; Ledger</text>
+      <text x="14" y="36" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.5" fill="#475569">journal.jsonl · state.json · Per-ws lock</text>
+    </g>
+  </g>
+
+  <!-- Connector 2 -> 3 -->
+  <g>
+    <line x1="716" y1="229" x2="758" y2="229" stroke="#EA580C" stroke-width="1.75" marker-start="url(#arrow-light)" marker-end="url(#arrow-light)"/>
+    <text x="737" y="216" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.5" font-weight="600" fill="#475569">tmux</text>
+  </g>
+
+  <!-- ==================== COLUMN 3: DEDICATED TMUX SOCKET ==================== -->
+  <g transform="translate(760, 66)">
+    <rect x="0" y="0" width="292" height="326" rx="10" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+    <text x="16" y="25" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="11" font-weight="700" letter-spacing="1" fill="#475569">03 / DEDICATED TMUX</text>
+    <text x="276" y="25" text-anchor="end" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.5" font-weight="600" fill="#15803D">REAL CLIs</text>
+    <line x1="1" y1="38" x2="291" y2="38" stroke="#E2E8F0" stroke-width="1"/>
+
+    <!-- CLI 1: Codex -->
+    <g transform="translate(14, 52)">
+      <rect x="0" y="0" width="264" height="48" rx="6" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
+      <circle cx="16" cy="24" r="3.5" fill="#16A34A"/>
+      <text x="28" y="21" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Codex CLI</text>
+      <text x="252" y="21" text-anchor="end" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="10" font-weight="600" fill="#C2410C">codex</text>
+      <text x="28" y="37" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="10" fill="#475569">workspace sandbox · reasoning effort</text>
+    </g>
+
+    <!-- CLI 2: Gemini / Antigravity -->
+    <g transform="translate(14, 107)">
+      <rect x="0" y="0" width="264" height="48" rx="6" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
+      <circle cx="16" cy="24" r="3.5" fill="#16A34A"/>
+      <text x="28" y="21" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Gemini / Antigravity</text>
+      <text x="252" y="21" text-anchor="end" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="10" font-weight="600" fill="#C2410C">agy · gemini</text>
+      <text x="28" y="37" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="10" fill="#475569">native skills · accept-edits · effort</text>
+    </g>
+
+    <!-- CLI 3: Kimi -->
+    <g transform="translate(14, 162)">
+      <rect x="0" y="0" width="264" height="48" rx="6" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
+      <circle cx="16" cy="24" r="3.5" fill="#16A34A"/>
+      <text x="28" y="21" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Kimi CLI</text>
+      <text x="252" y="21" text-anchor="end" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="10" font-weight="600" fill="#C2410C">kimi</text>
+      <text x="28" y="37" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="10" fill="#475569">K3.2 · in-session /model &amp; Alt+S</text>
+    </g>
+
+    <!-- CLI 4: Claude Code -->
+    <g transform="translate(14, 217)">
+      <rect x="0" y="0" width="264" height="48" rx="6" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
+      <circle cx="16" cy="24" r="3.5" fill="#16A34A"/>
+      <text x="28" y="21" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Claude Code</text>
+      <text x="252" y="21" text-anchor="end" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="10" font-weight="600" fill="#C2410C">claude</text>
+      <text x="28" y="37" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="10" fill="#475569">auto-compact aware · session switch</text>
+    </g>
+
+    <!-- CLI 5: Muse / Custom / Echo -->
+    <g transform="translate(14, 272)">
+      <rect x="0" y="0" width="264" height="38" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-dasharray="4 3" stroke-width="1"/>
+      <text x="14" y="23" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="10.5" font-weight="600" fill="#334155">+ Muse · Custom CLI · echo</text>
+      <text x="252" y="23" text-anchor="end" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="9.5" fill="#64748B">other</text>
+    </g>
+  </g>
+
+  <!-- ==================== BOTTOM INVARIANT STRIP ==================== -->
+  <g transform="translate(28, 408)">
+    <rect x="0" y="0" width="1024" height="36" rx="7" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+    <rect x="0" y="0" width="4" height="36" rx="2" fill="#EA580C"/>
+    <text x="20" y="22" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="11" font-weight="600" letter-spacing="0.4" fill="#0F172A">
+      <tspan fill="#C2410C">INVARIANTS</tspan>
+      <tspan fill="#94A3B8">  │  </tspan>
+      <tspan>Zero API Keys</tspan>
+      <tspan fill="#94A3B8">  ·  </tspan>
+      <tspan>Zero Config Mutation</tspan>
+      <tspan fill="#94A3B8">  ·  </tspan>
+      <tspan>Full Native Tools &amp; MCP</tspan>
+      <tspan fill="#94A3B8">  ·  </tspan>
+      <tspan>Live Human Takeover</tspan>
+    </text>
+    <text x="1008" y="22" text-anchor="end" font-family="'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace" font-size="10.5" fill="#475569">wanglab @ Heriot-Watt</text>
+  </g>
+</svg>
